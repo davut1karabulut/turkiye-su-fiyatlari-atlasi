@@ -13,7 +13,7 @@ export function renderDrawerContent(store, province, evidence = null, isLoadingE
   const rr = store.regRank26(province);
   const notes = evidence?.notes || province.notes || "";
 
-  setText("drawerTitle", `${province.slug === "van" ? "★ " : ""}${province.il}`);
+  setText("drawerTitle", province.il);
   setText("drawerKurum", `${province.kurum} · ${province.region} Bölgesi`);
   setHtml(
     "drawerBadges",

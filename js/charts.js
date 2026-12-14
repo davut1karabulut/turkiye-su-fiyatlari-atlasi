@@ -105,9 +105,7 @@ export class ChartManager {
     this._replace("regionBar", document.getElementById("regionBarChart"), {
       type: "bar",
       data: {
-        labels: sortedRegions.map(
-          (r, idx) => `${idx + 1}. ${r.slug === "dogu_anadolu" ? `★ ${r.name}` : r.name}`
-        ),
+        labels: sortedRegions.map((r, idx) => `${idx + 1}. ${r.name}`),
         datasets: [
           {
             label: s.regionSort === "zam" ? `${per.label} Ort. Zam (%)` : `${s.regionYear} Ort. ${mLabel} (TL/m³)`,
@@ -168,33 +166,16 @@ export class ChartManager {
     const trendDatasets = m.regions.map((rg) => {
       const col = safeColor(rg.color, COLORS.primary);
       return {
-        label: rg.slug === "dogu_anadolu" ? "★ Doğu Anadolu Ort." : rg.name,
+        label: rg.name,
         data: pYears.map((y) => rg.by_year?.[y]?.avg ?? null),
         borderColor: col,
         backgroundColor: col,
-        borderWidth: rg.slug === "dogu_anadolu" ? 2.8 : 1.9,
-        pointRadius: rg.slug === "dogu_anadolu" ? 3.8 : 2.3,
+        borderWidth: 2.1,
+        pointRadius: 2.8,
         tension: 0.22,
         spanGaps: true
       };
     });
-
-    if (s.regionShowVan) {
-      const van = s.getProvince("van");
-      if (van) {
-        trendDatasets.unshift({
-          label: "★ Van (VASKİ)",
-          data: pYears.map((y) => s.vals(van)[y]),
-          borderColor: COLORS.amber,
-          backgroundColor: COLORS.amber,
-          borderDash: [5, 3],
-          borderWidth: 3,
-          pointRadius: 4,
-          tension: 0.22,
-          spanGaps: true
-        });
-      }
-    }
 
     this._replace("regionTrend", document.getElementById("regionTrendChart"), {
       type: "line",
@@ -265,7 +246,7 @@ export class ChartManager {
       .map((slug, idx) => {
         const p = s.getProvince(slug);
         if (!p) return null;
-        const color = slug === "van" ? COLORS.amber : PALETTE[(idx + 1) % PALETTE.length];
+        const color = PALETTE[idx % PALETTE.length];
         let vals;
         if (s.trendMode === "price") {
           vals = pYears.map((y) => s.vals(p)[y]);
@@ -279,12 +260,12 @@ export class ChartManager {
           });
         }
         return {
-          label: slug === "van" ? "★ Van" : p.il,
+          label: p.il,
           data: vals,
           borderColor: color,
           backgroundColor: color,
-          borderWidth: slug === "van" ? 3.2 : 2.1,
-          pointRadius: slug === "van" ? 4.5 : 3.2,
+          borderWidth: 2.2,
+          pointRadius: 3.4,
           pointHoverRadius: 6.5,
           tension: 0.22,
           spanGaps: true,
@@ -375,7 +356,7 @@ export class ChartManager {
     const inner = document.getElementById("zamChartInner");
     if (inner) inner.style.height = `${Math.max(440, list.length * 24 + 48)}px`;
 
-    const labels = list.map((x, idx) => `${idx + 1}. ${x.slug === "van" ? "★ Van" : x.il}`);
+    const labels = list.map((x, idx) => `${idx + 1}. ${x.il}`);
     const values = list.map((x) => (s.zamMetric === "pct" ? x.pct : x.kat));
     const minV = values.length ? Math.min(...values) : 0;
     const maxV = values.length ? Math.max(...values) : 1;
@@ -392,8 +373,6 @@ export class ChartManager {
             label: s.zamMetric === "pct" ? "Zam (%)" : "Artış (Kat)",
             data: values,
             backgroundColor: colors,
-            borderColor: list.map((x) => (x.slug === "van" ? th.text : "transparent")),
-            borderWidth: list.map((x) => (x.slug === "van" ? 1.5 : 0)),
             borderRadius: 5,
             barThickness: 14
           }
@@ -496,15 +475,13 @@ export class ChartManager {
       data: {
         labels: list.map((x, idx) => {
           const displayRank = s.bar2026Dir === "asc" ? n - idx : idx + 1;
-          return `${displayRank}. ${x.slug === "van" ? "★ Van" : x.il}`;
+          return `${displayRank}. ${x.il}`;
         }),
         datasets: [
           {
             label: `${s.barYear} ${m.short_label} (TL/m³)`,
             data: values,
             backgroundColor: colors,
-            borderColor: list.map((x) => (x.slug === "van" ? th.text : "transparent")),
-            borderWidth: list.map((x) => (x.slug === "van" ? 1.5 : 0)),
             borderRadius: 4,
             barThickness: 13
           }
@@ -568,13 +545,13 @@ export class ChartManager {
       data: {
         labels: pYears,
         datasets: activeProvinces.map((p, idx) => {
-          const color = p.slug === "van" ? COLORS.amber : PALETTE[(idx + 1) % PALETTE.length];
+          const color = PALETTE[idx % PALETTE.length];
           return {
-            label: p.slug === "van" ? "★ Van" : p.il,
+            label: p.il,
             data: pYears.map((y) => s.vals(p)[y]),
             borderColor: color,
             backgroundColor: color,
-            borderWidth: p.slug === "van" ? 3 : 2.1,
+            borderWidth: 2.2,
             pointRadius: 3.8,
             tension: 0.22,
             spanGaps: true
@@ -629,14 +606,14 @@ export class ChartManager {
       datasets.push({
         label: "Saf Su (TL/m³)",
         data: s.years.map((y) => province.prices[y]),
-        backgroundColor: province.slug === "van" ? COLORS.amber : COLORS.primary,
+        backgroundColor: COLORS.primary,
         borderRadius: 4
       });
       if (hasSplit) {
         datasets.push({
           label: "Atıksu (TL/m³)",
           data: s.years.map((y) => province.atiksu[y]),
-          backgroundColor: province.slug === "van" ? COLORS.amberSoft : COLORS.primaryLight,
+          backgroundColor: COLORS.primaryLight,
           borderRadius: 4
         });
       }
@@ -646,7 +623,7 @@ export class ChartManager {
       datasets.push({
         label: "Birleşik Su+Atıksu (TL/m³)",
         data: s.years.map((y) => (province.prices[y] === null ? province.totals[y] : null)),
-        backgroundColor: province.slug === "van" ? COLORS.amberDark : COLORS.primaryDark,
+        backgroundColor: COLORS.primaryDark,
         borderRadius: 4
       });
     }

@@ -134,73 +134,7 @@ export function renderHeroAndKPIs(store) {
     kZam.innerHTML = `
       <div class="kpi-label"><span>En Yüksek ${per.label} Zam</span><span class="badge badge-rose">${per.range}</span></div>
       <div class="kpi-value mono">${fmtPct(topPeriodZam.pct)}</div>
-      <div class="kpi-sub"><strong>${topPeriodZam.slug === "van" ? "★ " : ""}${esc(topPeriodZam.il)}</strong> · ${fmtNum(topPeriodZam.kat)} kat</div>
+      <div class="kpi-sub"><strong>${esc(topPeriodZam.il)}</strong> · ${fmtNum(topPeriodZam.kat)} kat</div>
     `;
-  }
-
-  const van = store.getProvince("van");
-  if (van) {
-    const vVals = store.vals(van);
-    const vRank26 = store.rank26(van);
-    const vPeriodStats = store.periodStats(van);
-    const vPeriodRank = store.getPeriodZamRank("van");
-    const vRegRank = store.regRank26(van);
-    const dogu = m.regions.find((r) => r.slug === "dogu_anadolu");
-
-    const kVan = document.getElementById("kpiVan");
-    if (kVan) {
-      kVan.dataset.slug = "van";
-      kVan.innerHTML = `
-        <div class="kpi-label"><span>★ Van (VASKİ)</span><span class="badge badge-amber">${per.label} Zam: #${vPeriodRank || "—"} / ${periodRankable.length}</span></div>
-        <div class="kpi-value mono">${fmtNum(vVals["2026"])} TL/m³</div>
-        <div class="kpi-sub">Doğu Anadolu Ort.: <strong class="mono">${fmtNum(dogu?.avg_2026)} ₺</strong> · <strong>${fmtNum(vPeriodStats.kat)} kat</strong></div>
-      `;
-    }
-
-    const diffTrPct = sum.avg_2026 ? ((vVals["2026"] / sum.avg_2026) - 1) * 100 : null;
-    const diffRegPct = dogu?.avg_2026 ? ((vVals["2026"] / dogu.avg_2026) - 1) * 100 : null;
-    const fmtSignedPct = (val) => (val === null || val === undefined ? "—" : `${val >= 0 ? "+" : ""}${fmtPct(val, 1)}`);
-    const stripHtml = store
-      .periodYears()
-      .map((y) => `<span class="van-pill"><b>${esc(y)}</b><span>${fmtNum(vVals[y])} ₺</span></span>`)
-      .join("");
-
-    const vanBannerEl = document.getElementById("vanBanner");
-    const isVanCollapsed = vanBannerEl?.classList.contains("is-collapsed") || false;
-    setHtml(
-      "vanBanner",
-      `
-      <div>
-        <div class="pill-row">
-          <span class="badge badge-amber">★ Van (VASKİ) · 11/11 Resmî PDF</span>
-          <span class="badge badge-slate">Doğu Anadolu #${vRegRank ? `${vRegRank[0]}/${vRegRank[1]}` : "—"}</span>
-          <span class="badge badge-rose">${per.label} Zam #${vPeriodRank || "—"}/${periodRankable.length}</span>
-        </div>
-        <h3>Van (VASKİ): <span class="mono">${fmtNum(vPeriodStats.p0)} ₺</span> (${per.startYear}) → <span class="mono">${fmtNum(vVals["2026"])} ₺</span> (2026)</h3>
-        <p class="van-collapsible">
-          Aralık 2026 VASKİ: <strong>34,63 ₺</strong> Saf Su + <strong>17,31 ₺</strong> Atıksu = <strong>51,94 ₺</strong> (KDV hariç). Türkiye #${vRank26}/${sum.count_2026} (TR ort. ${fmtSignedPct(diffTrPct)}, Doğu Anadolu ort. ${fmtSignedPct(diffRegPct)}).
-        </p>
-        <div class="van-strip van-collapsible">${stripHtml}</div>
-      </div>
-      <div class="van-metrics van-collapsible">
-        <div class="van-metric">
-          <span>Doğu Anadolu Ort.</span>
-          <strong class="mono">${fmtNum(dogu?.avg_2026)} ₺</strong>
-        </div>
-        <div class="van-metric">
-          <span>${per.range} (%)</span>
-          <strong class="mono">${fmtSignedPct(vPeriodStats.pct)}</strong>
-        </div>
-        <div class="van-metric">
-          <span>${per.range} (Kat)</span>
-          <strong class="mono">${vPeriodStats.kat !== null ? `${fmtNum(vPeriodStats.kat)} kat` : "—"}</strong>
-        </div>
-      </div>
-      <div class="van-actions-col">
-        <button type="button" class="btn btn-primary btn-sm" id="vanDetailBtn" data-slug="van">Van PDF Kanıtları</button>
-        <button type="button" class="btn btn-sm" data-toggle-van="1" aria-expanded="${!isVanCollapsed}">${isVanCollapsed ? "Detayı Göster" : "Daralt"}</button>
-      </div>
-      `
-    );
   }
 }

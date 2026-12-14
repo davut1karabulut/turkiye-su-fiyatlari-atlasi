@@ -41,9 +41,8 @@ export class AtlasStore {
     this.activePeriod = "10y"; // 3y | 5y | 7y | 10y
     this.regionYear = "2026";
     this.regionSort = "avg"; // avg | zam
-    this.regionShowVan = true;
 
-    this.trendSlugs = ["van", "istanbul", "ankara", "izmir", "eskisehir", "gaziantep"];
+    this.trendSlugs = ["istanbul", "ankara", "izmir", "bursa", "antalya", "gaziantep"];
     this.trendMode = "price"; // price | yoy | index
     this.showTrAvg = true;
 
@@ -65,7 +64,7 @@ export class AtlasStore {
     this.sourceFilter = "with_data";
     this.sourceSearch = "";
 
-    this.compareSlugs = ["van", "istanbul", "ankara", "eskisehir"];
+    this.compareSlugs = ["istanbul", "ankara", "izmir", "bursa"];
   }
 
   _computeColMax(field) {
@@ -324,7 +323,7 @@ export class AtlasStore {
         .filter((p) => p.region_slug === "dogu_anadolu" && this.filled(p) > 0)
         .map((p) => p.slug);
     } else if (preset === "vanbig") {
-      this.trendSlugs = ["van", "istanbul", "ankara", "izmir", "gaziantep"];
+      this.trendSlugs = ["istanbul", "ankara", "izmir", "bursa", "antalya"];
     } else if (preset === "topzam") {
       this.trendSlugs = this.getPeriodRankable().slice(0, 6).map((x) => x.slug);
     } else if (preset === "lowzam") {

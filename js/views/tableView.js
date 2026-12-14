@@ -73,9 +73,8 @@ export function renderMainTable(store) {
     "mainTableBody",
     rows
       .map((p, idx) => {
-        const isVan = p.slug === "van";
         const firstTd = `<td><div class="il-cell">
-          <span><span class="row-num mono">${idx + 1}.</span> ${isVan ? "★ " : ""}${esc(p.il)}</span>
+          <span><span class="row-num mono">${idx + 1}.</span> ${esc(p.il)}</span>
           <span class="type-dot ${p.type === "buyuksehir" ? "b" : "i"}" title="${p.type === "buyuksehir" ? "Büyükşehir SKİ" : "İl Belediyesi"}"></span>
         </div></td>`;
         const regTd = `<td class="td-region">${esc(p.region)}</td>`;
@@ -109,7 +108,7 @@ export function renderMainTable(store) {
           const badgeCls =
             fc === fcTotal ? "badge-emerald" : fc >= Math.ceil(fcTotal / 2) ? "badge-blue" : fc > 0 ? "badge-amber" : "badge-slate";
           const capTd = `<td><span class="badge ${badgeCls}">${fc}/${fcTotal}</span></td>`;
-          return `<tr data-slug="${esc(p.slug)}" tabindex="0" class="${isVan ? "is-van" : ""}">${firstTd}${regTd}${yearTds}${totTd}${katTd}${capTd}</tr>`;
+          return `<tr data-slug="${esc(p.slug)}" tabindex="0">${firstTd}${regTd}${yearTds}${totTd}${katTd}${capTd}</tr>`;
         }
 
         const yoy = store.yoy(p);
@@ -122,7 +121,7 @@ export function renderMainTable(store) {
         const annualTds = pYoyKeys.map((k) => mkPct(yoy[k], 160)).join("");
         const totTd = mkPct(pct, per.yearsNum <= 1 ? 160 : per.yearsNum <= 3 ? 450 : per.yearsNum <= 5 ? 1100 : 2300);
         const katTd = kat !== null ? `<td class="mono"><strong>${fmtNum(kat)}x</strong></td>` : `<td class="empty-cell">—</td>`;
-        return `<tr data-slug="${esc(p.slug)}" tabindex="0" class="${isVan ? "is-van" : ""}">${firstTd}${regTd}${annualTds}${totTd}${katTd}</tr>`;
+        return `<tr data-slug="${esc(p.slug)}" tabindex="0">${firstTd}${regTd}${annualTds}${totTd}${katTd}</tr>`;
       })
       .join("")
   );
@@ -164,7 +163,7 @@ export function renderSources(store) {
           <div class="source-item">
             <div class="source-item-head">
               <h4>
-                <a href="#tablo" class="source-open-link" data-open="${esc(p.slug)}">${p.slug === "van" ? "★ " : ""}${esc(p.il)}</a>
+                <a href="#tablo" class="source-open-link" data-open="${esc(p.slug)}">${esc(p.il)}</a>
                 <span class="source-meta-inline">· ${esc(p.region)} · ${esc(p.kurum)}</span>
               </h4>
               <span class="badge ${badgeCls}">${p.filled_count_any}/11 yıl</span>
@@ -186,12 +185,12 @@ export function renderQuickJump(store, query) {
     q
       ? store.provinces.filter((p) => p._searchKey.includes(q))
       : [
-          store.getProvince("van"),
           store.getProvince("istanbul"),
           store.getProvince("ankara"),
           store.getProvince("izmir"),
           store.getProvince("bursa"),
-          store.getProvince("gaziantep")
+          store.getProvince("antalya"),
+          store.getProvince("adana")
         ].filter(Boolean)
   ).slice(0, 8);
 
@@ -206,7 +205,7 @@ export function renderQuickJump(store, query) {
       return `
         <button type="button" class="qj-item${idx === 0 ? " is-active" : ""}" role="option" data-qj-slug="${esc(p.slug)}">
           <span>
-            <span class="qj-name">${p.slug === "van" ? "★ " : ""}${esc(p.il)}</span>
+            <span class="qj-name">${esc(p.il)}</span>
             <span class="qj-meta">${esc(p.region)} · ${esc(p.kurum)}</span>
           </span>
           <span class="qj-val mono">${v26 !== null ? `${fmtNum(v26)} ₺` : "Veri yok"}</span>

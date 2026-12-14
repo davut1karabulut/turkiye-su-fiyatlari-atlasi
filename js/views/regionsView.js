@@ -17,7 +17,6 @@ export function renderRegionCards(store, sortedRegions) {
     "regionCardsGrid",
     sortedRegions
       .map((rg, idx) => {
-        const isDogu = rg.slug === "dogu_anadolu";
         const t = severityRatio(regVals[idx], minVal, maxVal, idx, sortedRegions.length);
         const gradColor = rankGradientColor(t);
         const textColor = rankGradientTextColor(t);
@@ -35,10 +34,10 @@ export function renderRegionCards(store, sortedRegions) {
             : 0;
 
         return `
-          <article class="region-card ${isDogu ? "is-dogu" : ""}" tabindex="0" role="button" data-rslug="${esc(rg.slug)}" title="${esc(rg.name)} illerini tabloda süz">
+          <article class="region-card" tabindex="0" role="button" data-rslug="${esc(rg.slug)}" title="${esc(rg.name)} illerini tabloda süz">
             <div class="region-card-top">
               <span class="region-rank mono" style="background:${gradBg};color:${textColor}">${idx + 1}.</span>
-              <span class="region-name">${isDogu ? "★ " : ""}${esc(rg.name)}</span>
+              <span class="region-name">${esc(rg.name)}</span>
               ${diffTr !== null && store.regionSort === "avg" ? `<span class="region-diff mono ${diffTr >= 0 ? "pos-pct" : "neg-pct"}">${diffSign}${fmtNum(diffTr)} ₺</span>` : ""}
             </div>
             <div class="region-card-val mono" style="color:${textColor}">${mainVal}</div>
@@ -89,15 +88,14 @@ export function renderRegionTable(store, sortedRegions) {
       <tbody>
         ${sortedRegions
           .map((rg, idx) => {
-            const isDogu = rg.slug === "dogu_anadolu";
             const t = severityRatio(regVals[idx], minVal, maxVal, idx, sortedRegions.length);
             const col = rankGradientColor(t);
             const txtCol = rankGradientTextColor(t);
             return `
-              <tr data-rslug="${esc(rg.slug)}" tabindex="0" class="${isDogu ? "is-van" : ""}">
+              <tr data-rslug="${esc(rg.slug)}" tabindex="0">
                 <td>
                   <div class="il-cell">
-                    <span><span class="reg-dot" style="background:${col}"></span>${isDogu ? "★ " : ""}${esc(rg.name)}</span>
+                    <span><span class="reg-dot" style="background:${col}"></span>${esc(rg.name)}</span>
                   </div>
                 </td>
                 <td class="mono"><strong style="color:${txtCol}">${idx + 1}.</strong></td>

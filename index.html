@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=20261214_solid16" />
+  <link rel="stylesheet" href="./styles.css?v=20261214_solid17" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js" integrity="sha384-NrKB+u6Ts6AtkIhwPixiKTzgSKNblyhlk0Sohlgar9UHUBzai/sgnNNWWd291xqt" crossorigin="anonymous" defer></script>
 </head>
 <body>
@@ -145,12 +145,6 @@
       <article class="kpi-card" id="kpiMin2026" tabindex="0" role="button"></article>
       <article class="kpi-card" id="kpiAvg2026" tabindex="0" role="button"></article>
       <article class="kpi-card" id="kpiMaxZam" tabindex="0" role="button"></article>
-      <article class="kpi-card kpi-van" id="kpiVan" tabindex="0" role="button"></article>
-    </section>
-
-    <!-- Van Spotlight Banner -->
-    <section class="section mt-0">
-      <div class="van-banner card" id="vanBanner"></div>
     </section>
     </div>
 
@@ -185,12 +179,6 @@
         <div class="card chart-card">
           <div class="card-head">
             <h3 id="regionTrendTitle">7 Bölge 11 Yıllık Seyir (2016–2026)</h3>
-            <div class="controls-row">
-              <label class="toggle-check">
-                <input type="checkbox" id="regionShowVanToggle" checked />
-                <span>★ Van</span>
-              </label>
-            </div>
           </div>
           <div class="chart-wrap chart-wrap-reg">
             <canvas id="regionTrendChart" role="img" aria-label="7 bölge yıllık su ve atıksu ortalamaları trend grafiği"></canvas>
@@ -232,9 +220,9 @@
 
         <div class="trend-toolbar">
           <div class="preset-btns">
-            <button class="chip-btn" data-preset="full11">★ Van + 11/11 Büyükşehirler</button>
-            <button class="chip-btn" data-preset="dogu">★ Doğu Anadolu</button>
-            <button class="chip-btn" data-preset="vanbig">★ Van + 3 Büyük + Gaziantep</button>
+            <button class="chip-btn" data-preset="full11">Tam 11/11 Büyükşehirler</button>
+            <button class="chip-btn" data-preset="vanbig">Büyük Metropoller</button>
+            <button class="chip-btn" data-preset="dogu">Doğu Anadolu</button>
             <button class="chip-btn" data-preset="topzam">En Çok Zam (6 İl)</button>
             <button class="chip-btn" data-preset="lowzam">En Az Zam (5 İl)</button>
             <button class="chip-btn chip-danger" data-preset="clear">Temizle</button>
@@ -475,6 +463,6 @@
   </button>
 
   <script src="./data.js?v=20261214_solid10" defer></script>
-  <script type="module" src="./js/main.js?v=20261214_solid16"></script>
+  <script type="module" src="./js/main.js?v=20261214_solid17"></script>
 </body>
 </html>

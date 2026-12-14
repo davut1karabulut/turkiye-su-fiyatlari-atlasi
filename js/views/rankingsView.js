@@ -22,10 +22,10 @@ export function renderTrendChips(store) {
       .map((slug, idx) => {
         const p = store.getProvince(slug);
         if (!p) return "";
-        const color = slug === "van" ? COLORS.amber : PALETTE[(idx + 1) % PALETTE.length];
+        const color = PALETTE[idx % PALETTE.length];
         return `<span class="prov-chip">
           <span class="prov-chip-dot" style="background:${color}"></span>
-          <span>${slug === "van" ? "★ " : ""}${esc(p.il)}</span>
+          <span>${esc(p.il)}</span>
           <button type="button" data-remove="${esc(slug)}" title="Kaldır" aria-label="${esc(p.il)} kaldır">×</button>
         </span>`;
       })
@@ -61,9 +61,9 @@ export function renderRankings(store) {
             const bg = rankGradientColor(t, 0.14);
             const barW = Math.max(6, Math.min(100, (Math.max(0, x.pct) / maxZamPct) * 100)).toFixed(1);
             return `
-          <tr data-slug="${esc(x.slug)}" tabindex="0" class="${x.slug === "van" ? "is-van" : ""}">
+          <tr data-slug="${esc(x.slug)}" tabindex="0">
             <td><span class="rank-num mono" style="background:${bg};color:${txtCol}">${i + 1}.</span></td>
-            <td><strong>${x.slug === "van" ? "★ " : ""}${esc(x.il)}</strong></td>
+            <td><strong>${esc(x.il)}</strong></td>
             <td class="num mono">${fmtNum(x.p0)}</td>
             <td class="num mono">${fmtNum(x.p26)}</td>
             <td class="num mono">
@@ -95,9 +95,9 @@ export function renderRankings(store) {
             const bg = rankGradientColor(t, 0.14);
             const barW = Math.max(6, Math.min(100, (x.p26 / max26Price) * 100)).toFixed(1);
             return `
-          <tr data-slug="${esc(x.slug)}" tabindex="0" class="${x.slug === "van" ? "is-van" : ""}">
+          <tr data-slug="${esc(x.slug)}" tabindex="0">
             <td><span class="rank-num mono" style="background:${bg};color:${txtCol}">${i + 1}.</span></td>
-            <td><strong>${x.slug === "van" ? "★ " : ""}${esc(x.il)}</strong></td>
+            <td><strong>${esc(x.il)}</strong></td>
             <td class="td-region">${esc(x.region)}</td>
             <td class="num mono">
               <div class="mini-bar-wrap">
@@ -199,7 +199,7 @@ export function renderCompareTable(store, activeProvinces) {
     "compareTableWrap",
     `
     <table class="mini-table">
-      <thead><tr><th>Gösterge</th>${activeProvinces.map((p) => `<th><button type="button" class="compare-th-btn" data-slug="${esc(p.slug)}" title="${esc(p.il)} PDF kanıtlarını aç">${p.slug === "van" ? "★ " : ""}${esc(p.il)} ↗</button></th>`).join("")}</tr></thead>
+      <thead><tr><th>Gösterge</th>${activeProvinces.map((p) => `<th><button type="button" class="compare-th-btn" data-slug="${esc(p.slug)}" title="${esc(p.il)} PDF kanıtlarını aç">${esc(p.il)} ↗</button></th>`).join("")}</tr></thead>
       <tbody>
         ${metricRows.map((r) => `<tr><td><strong>${r[0]}</strong></td>${r.slice(1).map((c) => `<td>${c}</td>`).join("")}</tr>`).join("")}
       </tbody>

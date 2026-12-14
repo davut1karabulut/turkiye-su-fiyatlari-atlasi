@@ -403,21 +403,6 @@ class AtlasApp {
       }
     });
 
-    // Delegated Van banner buttons (detail drawer + collapse/expand)
-    document.getElementById("vanBanner")?.addEventListener("click", (e) => {
-      const toggleBtn = e.target.closest("[data-toggle-van]");
-      if (toggleBtn) {
-        const banner = document.getElementById("vanBanner");
-        if (!banner) return;
-        const collapsed = banner.classList.toggle("is-collapsed");
-        toggleBtn.textContent = collapsed ? "Detayı Göster" : "Daralt";
-        toggleBtn.setAttribute("aria-expanded", String(!collapsed));
-        return;
-      }
-      const btn = e.target.closest("[data-slug]");
-      if (btn) this.openDrawer(btn.dataset.slug);
-    });
-
     // Delegated Region cards & table rows
     document.getElementById("regionCardsGrid")?.addEventListener("click", (e) => {
       const card = e.target.closest(".region-card[data-rslug]");
@@ -437,10 +422,6 @@ class AtlasApp {
       s.regionSort = btn.dataset.rsort;
       const regYrSel = document.getElementById("regionYearSelect");
       if (regYrSel) regYrSel.classList.toggle("is-dimmed", s.regionSort === "zam");
-      this.renderRegions();
-    });
-    document.getElementById("regionShowVanToggle")?.addEventListener("change", (e) => {
-      s.regionShowVan = e.target.checked;
       this.renderRegions();
     });
 
