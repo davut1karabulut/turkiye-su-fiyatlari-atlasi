@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none';" />
+  <meta name="referrer" content="no-referrer" />
+  <title>Türkiye 81 İl &amp; 7 Bölge Su + Atıksu Fiyatları 11 Yıllık Atlası (2016–2026)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css?v=20261214_solid12" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js" integrity="sha384-NrKB+u6Ts6AtkIhwPixiKTzgSKNblyhlk0Sohlgar9UHUBzai/sgnNNWWd291xqt" crossorigin="anonymous" defer></script>
+</head>
+<body>
+  <!-- Sticky Navbar -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="21" height="21" fill="none">
+            <path d="M12 2.5C12 2.5 5 10.2 5 14.8C5 18.78 8.13 22 12 22C15.87 22 19 18.78 19 14.8C19 10.2 12 2.5 12 2.5Z" fill="url(#dropGrad)"/>
+            <path d="M9 15.2C9 17.1 10.35 18.6 12.1 18.9" stroke="#fff" stroke-width="1.8" stroke-linecap="round" opacity="0.85"/>
+            <defs>
+              <linearGradient id="dropGrad" x1="12" y1="2.5" x2="12" y2="22" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#5cc8e8"/>
+                <stop offset="1" stop-color="#1a6d8c"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <div class="brand-text">
+          <span class="brand-title">Türkiye Su + Atıksu Atlası</span>
+          <span class="brand-sub">81 İl · 7 Bölge · 2016–2026</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Ana menü" role="tablist">
+        <a href="#ozet" data-tab="ozet" class="active" role="tab" aria-selected="true">Özet</a>
+        <a href="#bolgeler" data-tab="bolgeler" role="tab" aria-selected="false">Bölgeler</a>
+        <a href="#grafikler" data-tab="grafikler" role="tab" aria-selected="false">Grafikler</a>
+        <a href="#siralamalar" data-tab="siralamalar" role="tab" aria-selected="false">Sıralamalar</a>
+        <a href="#tablo" data-tab="tablo" role="tab" aria-selected="false">81 İl Matrisi</a>
+        <a href="#kiyasla" data-tab="kiyasla" role="tab" aria-selected="false">İl Kıyasla</a>
+        <a href="#kaynaklar" data-tab="kaynaklar" role="tab" aria-selected="false">Kaynaklar</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#top" class="nav-state-pill" id="navActiveState" title="Aktif dönem ve metrik — değiştirmek için tıklayın">10 Yıl · Su+Atıksu</a>
+        <div class="quick-jump" id="quickJumpWrap">
+          <svg class="quick-jump-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="search" id="quickJumpInput" placeholder="İl ara…" autocomplete="off" aria-label="Hızlı il arama" />
+          <kbd class="quick-jump-kbd" aria-hidden="true">⌘K</kbd>
+          <div class="quick-jump-results hidden" id="quickJumpResults" role="listbox" aria-label="İl arama sonuçları"></div>
+        </div>
+        <button id="themeToggle" class="btn btn-icon" title="Karanlık / Aydınlık Tema" aria-label="Tema değiştir">
+          <span id="themeIcon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </span>
+        </button>
+      </div>
+    </div>
+    <nav class="mobile-nav-strip" aria-label="Mobil bölüm menüsü" role="tablist">
+      <a href="#ozet" data-tab="ozet" class="active" role="tab" aria-selected="true">Özet</a>
+      <a href="#bolgeler" data-tab="bolgeler" role="tab" aria-selected="false">Bölgeler</a>
+      <a href="#grafikler" data-tab="grafikler" role="tab" aria-selected="false">Grafikler</a>
+      <a href="#siralamalar" data-tab="siralamalar" role="tab" aria-selected="false">Sıralamalar</a>
+      <a href="#tablo" data-tab="tablo" role="tab" aria-selected="false">81 İl Matrisi</a>
+      <a href="#kiyasla" data-tab="kiyasla" role="tab" aria-selected="false">İl Kıyasla</a>
+      <a href="#kaynaklar" data-tab="kaynaklar" role="tab" aria-selected="false">Kaynaklar</a>
+    </nav>
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  </header>
+
+  <main id="top" class="container">
+    <!-- Persistent Compact Global Control Bar (visible on every tab) -->
+    <div class="global-control-strip">
+      <div class="metric-switcher-bar" role="group" aria-label="Fiyat metriği ve dönem seçimi">
+        <span class="metric-switcher-label">Metrik</span>
+        <div class="seg-group" id="globalMetricGroup">
+          <button class="seg-btn active" data-metric="total">
+            <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+            Su + Atıksu (KDV Hariç)
+          </button>
+          <button class="seg-btn" data-metric="su">
+            <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></svg>
+            Sadece Saf Su
+          </button>
+        </div>
+        <span class="toolbar-divider" aria-hidden="true"></span>
+        <span class="metric-switcher-label">Dönem</span>
+        <div class="seg-group period-sync-group" id="globalPeriodGroup">
+          <button class="seg-btn" data-period="1y">1 Yıl</button>
+          <button class="seg-btn" data-period="3y">3 Yıl</button>
+          <button class="seg-btn" data-period="5y">5 Yıl</button>
+          <button class="seg-btn" data-period="7y">7 Yıl</button>
+          <button class="seg-btn active" data-period="10y">10 Yıl</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab 1: Özet (Hero + KPIs + Van Spotlight) -->
+    <div id="ozet" class="tab-panel active" data-tab-panel="ozet" role="tabpanel">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="pill-row">
+          <span class="pill pill-blue">2016–2026 · 11 Yıl</span>
+          <span class="pill pill-slate" id="heroMetricPill">Konut 1. Kademe · 1 m³ Su + Atıksu (KDV Hariç)</span>
+          <span class="pill pill-emerald">%100 Resmî Belge · Sıfır Tahmin</span>
+        </div>
+        <h1>Türkiye 81 İl &amp; 7 Bölge Su + Atıksu Fiyatları <span class="accent">(2016–2026)</span></h1>
+        <p class="hero-desc" id="heroDesc">
+          Resmî SKİ tarife PDF'leri ve belediye meclisi kararlarından doğrulanmış 11 yıllık konut 1. kademe tarife arşivi.
+        </p>
+      </div>
+
+      <div class="hero-meta-card">
+        <div class="meta-stat">
+          <span class="meta-label">Verili İl</span>
+          <strong class="meta-val mono" id="metaProvinces">72 / 81</strong>
+          <div class="meta-bar"><div class="meta-bar-fill is-emerald" id="metaBarProvinces" style="width:88.9%"></div></div>
+        </div>
+        <div class="meta-stat">
+          <span class="meta-label">Kanıtlı Hücre</span>
+          <strong class="meta-val mono" id="metaCells">446 / 891</strong>
+          <div class="meta-bar"><div class="meta-bar-fill" id="metaBarCells" style="width:50.1%"></div></div>
+        </div>
+        <div class="meta-stat">
+          <span class="meta-label">30 Büyükşehir</span>
+          <strong class="meta-val mono" id="metaBs">310 / 330 (%93,9)</strong>
+          <div class="meta-bar"><div class="meta-bar-fill is-emerald" id="metaBarBs" style="width:93.9%"></div></div>
+        </div>
+        <div class="meta-stat">
+          <span class="meta-label">Tam 11/11 &amp; 10 Yıl</span>
+          <strong class="meta-val mono" id="metaRankable">19 tam · 32 zam</strong>
+          <div class="meta-bar"><div class="meta-bar-fill is-amber" id="metaBarFull" style="width:63.3%"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KPI Cards -->
+    <section class="kpi-grid" aria-label="Özet göstergeler">
+      <article class="kpi-card" id="kpiMax2026" tabindex="0" role="button"></article>
+      <article class="kpi-card" id="kpiMin2026" tabindex="0" role="button"></article>
+      <article class="kpi-card" id="kpiAvg2026" tabindex="0" role="button"></article>
+      <article class="kpi-card" id="kpiMaxZam" tabindex="0" role="button"></article>
+      <article class="kpi-card kpi-van" id="kpiVan" tabindex="0" role="button"></article>
+    </section>
+
+    <!-- Van Spotlight Banner -->
+    <section class="section mt-0">
+      <div class="van-banner card" id="vanBanner"></div>
+    </section>
+    </div>
+
+    <!-- Tab 2: 7 Geographical Regions -->
+    <section id="bolgeler" class="section tab-panel" data-tab-panel="bolgeler" role="tabpanel">
+      <div class="section-head">
+        <h2 id="regionsSectionTitle">Bölgelere Göre Sıralama — Su + Atıksu (2016–2026)</h2>
+        <div class="controls-row">
+          <select id="regionYearSelect" class="select-input year-select" aria-label="Bölge sıralama yılı"></select>
+          <div class="seg-group" id="regionSortGroup">
+            <button class="seg-btn active" data-rsort="avg">Fiyat Ortalaması</button>
+            <button class="seg-btn" id="regionSortZamBtn" data-rsort="zam">10 Yıl Zam (%)</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="regions-cards-grid" id="regionCardsGrid"></div>
+
+      <div class="charts-two-col mt-16">
+        <div class="card chart-card">
+          <div class="card-head">
+            <div>
+              <h3 id="regionBarTitle">2026 Yılı 7 Bölge Ortalaması</h3>
+              <p class="card-sub" id="regionBarSub"></p>
+            </div>
+          </div>
+          <div class="chart-wrap chart-wrap-reg">
+            <canvas id="regionBarChart" role="img" aria-label="7 bölge ortalama su ve atıksu fiyat sıralaması grafiği"></canvas>
+          </div>
+        </div>
+
+        <div class="card chart-card">
+          <div class="card-head">
+            <h3 id="regionTrendTitle">7 Bölge 11 Yıllık Seyir (2016–2026)</h3>
+            <div class="controls-row">
+              <label class="toggle-check">
+                <input type="checkbox" id="regionShowVanToggle" checked />
+                <span>★ Van</span>
+              </label>
+            </div>
+          </div>
+          <div class="chart-wrap chart-wrap-reg">
+            <canvas id="regionTrendChart" role="img" aria-label="7 bölge yıllık su ve atıksu ortalamaları trend grafiği"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="card table-card mt-16">
+        <div class="table-scroll" id="regionTableWrap"></div>
+      </div>
+    </section>
+
+    <!-- Tab 3: Interactive Charts -->
+    <section id="grafikler" class="section tab-panel" data-tab-panel="grafikler" role="tabpanel">
+      <div class="section-head">
+        <h2 id="chartsSectionTitle">11 Yıllık Grafikler — Su + Atıksu (2016–2026)</h2>
+        <div class="scale-legend" aria-label="Renk ölçeği: en yüksek kırmızıdan en düşüğe yeşil">
+          <span>En Yüksek</span>
+          <span class="scale-bar" aria-hidden="true"></span>
+          <span>En Düşük</span>
+        </div>
+      </div>
+
+      <div class="card chart-card">
+        <div class="card-head">
+          <h3 id="trendChartTitle">Çoklu İl 11 Yıllık Su + Atıksu Seyri (2016–2026)</h3>
+          <div class="controls-row">
+            <label class="toggle-check">
+              <input type="checkbox" id="showTrAvgToggle" checked />
+              <span>TR Ort.</span>
+            </label>
+            <div class="seg-group" id="trendModeGroup">
+              <button class="seg-btn active" data-mode="price">Fiyat (TL/m³)</button>
+              <button class="seg-btn" data-mode="yoy">Yıllık Zam (%)</button>
+              <button class="seg-btn" id="trendIndexBtn" data-mode="index">Endeks (2016=100)</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="trend-toolbar">
+          <div class="preset-btns">
+            <button class="chip-btn" data-preset="full11">★ Van + 11/11 Büyükşehirler</button>
+            <button class="chip-btn" data-preset="dogu">★ Doğu Anadolu</button>
+            <button class="chip-btn" data-preset="vanbig">★ Van + 3 Büyük + Gaziantep</button>
+            <button class="chip-btn" data-preset="topzam">En Çok Zam (6 İl)</button>
+            <button class="chip-btn" data-preset="lowzam">En Az Zam (5 İl)</button>
+            <button class="chip-btn chip-danger" data-preset="clear">Temizle</button>
+          </div>
+          <div class="add-prov-wrap">
+            <select id="trendAddSelect" class="select-input" aria-label="Grafiğe il ekle"></select>
+            <button id="trendAddBtn" class="btn btn-primary btn-sm">+ Ekle</button>
+          </div>
+        </div>
+
+        <div id="trendChips" class="selected-chips"></div>
+
+        <div class="chart-wrap chart-wrap-lg">
+          <canvas id="trendChart" role="img" aria-label="Seçili illerin yıllık su ve atıksu fiyat seyri grafiği"></canvas>
+        </div>
+      </div>
+
+      <div class="charts-two-col">
+        <div class="card chart-card">
+          <div class="card-head">
+            <h3 id="zamChartTitle">2016–2026 (10 Yıl) Zam Sıralaması</h3>
+            <div class="controls-row">
+              <div class="seg-group period-sync-group" id="zamPeriodGroup">
+                <button class="seg-btn" data-period="1y">1 Yıl</button>
+                <button class="seg-btn" data-period="3y">3 Yıl</button>
+                <button class="seg-btn" data-period="5y">5 Yıl</button>
+                <button class="seg-btn" data-period="7y">7 Yıl</button>
+                <button class="seg-btn active" data-period="10y">10 Yıl</button>
+              </div>
+              <div class="seg-group" id="zamMetricGroup">
+                <button class="seg-btn active" data-metric="pct">%</button>
+                <button class="seg-btn" data-metric="kat">Kat</button>
+              </div>
+            </div>
+          </div>
+          <div class="chart-wrap chart-wrap-tall">
+            <div id="zamChartInner" class="chart-inner-rel chart-h-zam">
+              <canvas id="zamChart" role="img" aria-label="İllere göre dönemlik su ve atıksu zam sıralaması grafiği"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="card chart-card">
+          <div class="card-head">
+            <div>
+              <h3 id="barYearTitle">2026 Yılı 1 m³ Su + Atıksu Fiyatları</h3>
+              <p class="card-sub" id="barYearSub"></p>
+            </div>
+            <div class="controls-row">
+              <select id="barYearSelect" class="select-input year-select" aria-label="Yıl seçin"></select>
+              <select id="barRegionFilter" class="select-input region-select" aria-label="Bölge seçin"></select>
+              <div class="seg-group" id="bar2026Filter">
+                <button class="seg-btn active" data-filter="all">Tümü</button>
+                <button class="seg-btn" data-filter="buyuksehir">Büyükşehir</button>
+                <button class="seg-btn" data-filter="il_belediyesi">İl Bld.</button>
+              </div>
+              <button id="bar2026Sort" class="btn btn-sm" data-dir="desc">↓ Pahalıdan</button>
+            </div>
+          </div>
+          <div class="chart-wrap chart-wrap-tall">
+            <div id="bar2026Inner" class="chart-inner-rel chart-h-bar">
+              <canvas id="bar2026Chart" role="img" aria-label="Seçili yıl için il bazlı su ve atıksu fiyat sıralaması grafiği"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 4: Rankings -->
+    <section id="siralamalar" class="section tab-panel" data-tab-panel="siralamalar" role="tabpanel">
+      <div class="section-head">
+        <h2 id="rankingsTitle">Sıralamalar — Su + Atıksu (2016–2026)</h2>
+        <div class="seg-group period-sync-group" id="rankPeriodGroup">
+          <button class="seg-btn" data-period="1y">1 Yıl</button>
+          <button class="seg-btn" data-period="3y">3 Yıl</button>
+          <button class="seg-btn" data-period="5y">5 Yıl</button>
+          <button class="seg-btn" data-period="7y">7 Yıl</button>
+          <button class="seg-btn active" data-period="10y">10 Yıl</button>
+        </div>
+      </div>
+
+      <div class="rankings-grid">
+        <div class="card rank-card">
+          <div class="rank-head">
+            <h3>
+              <svg class="svg-ico ico-rose" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+              En Fazla Zam Yapan 10 İl
+            </h3>
+            <span class="badge badge-rose" id="rankTopZamBadge">2016–2026</span>
+          </div>
+          <div class="mini-table-wrap" id="rankTopZam"></div>
+        </div>
+
+        <div class="card rank-card">
+          <div class="rank-head">
+            <h3>
+              <svg class="svg-ico ico-emerald" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 18 13.5 8.5 8.5 13.5 1 6"/><polyline points="17 18 23 18 23 12"/></svg>
+              En Az Zam Yapan 10 İl
+            </h3>
+            <span class="badge badge-emerald" id="rankBotZamBadge">2016–2026</span>
+          </div>
+          <div class="mini-table-wrap" id="rankBotZam"></div>
+        </div>
+
+        <div class="card rank-card">
+          <div class="rank-head">
+            <h3>
+              <svg class="svg-ico ico-amber" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+              2026'da En Pahalı 10 İl
+            </h3>
+            <span class="badge badge-amber" id="rankTop26Badge">2026 · TL/m³</span>
+          </div>
+          <div class="mini-table-wrap" id="rankTop2026"></div>
+        </div>
+
+        <div class="card rank-card">
+          <div class="rank-head">
+            <h3>
+              <svg class="svg-ico ico-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>
+              2026'da En Ucuz 10 İl
+            </h3>
+            <span class="badge badge-blue" id="rankBot26Badge">2026 · TL/m³</span>
+          </div>
+          <div class="mini-table-wrap" id="rankBot2026"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 5: 81-Province Matrix -->
+    <section id="tablo" class="section tab-panel" data-tab-panel="tablo" role="tabpanel">
+      <div class="section-head">
+        <h2 id="tableSectionTitle">81 İl 11 Yıllık Veri Matrisi — Su + Atıksu</h2>
+        <div class="table-mode-controls">
+          <div class="seg-group" id="tableViewMode">
+            <button class="seg-btn active" data-view="prices">Fiyatlar (TL/m³)</button>
+            <button class="seg-btn" data-view="yoy">Yıllık Zam (%)</button>
+          </div>
+          <label class="toggle-check">
+            <input type="checkbox" id="heatmapToggle" checked />
+            <span>Renk Ölçeği</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="card table-card">
+        <div class="table-toolbar">
+          <div class="search-box">
+            <span class="search-icon" aria-hidden="true">
+              <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            </span>
+            <input type="search" id="tableSearch" placeholder="İl, bölge veya kurum ara..." autocomplete="off" />
+          </div>
+          <select id="tableRegionSelect" class="select-input region-select" aria-label="Bölge seç"></select>
+          <div class="filter-pills" id="tableFilterPills">
+            <button class="pill-btn active" data-filter="all" id="fpAll">Tümü (81)</button>
+            <button class="pill-btn" data-filter="buyuksehir" id="fpSki">Büyükşehir (30)</button>
+            <button class="pill-btn" data-filter="il_belediyesi" id="fpIl">İl Bld. (51)</button>
+            <button class="pill-btn" data-filter="full11" id="fpFull11">Tam 11/11</button>
+            <button class="pill-btn" data-filter="rankable" id="fpRank">10 Yıl Zam</button>
+            <button class="pill-btn" data-filter="has2026" id="fp2026">2026 Verili</button>
+            <button class="pill-btn" data-filter="empty" id="fpEmpty">Eksik</button>
+          </div>
+          <div class="table-count-group">
+            <div class="table-count" id="tableCount">81 il</div>
+            <button type="button" class="btn btn-sm hidden" id="tableResetBtn">Filtreleri Sıfırla</button>
+          </div>
+        </div>
+
+        <div class="table-scroll">
+          <table class="data-table" id="mainTable">
+            <thead id="mainTableHead"></thead>
+            <tbody id="mainTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 6: Province Comparator -->
+    <section id="kiyasla" class="section tab-panel" data-tab-panel="kiyasla" role="tabpanel">
+      <div class="section-head">
+        <h2>İl Kıyaslama (2016–2026)</h2>
+      </div>
+
+      <div class="card compare-card">
+        <div class="compare-selectors" id="compareSelectors"></div>
+        <div class="compare-grid">
+          <div class="chart-wrap chart-wrap-sm">
+            <canvas id="compareChart" role="img" aria-label="Seçilen 4 ilin karşılaştırmalı su ve atıksu fiyat grafiği"></canvas>
+          </div>
+          <div class="mini-table-wrap" id="compareTableWrap"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 7: Sources Catalog -->
+    <section id="kaynaklar" class="section tab-panel" data-tab-panel="kaynaklar" role="tabpanel">
+      <div class="section-head">
+        <h2>Resmî Kaynaklar ve Doğrulama Arşivi</h2>
+      </div>
+
+      <div class="card sources-card">
+        <div class="table-toolbar">
+          <div class="search-box">
+            <span class="search-icon" aria-hidden="true">
+              <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            </span>
+            <input type="search" id="sourceSearch" placeholder="İl, kurum veya yıl ara..." autocomplete="off" />
+          </div>
+          <div class="filter-pills" id="sourceFilterPills">
+            <button class="pill-btn active" data-sfilter="with_data" id="spWithData">Verili İller</button>
+            <button class="pill-btn" data-sfilter="full11" id="spFull11">Tam 11/11</button>
+            <button class="pill-btn" data-sfilter="all" id="spAll">Tümü (81)</button>
+            <button class="pill-btn" data-sfilter="missing_only" id="spMissing">Arşivde Yok</button>
+          </div>
+        </div>
+        <div id="sourcesList" class="sources-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Türkiye 81 İl &amp; 7 Bölge Su + Atıksu Atlası (2016–2026)</strong> · Konut 1. kademe 1 m³ (KDV ve ÇTV hariç) · Sıfır tahmin.
+      </div>
+      <div class="footer-links">
+        <a href="./turkiye_81_il_su_fiyatlari_2016_2026.md" download>Markdown</a>
+        <a href="./turkiye_81_il_su_fiyatlari_2016_2026.xlsx" download>Excel</a>
+        <a href="./turkiye_81_il_su_fiyatlari_2016_2026.csv" download>CSV</a>
+        <a href="./turkiye_81_il_su_fiyatlari_2016_2026.json" download>JSON</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Province Detail Drawer -->
+  <div id="drawerBackdrop" class="drawer-backdrop hidden" aria-hidden="true"></div>
+  <aside id="provinceDrawer" class="drawer hidden" aria-label="İl Detayı" role="dialog" aria-modal="true">
+    <div class="drawer-header">
+      <div>
+        <div class="drawer-badges" id="drawerBadges"></div>
+        <h2 id="drawerTitle">İl</h2>
+        <p id="drawerKurum" class="drawer-sub"></p>
+      </div>
+      <button id="drawerClose" class="btn btn-icon" aria-label="Kapat">✕</button>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+  </aside>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <button id="backToTop" class="back-to-top" title="Yukarı çık" aria-label="Sayfa başına dön">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+
+  <script src="./data.js?v=20261214_solid10" defer></script>
+  <script type="module" src="./js/main.js?v=20261214_solid12"></script>
+</body>
+</html>
