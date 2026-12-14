@@ -3,7 +3,7 @@
  */
 
 import { COLORS, PALETTE } from "../config.js";
-import { esc, fmtNum, fmtPct, rankGradientColor } from "../utils.js";
+import { esc, fmtNum, fmtPct, rankGradientColor, rankGradientTextColor } from "../utils.js";
 import { setHtml } from "./dom.js";
 
 export function populateTrendSelect(store) {
@@ -57,17 +57,18 @@ export function renderRankings(store) {
               ? 0.0 + (i / Math.max(1, arr.length - 1)) * 0.35
               : 1.0 - (i / Math.max(1, arr.length - 1)) * 0.35;
             const col = rankGradientColor(t);
+            const txtCol = rankGradientTextColor(t);
             const bg = rankGradientColor(t, 0.14);
             const barW = Math.max(6, Math.min(100, (Math.max(0, x.pct) / maxZamPct) * 100)).toFixed(1);
             return `
           <tr data-slug="${esc(x.slug)}" tabindex="0" class="${x.slug === "van" ? "is-van" : ""}">
-            <td><span class="rank-num mono" style="background:${bg};color:${col}">${i + 1}.</span></td>
+            <td><span class="rank-num mono" style="background:${bg};color:${txtCol}">${i + 1}.</span></td>
             <td><strong>${x.slug === "van" ? "★ " : ""}${esc(x.il)}</strong></td>
             <td class="num mono">${fmtNum(x.p0)}</td>
             <td class="num mono">${fmtNum(x.p26)}</td>
             <td class="num mono">
               <div class="mini-bar-wrap">
-                <span style="color:${col};font-weight:700">${fmtPct(x.pct)}</span>
+                <span style="color:${txtCol};font-weight:700">${fmtPct(x.pct)}</span>
                 <span class="mini-bar-track" aria-hidden="true"><span class="mini-bar-fill" style="width:${barW}%;background:${col}"></span></span>
               </div>
             </td>
@@ -90,16 +91,17 @@ export function renderRankings(store) {
               ? 0.0 + (i / Math.max(1, arr.length - 1)) * 0.35
               : 1.0 - (i / Math.max(1, arr.length - 1)) * 0.35;
             const col = rankGradientColor(t);
+            const txtCol = rankGradientTextColor(t);
             const bg = rankGradientColor(t, 0.14);
             const barW = Math.max(6, Math.min(100, (x.p26 / max26Price) * 100)).toFixed(1);
             return `
           <tr data-slug="${esc(x.slug)}" tabindex="0" class="${x.slug === "van" ? "is-van" : ""}">
-            <td><span class="rank-num mono" style="background:${bg};color:${col}">${i + 1}.</span></td>
+            <td><span class="rank-num mono" style="background:${bg};color:${txtCol}">${i + 1}.</span></td>
             <td><strong>${x.slug === "van" ? "★ " : ""}${esc(x.il)}</strong></td>
             <td class="td-region">${esc(x.region)}</td>
             <td class="num mono">
               <div class="mini-bar-wrap">
-                <strong style="color:${col}">${fmtNum(x.p26)} ₺</strong>
+                <strong style="color:${txtCol}">${fmtNum(x.p26)} ₺</strong>
                 <span class="mini-bar-track" aria-hidden="true"><span class="mini-bar-fill" style="width:${barW}%;background:${col}"></span></span>
               </div>
             </td>

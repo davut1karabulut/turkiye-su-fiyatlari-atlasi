@@ -111,6 +111,10 @@ class AtlasApp {
     } catch {
       // Ignore storage quota / privacy errors
     }
+    this.views.renderRankings();
+    const sorted = this.store.getSortedRegions();
+    this.views.renderRegionCards(sorted);
+    this.views.renderRegionTable(sorted);
     this.renderActiveTabCharts();
     if (this.activeDrawerSlug) {
       const p = this.store.getProvince(this.activeDrawerSlug);

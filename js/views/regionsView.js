@@ -2,7 +2,7 @@
  * views/regionsView.js — 7 geographical region cards and summary table.
  */
 
-import { esc, fmtNum, fmtPct, rankGradientColor, severityRatio } from "../utils.js";
+import { esc, fmtNum, fmtPct, rankGradientColor, rankGradientTextColor, severityRatio } from "../utils.js";
 import { setHtml } from "./dom.js";
 
 export function renderRegionCards(store, sortedRegions) {
@@ -20,6 +20,7 @@ export function renderRegionCards(store, sortedRegions) {
         const isDogu = rg.slug === "dogu_anadolu";
         const t = severityRatio(regVals[idx], minVal, maxVal, idx, sortedRegions.length);
         const gradColor = rankGradientColor(t);
+        const textColor = rankGradientTextColor(t);
         const gradBg = rankGradientColor(t, 0.13);
         const diffTr = rg.yr_avg !== null && trYearAvg ? rg.yr_avg - trYearAvg : null;
         const diffSign = diffTr !== null ? (diffTr >= 0 ? "+" : "") : "";
@@ -36,11 +37,11 @@ export function renderRegionCards(store, sortedRegions) {
         return `
           <article class="region-card ${isDogu ? "is-dogu" : ""}" tabindex="0" role="button" data-rslug="${esc(rg.slug)}" title="${esc(rg.name)} illerini tabloda süz">
             <div class="region-card-top">
-              <span class="region-rank mono" style="background:${gradBg};color:${gradColor}">${idx + 1}.</span>
+              <span class="region-rank mono" style="background:${gradBg};color:${textColor}">${idx + 1}.</span>
               <span class="region-name">${isDogu ? "★ " : ""}${esc(rg.name)}</span>
               ${diffTr !== null && store.regionSort === "avg" ? `<span class="region-diff mono ${diffTr >= 0 ? "pos-pct" : "neg-pct"}">${diffSign}${fmtNum(diffTr)} ₺</span>` : ""}
             </div>
-            <div class="region-card-val mono" style="color:${gradColor}">${mainVal}</div>
+            <div class="region-card-val mono" style="color:${textColor}">${mainVal}</div>
             <div class="inline-bar-track" aria-hidden="true">
               <div class="inline-bar-fill" style="width:${barWidth}%;background:${gradColor}"></div>
             </div>
@@ -89,7 +90,9 @@ export function renderRegionTable(store, sortedRegions) {
         ${sortedRegions
           .map((rg, idx) => {
             const isDogu = rg.slug === "dogu_anadolu";
-            const col = rankGradientColor(severityRatio(regVals[idx], minVal, maxVal, idx, sortedRegions.length));
+            const t = severityRatio(regVals[idx], minVal, maxVal, idx, sortedRegions.length);
+            const col = rankGradientColor(t);
+            const txtCol = rankGradientTextColor(t);
             return `
               <tr data-rslug="${esc(rg.slug)}" tabindex="0" class="${isDogu ? "is-van" : ""}">
                 <td>
@@ -97,7 +100,7 @@ export function renderRegionTable(store, sortedRegions) {
                     <span><span class="reg-dot" style="background:${col}"></span>${isDogu ? "★ " : ""}${esc(rg.name)}</span>
                   </div>
                 </td>
-                <td class="mono"><strong style="color:${col}">${idx + 1}.</strong></td>
+                <td class="mono"><strong style="color:${txtCol}">${idx + 1}.</strong></td>
                 <td class="mono">${rg.count_2026}/${rg.total_provinces}</td>
                 <td class="mono">${fmtNum(rg.by_year?.["2016"]?.avg)}</td>
                 <td class="mono">${fmtNum(rg.by_year?.["2019"]?.avg)}</td>
