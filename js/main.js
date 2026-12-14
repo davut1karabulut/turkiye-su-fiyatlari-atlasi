@@ -71,8 +71,11 @@ class AtlasApp {
     if (progressEl) progressEl.style.width = "0%";
     document.getElementById("backToTop")?.classList.remove("visible");
 
-    // Re-render charts in newly visible tab so Chart.js measures real canvas dimensions
-    requestAnimationFrame(() => this.renderActiveTabCharts());
+    // Prevent browser native fragment anchor auto-scroll from hiding the global control bar
+    requestAnimationFrame(() => {
+      window.scrollTo({ top: 0, behavior: "instant" });
+      this.renderActiveTabCharts();
+    });
   }
 
   renderActiveTabCharts() {
@@ -499,7 +502,7 @@ class AtlasApp {
     });
 
     // Delegated Rankings clicks
-    document.getElementById("siralamalar")?.addEventListener("click", (e) => {
+    document.getElementById("panel-siralamalar")?.addEventListener("click", (e) => {
       const row = e.target.closest("tr[data-slug]");
       if (row) this.openDrawer(row.dataset.slug);
     });

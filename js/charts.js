@@ -203,6 +203,7 @@ export class ChartManager {
         responsive: true,
         maintainAspectRatio: false,
         animation: { duration: 220 },
+        layout: { padding: { left: 8, right: 8, top: 6 } },
         interaction: { mode: "index", intersect: false },
         plugins: {
           legend: {
