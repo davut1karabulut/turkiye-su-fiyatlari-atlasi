@@ -142,9 +142,9 @@ body {
 .nav-links a {
   text-decoration: none;
   color: var(--text-muted);
-  font-size: 0.82rem;
+  font-size: 0.81rem;
   font-weight: 600;
-  padding: 6px 12px;
+  padding: 6px 10px;
   border-radius: 7px;
   white-space: nowrap;
   transition: background 0.15s var(--ease), color 0.15s var(--ease);
@@ -1310,8 +1310,11 @@ body {
 .footer-links a:hover { text-decoration: underline; }
 
 /* ==================== RESPONSIVE: CLEAN & SIMPLE LIST EXPERIENCE ==================== */
-@media (max-width: 1180px) {
+@media (max-width: 1320px) {
   .nav-state-pill { display: none; }
+}
+
+@media (max-width: 1180px) {
   .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .charts-two-col, .rankings-grid, .compare-grid, .sources-list { grid-template-columns: 1fr; }
   .hero { grid-template-columns: 1fr; padding: 24px 0 18px; }
@@ -1322,7 +1325,7 @@ body {
   .region-card:nth-child(7) { grid-column: span 6; }
 }
 
-@media (max-width: 1020px) {
+@media (max-width: 1120px) {
   .nav-links { display: none; }
   .mobile-nav-strip { display: flex; }
 }

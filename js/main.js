@@ -67,19 +67,24 @@ class AtlasApp {
     }
 
     window.scrollTo({ top: 0, behavior: "instant" });
+    const progressEl = document.getElementById("scrollProgress");
+    if (progressEl) progressEl.style.width = "0%";
+    document.getElementById("backToTop")?.classList.remove("visible");
 
     // Re-render charts in newly visible tab so Chart.js measures real canvas dimensions
-    requestAnimationFrame(() => {
-      if (next === "bolgeler") {
-        this.renderRegions();
-      } else if (next === "grafikler") {
-        this.charts.renderTrendChart();
-        this.charts.renderZamChart();
-        this.charts.renderBarYearChart();
-      } else if (next === "kiyasla") {
-        this.renderCompare();
-      }
-    });
+    requestAnimationFrame(() => this.renderActiveTabCharts());
+  }
+
+  renderActiveTabCharts() {
+    if (this.activeTab === "bolgeler") {
+      this.renderRegions();
+    } else if (this.activeTab === "grafikler") {
+      this.charts.renderTrendChart();
+      this.charts.renderZamChart();
+      this.charts.renderBarYearChart();
+    } else if (this.activeTab === "kiyasla") {
+      this.renderCompare();
+    }
   }
 
   restoreTheme() {
@@ -106,11 +111,7 @@ class AtlasApp {
     } catch {
       // Ignore storage quota / privacy errors
     }
-    this.renderRegions();
-    this.charts.renderTrendChart();
-    this.charts.renderZamChart();
-    this.charts.renderBarYearChart();
-    this.renderCompare();
+    this.renderActiveTabCharts();
     if (this.activeDrawerSlug) {
       const p = this.store.getProvince(this.activeDrawerSlug);
       if (p) this.charts.renderDrawerChart(p);
@@ -150,12 +151,20 @@ class AtlasApp {
       s.tableSortDir = "asc";
     }
     this.views.renderHeroAndKPIs();
-    this.renderRegions();
-    this.charts.renderTrendChart();
-    this.charts.renderZamChart();
     this.views.renderRankings();
     this.views.renderMainTable();
-    this.renderCompare();
+    this.renderActiveTabCharts();
+    if (this.activeTab !== "bolgeler") {
+      const sorted = this.store.getSortedRegions();
+      this.views.renderRegionCards(sorted);
+      this.views.renderRegionTable(sorted);
+    }
+    if (this.activeTab !== "kiyasla") {
+      const active = this.store.compareSlugs
+        .map((slug) => (slug ? this.store.getProvince(slug) : null))
+        .filter(Boolean);
+      this.views.renderCompareTable(active);
+    }
   }
 
   renderRegions() {
@@ -335,6 +344,10 @@ class AtlasApp {
     document.querySelector(".brand")?.addEventListener("click", (e) => {
       e.preventDefault();
       this.switchTab("ozet");
+    });
+    document.getElementById("navActiveState")?.addEventListener("click", (e) => {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: "smooth" });
     });
     window.addEventListener("hashchange", () => {
       const hashTab = window.location.hash.replace("#", "");
