@@ -5,7 +5,7 @@
  */
 
 import { MAP_LAKES, MAP_LAND, MAP_PROVINCES, MAP_SEAS, MAP_VIEWBOX } from "../mapData.js";
-import { esc, fmtNum, fmtPct, rankGradientColor, severityRatio } from "../utils.js";
+import { esc, fmtNum, fmtPct, isLightHex, rankGradientColor, severityRatio } from "../utils.js";
 import { setHtml, setText } from "./dom.js";
 
 const SHORT_NAMES = Object.freeze({
@@ -42,9 +42,9 @@ function formatCompactPct(val) {
   return `%${fmtNum(val, 0)}`;
 }
 
-/** Consistent high-contrast white label with dark halo works cleanly across the entire red->amber->green palette. */
-function labelThemeForRatio() {
-  return "on-dark";
+/** Automatically switch between white and dark ink based on actual WCAG luminance of the fill color. */
+function labelClassForFill(hex) {
+  return isLightHex(hex) ? "map-lbl-dark" : "map-lbl-light";
 }
 
 export function renderTurkeyMap(store) {
@@ -129,7 +129,7 @@ export function renderTurkeyMap(store) {
     if (hasVal) {
       const t = severityRatio(val, minVal, maxVal, rank - 1, filledCount);
       fill = rankGradientColor(t);
-      lblCls = labelThemeForRatio(t) === "on-dark" ? "map-lbl-light" : "map-lbl-dark";
+      lblCls = labelClassForFill(fill);
     }
 
     const displayVal = hasVal ? (isZam ? formatCompactPct(val) : formatCompactPrice(val)) : "";

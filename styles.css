@@ -824,10 +824,10 @@ main.container { flex: 1; width: 100%; }
   border: 1px solid var(--border);
 }
 .scale-bar {
-  width: 72px;
-  height: 7px;
+  width: 96px;
+  height: 8px;
   border-radius: 999px;
-  background: linear-gradient(90deg, #c44557 0%, #d49438 45%, #84a64e 75%, #208567 100%);
+  background: linear-gradient(90deg, #b71c1c 0%, #e53935 20%, #ff8f00 40%, #fdd835 60%, #9ccc65 80%, #2e7d32 100%);
 }
 
 .card {

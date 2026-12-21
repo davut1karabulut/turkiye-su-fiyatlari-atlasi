@@ -92,29 +92,34 @@ export function heatBg(val, min, max, isPct, enabled) {
 }
 
 /**
- * Smooth green -> warm amber -> coral -> soft red color gradient.
- * t = 0 => lowest / cheapest (soft emerald green)
- * t = 1 => highest / most expensive (soft crimson red)
+ * Smooth 6-stop severity gradient:
+ * #2E7D32 (Ucuz) -> #9CCC65 (Uygun) -> #FDD835 (Orta) -> #FF8F00 (Orta-üst) -> #E53935 (Pahalı) -> #B71C1C (Çok pahalı)
  */
 const GRADIENT_STOPS = [
-  [0.0, [32, 133, 103]],   // #208567 soft emerald
-  [0.35, [132, 166, 78]],  // #84a64e soft olive-green
-  [0.65, [212, 148, 56]],  // #d49438 warm amber
-  [1.0, [196, 69, 87]]     // #c44557 soft crimson
+  [0.0, [46, 125, 50]],    // #2E7D32 Ucuz (Koyu yeşil)
+  [0.2, [156, 204, 101]],  // #9CCC65 Uygun (Açık yeşil)
+  [0.4, [253, 216, 53]],   // #FDD835 Orta (Sarı)
+  [0.6, [255, 143, 0]],    // #FF8F00 Orta-üst (Turuncu)
+  [0.8, [229, 57, 53]],    // #E53935 Pahalı (Kırmızı)
+  [1.0, [183, 28, 28]]     // #B71C1C Çok pahalı (Koyu kırmızı)
 ];
 
 const TEXT_STOPS_LIGHT = [
-  [0.0, [21, 106, 79]],    // #156a4f (>= 6.2:1 on white)
-  [0.35, [77, 107, 26]],   // #4d6b1a (>= 5.9:1 on white)
-  [0.65, [154, 90, 12]],   // #9a5a0c (>= 5.4:1 on white)
-  [1.0, [176, 52, 71]]     // #b03447 (>= 5.4:1 on white)
+  [0.0, [32, 99, 36]],     // #206324 (>= 7.1:1 on white)
+  [0.2, [75, 115, 27]],    // #4b731b (>= 5.4:1 on white)
+  [0.4, [138, 104, 0]],    // #8a6800 (>= 5.0:1 on white)
+  [0.6, [179, 92, 0]],     // #b35c00 (>= 4.6:1 on white)
+  [0.8, [198, 40, 40]],    // #c62828 (>= 5.6:1 on white)
+  [1.0, [154, 20, 20]]     // #9a1414 (>= 7.9:1 on white)
 ];
 
 const TEXT_STOPS_DARK = [
-  [0.0, [84, 207, 165]],   // #54cfa5 (>= 8.4:1 on #161f30)
-  [0.35, [168, 209, 102]], // #a8d166 (>= 9.7:1 on #161f30)
-  [0.65, [240, 179, 92]],  // #f0b35c (>= 8.8:1 on #161f30)
-  [1.0, [242, 124, 141]]   // #f27c8d (>= 6.4:1 on #161f30)
+  [0.0, [102, 187, 106]],  // #66bb6a
+  [0.2, [174, 213, 129]],  // #aed581
+  [0.4, [255, 224, 92]],   // #ffe05c
+  [0.6, [255, 183, 77]],   // #ffb74d
+  [0.8, [239, 107, 104]],  // #ef6b68
+  [1.0, [255, 82, 82]]     // #ff5252
 ];
 
 function interpolateStops(stops, t, alpha = 1) {
@@ -139,6 +144,21 @@ function interpolateStops(stops, t, alpha = 1) {
 
 export function rankGradientColor(t, alpha = 1) {
   return interpolateStops(GRADIENT_STOPS, t, alpha);
+}
+
+/** True when a hex fill color is bright enough that dark ink gives better legibility than white. */
+export function isLightHex(hex) {
+  const h = String(hex || "").replace("#", "");
+  if (h.length !== 6) return false;
+  const toLin = (v) => {
+    const c = v / 255;
+    return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+  };
+  const r = toLin(parseInt(h.slice(0, 2), 16));
+  const g = toLin(parseInt(h.slice(2, 4), 16));
+  const b = toLin(parseInt(h.slice(4, 6), 16));
+  const lum = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  return lum > 0.34;
 }
 
 /** Theme-aware WCAG AA compliant text color matching the red-to-green severity scale. */

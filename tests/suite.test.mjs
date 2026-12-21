@@ -55,8 +55,8 @@ test("Utils: Turkish normalization, number formatting & red-to-green gradient", 
   assert.equal(fmtNum(51.94), "51,94");
   assert.equal(fmtNum(null), "—");
   assert.equal(fmtPct(125.4), "%125,4");
-  assert.equal(rankGradientColor(1), "#c44557");
-  assert.equal(rankGradientColor(0), "#208567");
+  assert.equal(rankGradientColor(1), "#b71c1c");
+  assert.equal(rankGradientColor(0), "#2e7d32");
   assert.equal(severityRatio(100, 10, 100, 0, 10), 1);
   assert.equal(severityRatio(10, 10, 100, 9, 10), 0);
 });
