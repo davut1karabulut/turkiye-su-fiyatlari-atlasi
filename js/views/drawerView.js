@@ -2,9 +2,9 @@
  * views/drawerView.js — Slide-over province detail drawer with lazy-loaded PDF evidence support.
  */
 
-import { SOURCE_LABELS } from "../config.js?v=20261221_1";
-import { esc, fmtNum, safeUrl } from "../utils.js?v=20261221_1";
-import { setHtml, setText } from "./dom.js?v=20261221_1";
+import { SOURCE_LABELS } from "../config.js?v=20261221_10";
+import { esc, fmtNum, safeUrl } from "../utils.js?v=20261221_10";
+import { setHtml, setText } from "./dom.js?v=20261221_10";
 
 export function renderDrawerContent(store, province, evidence = null, isLoadingEvidence = false) {
   const m = store.mode();

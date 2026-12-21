@@ -3,8 +3,8 @@
  * Single Responsibility: Data access, caching, filtering, and state management.
  */
 
-import { PERIODS } from "./config.js?v=20261221_1";
-import { trNorm } from "./utils.js?v=20261221_1";
+import { PERIODS } from "./config.js?v=20261221_10";
+import { trNorm } from "./utils.js?v=20261221_10";
 
 export class AtlasStore {
   constructor(rawData) {

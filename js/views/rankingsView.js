@@ -2,9 +2,9 @@
  * views/rankingsView.js — Trend chips, Top/Bottom 10 ranking tables, and 4-province comparator.
  */
 
-import { COLORS, PALETTE } from "../config.js?v=20261221_1";
-import { esc, fmtNum, fmtPct, rankGradientColor, rankGradientTextColor } from "../utils.js?v=20261221_1";
-import { setHtml, setText } from "./dom.js?v=20261221_1";
+import { PALETTE } from "../config.js?v=20261221_10";
+import { esc, fmtNum, fmtPct, rankGradientColor, rankGradientTextColor } from "../utils.js?v=20261221_10";
+import { setHtml, setText } from "./dom.js?v=20261221_10";
 
 export function populateTrendSelect(store) {
   const sel = document.getElementById("trendAddSelect");
@@ -40,10 +40,18 @@ export function renderRankings(store) {
   const isTot = store.isTotal();
 
   const rankable = store.getPeriodRankable();
-  const topZam = rankable.slice(0, 15);
-  const botZam = [...rankable].slice(-15).reverse();
-  const top26 = m.prices_2026_sorted.slice(0, 15);
-  const bot26 = [...m.prices_2026_sorted].slice(-15).reverse();
+  const zamLimit = Math.min(15, Math.floor(rankable.length / 2));
+  const p26Limit = Math.min(15, Math.floor(m.prices_2026_sorted.length / 2));
+
+  setText("rankTopZamHeading", `En Fazla Zam Yapan ${zamLimit} İl`);
+  setText("rankBotZamHeading", `En Az Zam Yapan ${zamLimit} İl`);
+  setText("rankTop26Heading", `2026'da En Pahalı ${p26Limit} İl`);
+  setText("rankBot26Heading", `2026'da En Ucuz ${p26Limit} İl`);
+
+  const topZam = rankable.slice(0, zamLimit);
+  const botZam = [...rankable].slice(-zamLimit).reverse();
+  const top26 = m.prices_2026_sorted.slice(0, p26Limit);
+  const bot26 = [...m.prices_2026_sorted].slice(-p26Limit).reverse();
 
   const maxZamPct = rankable.length ? Math.max(...rankable.map((x) => Math.max(0, x.pct)), 1) : 1;
   const max26Price = m.prices_2026_sorted.length ? Math.max(...m.prices_2026_sorted.map((x) => x.p26), 1) : 1;

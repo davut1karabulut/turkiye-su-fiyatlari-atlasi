@@ -2,8 +2,8 @@
  * views/heroView.js — Global selects, section headers, 4 KPI cards, and compact scope strip.
  */
 
-import { esc, fmtNum, fmtPct } from "../utils.js?v=20261221_1";
-import { setHtml, setText } from "./dom.js?v=20261221_1";
+import { esc, fmtNum, fmtPct } from "../utils.js?v=20261221_10";
+import { setHtml, setText } from "./dom.js?v=20261221_10";
 
 export function populateSelects(store) {
   const m = store.mode();
