@@ -4,9 +4,9 @@
  * Provinces without data for the selected view/year render pure white (#ffffff).
  */
 
-import { MAP_LAKES, MAP_LAND, MAP_PROVINCES, MAP_SEAS, MAP_VIEWBOX } from "../mapData.js";
-import { esc, fmtNum, fmtPct, isLightHex, rankGradientColor, severityRatio } from "../utils.js";
-import { setHtml, setText } from "./dom.js";
+import { MAP_LAKES, MAP_LAND, MAP_PROVINCES, MAP_SEAS, MAP_VIEWBOX } from "../mapData.js?v=20261221_1";
+import { esc, fmtNum, fmtPct, isLightHex, rankGradientColor, severityRatio } from "../utils.js?v=20261221_1";
+import { setHtml, setText } from "./dom.js?v=20261221_1";
 
 const SHORT_NAMES = Object.freeze({
   afyonkarahisar: "Afyon",

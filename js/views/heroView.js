@@ -2,8 +2,8 @@
  * views/heroView.js — Hero controls, meta coverage card, 5 KPI cards, and Van spotlight banner.
  */
 
-import { esc, fmtNum, fmtPct } from "../utils.js";
-import { setHtml, setText } from "./dom.js";
+import { esc, fmtNum, fmtPct } from "../utils.js?v=20261221_1";
+import { setHtml, setText } from "./dom.js?v=20261221_1";
 
 export function populateSelects(store) {
   const m = store.mode();

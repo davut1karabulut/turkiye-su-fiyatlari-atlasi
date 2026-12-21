@@ -2,8 +2,8 @@
  * views/regionsView.js — 7 geographical region cards and summary table.
  */
 
-import { esc, fmtNum, fmtPct, rankGradientColor, rankGradientTextColor, severityRatio } from "../utils.js";
-import { setHtml } from "./dom.js";
+import { esc, fmtNum, fmtPct, rankGradientColor, rankGradientTextColor, severityRatio } from "../utils.js?v=20261221_1";
+import { setHtml } from "./dom.js?v=20261221_1";
 
 export function renderRegionCards(store, sortedRegions) {
   const per = store.period();

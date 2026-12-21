@@ -2,8 +2,8 @@
  * views/tableView.js — 81-province data matrix, official sources catalog, and ⌘K Quick Jump dropdown.
  */
 
-import { esc, fmtNum, fmtPct, heatBg, safeUrl, trNorm } from "../utils.js";
-import { setHtml, setText } from "./dom.js";
+import { esc, fmtNum, fmtPct, heatBg, safeUrl, trNorm } from "../utils.js?v=20261221_1";
+import { setHtml, setText } from "./dom.js?v=20261221_1";
 
 export function renderMainTable(store) {
   const per = store.period();

@@ -4,11 +4,11 @@
  * manages theme persistence, drawer transitions, scrollspy, and delegated UI events.
  */
 
-import { ICONS, THEME_STORAGE_KEY, VALID_THEMES } from "./config.js";
-import { ChartManager } from "./charts.js";
-import { AtlasStore } from "./store.js";
-import { debounce, showToast } from "./utils.js";
-import { AtlasViews } from "./views.js";
+import { ICONS, THEME_STORAGE_KEY, VALID_THEMES } from "./config.js?v=20261221_1";
+import { ChartManager } from "./charts.js?v=20261221_1";
+import { AtlasStore } from "./store.js?v=20261221_1";
+import { debounce, showToast } from "./utils.js?v=20261221_1";
+import { AtlasViews } from "./views.js?v=20261221_1";
 
 const VALID_TABS = new Set(["ozet", "bolgeler", "grafikler", "siralamalar", "tablo", "kiyasla", "kaynaklar"]);
 
@@ -42,6 +42,7 @@ class AtlasApp {
   }
 
   init() {
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
     this.restoreTheme();
     this.wireEvents();
     this.renderAll();
