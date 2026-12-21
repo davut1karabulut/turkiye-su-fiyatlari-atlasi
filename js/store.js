@@ -39,6 +39,8 @@ export class AtlasStore {
     // UI State
     this.activeMetric = rawData.default_metric === "su" ? "su" : "total";
     this.activePeriod = "5y"; // 1y | 3y | 5y | 7y | 10y
+    this.mapMode = "price"; // price | zam
+    this.mapYear = "2026";
     this.regionYear = "2026";
     this.regionSort = "avg"; // avg | zam
 

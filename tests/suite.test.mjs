@@ -11,6 +11,7 @@ import vm from "node:vm";
 import { fileURLToPath } from "node:url";
 
 import { PERIODS } from "../js/config.js";
+import { MAP_PROVINCES, MAP_VIEWBOX } from "../js/mapData.js";
 import { AtlasStore } from "../js/store.js";
 import { esc, fmtNum, fmtPct, rankGradientColor, safeColor, safeUrl, severityRatio, trNorm } from "../js/utils.js";
 
@@ -105,7 +106,10 @@ test("Store: Filtering & sorting across views work without error", () => {
 
 test("Data Integrity: light data.js + lazy data_evidence.json stay 100% consistent", () => {
   assert.equal(Object.keys(EVIDENCE).length, 81);
+  assert.equal(Object.keys(MAP_PROVINCES).length, 81);
+  assert.ok(MAP_VIEWBOX.startsWith("0 0 "));
   for (const p of SU_DATA.provinces) {
+    assert.ok(MAP_PROVINCES[p.slug]?.d, `Missing SVG geometry for ${p.slug}`);
     assert.ok(EVIDENCE[p.slug], `Missing evidence entry for ${p.slug}`);
     assert.ok(EVIDENCE[p.slug].years, `Missing evidence years for ${p.slug}`);
     for (const y of SU_DATA.years) {

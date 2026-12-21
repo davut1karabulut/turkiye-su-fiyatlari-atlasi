@@ -4,6 +4,7 @@
 
 import { renderDrawerContent } from "./views/drawerView.js";
 import { populateSelects, renderHeroAndKPIs } from "./views/heroView.js";
+import { renderMapTooltipHtml, renderTurkeyMap } from "./views/mapView.js";
 import {
   populateTrendSelect,
   renderCompareSelectors,
@@ -69,5 +70,13 @@ export class AtlasViews {
 
   renderQuickJump(query) {
     return renderQuickJump(this.store, query);
+  }
+
+  renderTurkeyMap() {
+    renderTurkeyMap(this.store);
+  }
+
+  renderMapTooltipHtml(slug) {
+    return renderMapTooltipHtml(this.store, slug);
   }
 }

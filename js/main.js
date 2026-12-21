@@ -114,6 +114,7 @@ class AtlasApp {
     } catch {
       // Ignore storage quota / privacy errors
     }
+    this.views.renderTurkeyMap();
     this.views.renderRankings();
     const sorted = this.store.getSortedRegions();
     this.views.renderRegionCards(sorted);
@@ -128,6 +129,7 @@ class AtlasApp {
   renderAll() {
     this.views.populateSelects();
     this.views.renderHeroAndKPIs();
+    this.views.renderTurkeyMap();
     this.renderRegions();
     this.views.populateTrendSelect();
     this.views.renderTrendChips();
@@ -158,6 +160,7 @@ class AtlasApp {
       s.tableSortDir = "asc";
     }
     this.views.renderHeroAndKPIs();
+    this.views.renderTurkeyMap();
     this.views.renderRankings();
     this.views.renderMainTable();
     this.renderActiveTabCharts();
@@ -403,6 +406,17 @@ class AtlasApp {
       }
     });
 
+    // Interactive Turkey Map controls & delegated hover/click
+    this._bindSegmented("#mapModeGroup", (btn) => {
+      s.mapMode = btn.dataset.mapmode;
+      this.views.renderTurkeyMap();
+    });
+    document.getElementById("mapYearSelect")?.addEventListener("change", (e) => {
+      s.mapYear = e.target.value;
+      this.views.renderTurkeyMap();
+    });
+    this._wireMapEvents();
+
     // Delegated Region cards & table rows
     document.getElementById("regionCardsGrid")?.addEventListener("click", (e) => {
       const card = e.target.closest(".region-card[data-rslug]");
@@ -570,6 +584,62 @@ class AtlasApp {
     // Scrollspy, Scroll Progress & Back-to-Top (rAF-throttled)
     this._wireScrollUI();
     this._wireQuickJump();
+  }
+
+  _wireMapEvents() {
+    const stage = document.getElementById("turkeyMapStage");
+    const wrap = document.getElementById("turkeyMapWrap");
+    const tooltip = document.getElementById("mapTooltip");
+    if (!stage || !wrap || !tooltip) return;
+
+    let hoveredSlug = null;
+
+    const positionTooltip = (clientX, clientY) => {
+      const rect = stage.getBoundingClientRect();
+      const ttW = tooltip.offsetWidth || 220;
+      const ttH = tooltip.offsetHeight || 110;
+      let left = clientX - rect.left + 14;
+      let top = clientY - rect.top - ttH - 10;
+      if (left + ttW > rect.width - 8) left = clientX - rect.left - ttW - 14;
+      if (left < 8) left = 8;
+      if (top < 8) top = clientY - rect.top + 16;
+      if (top + ttH > rect.height - 8) top = Math.max(8, rect.height - ttH - 8);
+      tooltip.style.left = `${left}px`;
+      tooltip.style.top = `${top}px`;
+    };
+
+    wrap.addEventListener("mouseover", (e) => {
+      const pathEl = e.target.closest(".map-prov[data-slug]");
+      if (!pathEl) return;
+      const slug = pathEl.dataset.slug;
+      if (slug !== hoveredSlug) {
+        hoveredSlug = slug;
+        tooltip.innerHTML = this.views.renderMapTooltipHtml(slug);
+      }
+      tooltip.classList.remove("hidden");
+      positionTooltip(e.clientX, e.clientY);
+    });
+
+    wrap.addEventListener("mousemove", (e) => {
+      if (!hoveredSlug) return;
+      const pathEl = e.target.closest(".map-prov[data-slug]");
+      if (!pathEl) {
+        hoveredSlug = null;
+        tooltip.classList.add("hidden");
+        return;
+      }
+      positionTooltip(e.clientX, e.clientY);
+    });
+
+    wrap.addEventListener("mouseleave", () => {
+      hoveredSlug = null;
+      tooltip.classList.add("hidden");
+    });
+
+    wrap.addEventListener("click", (e) => {
+      const pathEl = e.target.closest(".map-prov[data-slug]");
+      if (pathEl) this.openDrawer(pathEl.dataset.slug);
+    });
   }
 
   _wireQuickJump() {

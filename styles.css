@@ -558,6 +558,171 @@ main.container { flex: 1; width: 100%; }
 .kpi-value { font-size: 1.44rem; font-weight: 800; letter-spacing: -0.025em; line-height: 1.15; }
 .kpi-sub { font-size: 0.78rem; color: var(--text-muted); line-height: 1.38; }
 
+/* ==================== INTERACTIVE TURKEY 81-PROVINCE MAP ==================== */
+.map-card { padding: 18px 20px; }
+.map-head-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.map-head-title h2 {
+  margin: 0;
+  font-size: 1.08rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.turkey-map-stage {
+  position: relative;
+  width: 100%;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 8px;
+  overflow: hidden;
+}
+.turkey-map-wrap { width: 100%; }
+.turkey-map-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.map-prov {
+  stroke: #ffffff;
+  stroke-width: 0.9;
+  stroke-linejoin: round;
+  cursor: pointer;
+  transition: filter 0.14s var(--ease), stroke-width 0.14s var(--ease);
+}
+.map-prov.is-empty {
+  stroke: #cbd5e1;
+  stroke-width: 1;
+}
+[data-theme="dark"] .map-prov { stroke: #0f1624; }
+[data-theme="dark"] .map-prov.is-empty { stroke: #475569; }
+.map-prov:hover, .map-prov:focus-visible {
+  filter: brightness(1.06);
+  stroke: #18212f;
+  stroke-width: 1.7;
+  outline: none;
+}
+[data-theme="dark"] .map-prov:hover,
+[data-theme="dark"] .map-prov:focus-visible {
+  stroke: #f8fafc;
+}
+.map-label {
+  pointer-events: none;
+  text-anchor: middle;
+  user-select: none;
+}
+.map-lbl-name {
+  font-family: "Plus Jakarta Sans", -apple-system, sans-serif;
+  font-size: 6.4px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.map-lbl-val {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 8.2px;
+  font-weight: 800;
+}
+.map-label.is-sm .map-lbl-name { font-size: 5.5px; }
+.map-label.is-sm .map-lbl-val { font-size: 7.1px; }
+.map-label.is-xs .map-lbl-val { font-size: 6.6px; }
+.map-lbl-light text {
+  fill: #ffffff;
+  paint-order: stroke;
+  stroke: rgba(15, 23, 42, 0.5);
+  stroke-width: 1.6px;
+  stroke-linejoin: round;
+}
+.map-lbl-dark text {
+  fill: #18212f;
+  paint-order: stroke;
+  stroke: rgba(255, 255, 255, 0.78);
+  stroke-width: 1.8px;
+  stroke-linejoin: round;
+}
+.map-label.is-missing-lbl text {
+  fill: #94a3b8;
+  font-size: 5.8px;
+  font-weight: 600;
+}
+[data-theme="dark"] .map-label.is-missing-lbl text { fill: #64748b; }
+
+.map-tooltip {
+  position: absolute;
+  z-index: 20;
+  pointer-events: none;
+  min-width: 205px;
+  max-width: 260px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-lg);
+  font-size: 0.78rem;
+  color: var(--text);
+}
+.mtt-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 2px;
+}
+.mtt-head strong { font-size: 0.9rem; font-weight: 800; }
+.mtt-head span { font-size: 0.71rem; color: var(--text-soft); font-weight: 600; }
+.mtt-kurum { font-size: 0.72rem; color: var(--text-soft); margin-bottom: 6px; }
+.mtt-val { font-size: 1.05rem; font-weight: 800; color: var(--primary); margin-bottom: 4px; }
+.mtt-val small { font-size: 0.75rem; font-weight: 600; color: var(--text-muted); }
+.mtt-row { font-size: 0.74rem; color: var(--text-muted); line-height: 1.4; }
+.mtt-empty { font-size: 0.75rem; color: var(--text-soft); font-style: italic; margin: 4px 0; }
+.mtt-hint {
+  margin-top: 6px;
+  padding-top: 5px;
+  border-top: 1px solid var(--border);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.map-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+.map-legend-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.map-missing-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+.map-missing-swatch {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  background: #ffffff;
+  border: 1.5px solid #cbd5e1;
+  display: inline-block;
+}
+[data-theme="dark"] .map-missing-swatch {
+  background: #243044;
+  border-color: #475569;
+}
+.map-click-hint { font-size: 0.74rem; color: var(--text-soft); font-weight: 600; }
+
 /* ==================== SECTIONS & CARDS ==================== */
 .section { margin-bottom: 46px; scroll-margin-top: 78px; }
 .section-perf {
@@ -1267,7 +1432,9 @@ main.container { flex: 1; width: 100%; }
   .section { margin-bottom: 30px; }
   .section-head { gap: 10px; padding-bottom: 10px; }
   .section-head h2 { font-size: 1.08rem; }
-  .chart-card, .rank-card, .compare-card { padding: 14px; }
+  .chart-card, .rank-card, .compare-card, .map-card { padding: 14px; }
+  .turkey-map-stage { padding: 4px; }
+  .map-click-hint { display: none; }
   .card-head { gap: 10px; }
   .card-head h3 { font-size: 0.94rem; }
 

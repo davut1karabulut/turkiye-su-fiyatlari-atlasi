@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=20261214_solid20" />
+  <link rel="stylesheet" href="./styles.css?v=20261214_solid21" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js" integrity="sha384-NrKB+u6Ts6AtkIhwPixiKTzgSKNblyhlk0Sohlgar9UHUBzai/sgnNNWWd291xqt" crossorigin="anonymous" defer></script>
 </head>
 <body>
@@ -157,6 +157,45 @@
       <article class="kpi-card" id="kpiMin2026" tabindex="0" role="button"></article>
       <article class="kpi-card" id="kpiAvg2026" tabindex="0" role="button"></article>
       <article class="kpi-card" id="kpiMaxZam" tabindex="0" role="button"></article>
+    </section>
+
+    <!-- 81-Province Interactive Turkey Map -->
+    <section class="section mt-0" aria-label="Türkiye 81 İl Haritası">
+      <div class="card map-card" id="turkeyMapCard">
+        <div class="card-head">
+          <div class="map-head-title">
+            <h2 id="mapTitle">Türkiye 81 İl 2026 Yılı Su + Atıksu Fiyat Haritası (TL/m³)</h2>
+            <span class="badge badge-blue" id="mapFilledBadge">65 / 81 il verili</span>
+          </div>
+          <div class="controls-row">
+            <select id="mapYearSelect" class="select-input year-select" aria-label="Harita yılı"></select>
+            <div class="seg-group" id="mapModeGroup">
+              <button class="seg-btn active" data-mapmode="price">Fiyat (TL/m³)</button>
+              <button class="seg-btn" data-mapmode="zam">Zam (%)</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="turkey-map-stage" id="turkeyMapStage">
+          <div id="turkeyMapWrap" class="turkey-map-wrap"></div>
+          <div id="mapTooltip" class="map-tooltip hidden" role="tooltip"></div>
+        </div>
+
+        <div class="map-footer">
+          <div class="scale-legend" aria-label="Harita renk ölçeği">
+            <span>En Pahalı / Yüksek</span>
+            <span class="scale-bar" aria-hidden="true"></span>
+            <span>En Ucuz / Düşük</span>
+          </div>
+          <div class="map-legend-right">
+            <span class="map-missing-chip">
+              <span class="map-missing-swatch" aria-hidden="true"></span>
+              <span id="mapMissingLegend">Veri yok (16 il)</span>
+            </span>
+            <span class="map-click-hint">Detay ve PDF kanıtı için ile tıklayın</span>
+          </div>
+        </div>
+      </div>
     </section>
     </div>
 
@@ -475,6 +514,6 @@
   </button>
 
   <script src="./data.js?v=20261214_solid10" defer></script>
-  <script type="module" src="./js/main.js?v=20261214_solid19"></script>
+  <script type="module" src="./js/main.js?v=20261214_solid22"></script>
 </body>
 </html>
