@@ -11,7 +11,7 @@ import {
   renderCompareTable,
   renderRankings,
   renderTrendChips
-} from "./views/rankingsView.js?v=20261221_8";
+} from "./views/rankingsView.js?v=20261221_9";
 import { renderRegionCards } from "./views/regionsView.js?v=20261221_7";
 import { renderMainTable, renderQuickJump, renderSources } from "./views/tableView.js?v=20261221_7";
 
