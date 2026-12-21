@@ -82,13 +82,17 @@ export function debounce(fn, delayMs = 180) {
 
 export function heatBg(val, min, max, isPct, enabled) {
   if (!enabled || val === null || val === undefined) return "";
+  const isDark =
+    typeof document !== "undefined" &&
+    document.documentElement.getAttribute("data-theme") === "dark";
+  const alpha = isDark ? 0.2 : 0.14;
   if (isPct) {
-    if (val < 0) return "background: rgba(32,133,103,0.12);";
+    if (val < 0) return `background: ${rankGradientColor(0, alpha)};`;
     const t = Math.min(1, Math.max(0, max > 0 ? val / max : 0));
-    return `background: rgba(196,69,87,${(0.03 + t * 0.18).toFixed(2)});`;
+    return `background: ${rankGradientColor(Math.min(1, 0.2 + t * 0.8), alpha)};`;
   }
-  const t = max > min ? Math.min(1, Math.max(0, (val - min) / (max - min))) : 0;
-  return `background: rgba(26,109,140,${(0.03 + t * 0.17).toFixed(2)});`;
+  const t = max > min ? Math.min(1, Math.max(0, (val - min) / (max - min))) : 0.5;
+  return `background: ${rankGradientColor(t, alpha)};`;
 }
 
 /**

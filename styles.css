@@ -463,8 +463,8 @@ main.container { flex: 1; width: 100%; }
   overflow: hidden;
 }
 [data-theme="dark"] .turkey-map-stage {
-  background: #10243a;
-  border-color: #213a56;
+  background: #102133;
+  border-color: #213750;
 }
 .turkey-map-wrap { width: 100%; }
 .turkey-map-svg {
@@ -473,15 +473,15 @@ main.container { flex: 1; width: 100%; }
   display: block;
 }
 .map-sea-bg { fill: #e3eff5; }
-[data-theme="dark"] .map-sea-bg { fill: #10243a; }
+[data-theme="dark"] .map-sea-bg { fill: #102133; }
 .map-neighbor-land {
   fill: #eef2f5;
   stroke: #c6d7e2;
   stroke-width: 0.65;
 }
 [data-theme="dark"] .map-neighbor-land {
-  fill: #182334;
-  stroke: #243b55;
+  fill: #172335;
+  stroke: #243950;
 }
 .map-sea-lbl {
   font-family: "Plus Jakarta Sans", -apple-system, sans-serif;
@@ -1148,6 +1148,7 @@ main.container { flex: 1; width: 100%; }
 
 .il-cell { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .td-region { text-align: left !important; color: var(--text-soft); font-size: 0.76rem; }
+.data-table thead th.th-left { text-align: left; }
 .td-left-sm { text-align: left !important; font-size: 0.77rem; }
 .td-sub-mono { color: var(--text-soft); font-size: 0.76rem; }
 .type-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
@@ -1194,7 +1195,8 @@ main.container { flex: 1; width: 100%; }
   text-decoration: none;
 }
 .src-link:hover { border-color: var(--primary); background: var(--primary-soft); }
-.src-miss { font-size: 0.75rem; color: var(--text-soft); margin: 4px 0 0; line-height: 1.42; }
+.src-su-tag { font-family: "Plus Jakarta Sans", sans-serif; font-size: 0.66rem; font-weight: 600; color: var(--text-soft); opacity: 0.9; }
+.src-miss { font-size: 0.74rem; color: var(--text-soft); margin: 4px 0 0; line-height: 1.4; }
 
 /* ==================== SLIDE-OVER DRAWER ==================== */
 .drawer-backdrop {

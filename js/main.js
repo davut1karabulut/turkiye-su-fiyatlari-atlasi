@@ -8,7 +8,7 @@ import { ICONS, THEME_STORAGE_KEY, VALID_THEMES } from "./config.js?v=20261221_1
 import { ChartManager } from "./charts.js?v=20261221_5";
 import { AtlasStore } from "./store.js?v=20261221_4";
 import { debounce, showToast } from "./utils.js?v=20261221_1";
-import { AtlasViews } from "./views.js?v=20261221_6";
+import { AtlasViews } from "./views.js?v=20261221_7";
 
 const VALID_TABS = new Set(["ozet", "bolgeler", "grafikler", "siralamalar", "tablo", "kiyasla", "kaynaklar"]);
 
@@ -117,6 +117,7 @@ class AtlasApp {
     }
     this.views.renderTurkeyMap();
     this.views.renderRankings();
+    this.views.renderMainTable();
     const sorted = this.store.getSortedRegions();
     this.views.renderRegionCards(sorted);
     this.renderActiveTabCharts();

@@ -113,7 +113,7 @@ export function renderDrawerContent(store, province, evidence = null, isLoadingE
       </div>
       <div class="drawer-kpi">
         <span>${esc(per.range)}</span>
-        <strong class="mono ${pStats.pct !== null ? "pos-pct" : ""}">${pStats.pct !== null ? `${fmtNum(pStats.kat)}x` : "—"}</strong>
+        <strong class="mono ${pStats.pct !== null ? (pStats.pct < 0 ? "neg-pct" : "pos-pct") : ""}">${pStats.pct !== null ? `${fmtNum(pStats.kat)}x` : "—"}</strong>
       </div>
     </div>
 

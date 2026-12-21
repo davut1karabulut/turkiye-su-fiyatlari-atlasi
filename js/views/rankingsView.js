@@ -180,18 +180,27 @@ export function renderCompareTable(store, activeProvinces) {
     ["2026", ...activeProvinces.map((p) => `<strong class="mono">${store.vals(p)["2026"] !== null ? `${fmtNum(store.vals(p)["2026"])} ₺` : "—"}</strong>`)],
     [
       "2026 Su / Atıksu",
-      ...activeProvinces.map(
-        (p) =>
-          `<span class="mono td-sub-mono">${p.prices["2026"] !== null ? fmtNum(p.prices["2026"]) : "—"} + ${
-            p.atiksu["2026"] !== null ? fmtNum(p.atiksu["2026"]) : "?"
-          }</span>`
-      )
+      ...activeProvinces.map((p) => {
+        const su26 = p.prices["2026"];
+        const atk26 = p.atiksu["2026"];
+        const tot26 = p.totals["2026"];
+        const txt =
+          su26 !== null && atk26 !== null
+            ? `${fmtNum(su26)} + ${fmtNum(atk26)}`
+            : tot26 !== null
+            ? "Birleşik"
+            : su26 !== null
+            ? `${fmtNum(su26)} (Saf su)`
+            : "—";
+        return `<span class="mono td-sub-mono">${txt}</span>`;
+      })
     ],
     [
       `${per.label} Zam`,
       ...activeProvinces.map((p) => {
         const st = store.periodStats(p);
-        return `<strong class="mono pos-pct">${st.pct !== null ? `${fmtPct(st.pct)} (${fmtNum(st.kat)}x)` : "—"}</strong>`;
+        const cls = st.pct !== null && st.pct < 0 ? "neg-pct" : "pos-pct";
+        return `<strong class="mono ${cls}">${st.pct !== null ? `${fmtPct(st.pct)} (${fmtNum(st.kat)}x)` : "—"}</strong>`;
       })
     ]
   ];

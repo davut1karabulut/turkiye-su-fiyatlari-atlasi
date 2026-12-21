@@ -48,7 +48,7 @@ export function renderRegionCards(store, sortedRegions) {
             <div class="region-card-hl">
               <div><span class="rhl-k">En pahalı:</span> <strong>${rg.yr_max ? esc(rg.yr_max.il) : "—"}</strong> <span class="mono">${rg.yr_max ? `${fmtNum(rg.yr_max.val)} ₺` : ""}</span></div>
               <div><span class="rhl-k">En ucuz:</span> <strong>${rg.yr_min ? esc(rg.yr_min.il) : "—"}</strong> <span class="mono">${rg.yr_min ? `${fmtNum(rg.yr_min.val)} ₺` : ""}</span></div>
-              <div><span class="rhl-k">${per.label} zam:</span> <strong class="mono pos-pct">${rg.period_avg_zam !== null ? fmtPct(rg.period_avg_zam, 1) : "—"}</strong></div>
+              <div><span class="rhl-k">${per.label} zam:</span> <strong class="mono ${rg.period_avg_zam !== null && rg.period_avg_zam < 0 ? "neg-pct" : "pos-pct"}">${rg.period_avg_zam !== null ? fmtPct(rg.period_avg_zam, 1) : "—"}</strong></div>
             </div>
           </article>
         `;

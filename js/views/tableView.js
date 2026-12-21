@@ -2,7 +2,7 @@
  * views/tableView.js — 81-province data matrix, official sources catalog, and ⌘K Quick Jump dropdown.
  */
 
-import { esc, fmtNum, fmtPct, heatBg, safeUrl, trNorm } from "../utils.js?v=20261221_1";
+import { esc, fmtNum, fmtPct, heatBg, safeUrl, trNorm } from "../utils.js?v=20261221_7";
 import { setHtml, setText } from "./dom.js?v=20261221_1";
 
 export function renderMainTable(store) {
@@ -11,22 +11,27 @@ export function renderMainTable(store) {
   const pYoyKeys = store.periodYoyKeys();
   const isTot = store.isTotal();
 
+  const pYearsDesc = [...pYears].reverse();
+  const prevYearsDesc = pYearsDesc.filter((y) => y !== "2026");
+  const pYoyDesc = [...pYoyKeys].reverse();
+
   const cols =
     store.tableView === "prices"
       ? [
           { key: "il", label: "İl" },
-          { key: "region", label: "Bölge" },
-          ...pYears.map((y) => ({ key: y, label: y })),
+          { key: "2026", label: "2026" },
           { key: "tot_pct", label: `${per.label} %` },
           { key: "kat", label: "Kat" },
+          ...prevYearsDesc.map((y) => ({ key: y, label: y })),
+          { key: "region", label: "Bölge" },
           { key: "filled", label: "Kapsam" }
         ]
       : [
           { key: "il", label: "İl" },
-          { key: "region", label: "Bölge" },
-          ...pYoyKeys.map((k) => ({ key: k, label: `${k.slice(2, 4)}→${k.slice(7, 9)}` })),
           { key: "period_pct", label: `${per.label} %` },
-          { key: "kat", label: "Kat" }
+          { key: "kat", label: "Kat" },
+          ...pYoyDesc.map((k) => ({ key: k, label: `${k.slice(2, 4)}→${k.slice(7, 9)}` })),
+          { key: "region", label: "Bölge" }
         ];
 
   setHtml(
@@ -35,7 +40,8 @@ export function renderMainTable(store) {
       .map((c) => {
         const isSorted = store.tableSortKey === c.key;
         const arrow = isSorted ? (store.tableSortDir === "asc" ? " ▲" : " ▼") : "";
-        return `<th data-sort="${esc(c.key)}" class="${isSorted ? "sorted" : ""}">${esc(c.label)}${arrow}</th>`;
+        const alignCls = c.key === "region" ? " th-left" : "";
+        return `<th data-sort="${esc(c.key)}" class="${isSorted ? "sorted" : ""}${alignCls}">${esc(c.label)}${arrow}</th>`;
       })
       .join("")}</tr>`
   );
@@ -94,28 +100,31 @@ export function renderMainTable(store) {
         const fcTotal = pYears.length;
 
         if (store.tableView === "prices") {
-          const yearTds = pYears
-            .map((y) => {
-              const v = vals[y];
-              if (v === null) {
-                const hint =
-                  isTot && p.prices[y] !== null
-                    ? `Saf Su: ${fmtNum(p.prices[y])} ₺ — Atıksu kaydı yok`
-                    : "Resmî arşivde bulunamadı";
-                return `<td class="empty-cell" title="${esc(hint)}">—</td>`;
-              }
-              const inner = y === "2026" ? `<strong>${fmtNum(v)}</strong>` : fmtNum(v);
-              const bg = heatBg(v, 0, colMax[y], false, store.useHeatmap);
-              return `<td class="mono"${bg ? ` style="${bg}"` : ""}>${inner}</td>`;
-            })
-            .join("");
+          const mkYearTd = (y) => {
+            const v = vals[y];
+            if (v === null) {
+              const hint =
+                isTot && p.prices[y] !== null
+                  ? `Saf Su: ${fmtNum(p.prices[y])} ₺ — Atıksu kaydı yok`
+                  : "Resmî arşivde bulunamadı";
+              return `<td class="empty-cell" title="${esc(hint)}">—</td>`;
+            }
+            const inner = y === "2026" ? `<strong>${fmtNum(v)}</strong>` : fmtNum(v);
+            const bg = heatBg(v, 0, colMax[y], false, store.useHeatmap);
+            return `<td class="mono"${bg ? ` style="${bg}"` : ""}>${inner}</td>`;
+          };
 
-          const totTd = pct !== null ? `<td class="mono pos-pct">${fmtPct(pct)}</td>` : `<td class="empty-cell">—</td>`;
+          const td2026 = mkYearTd("2026");
+          const prevTds = prevYearsDesc.map(mkYearTd).join("");
+          const totTd =
+            pct !== null
+              ? `<td class="mono ${pct < 0 ? "neg-pct" : "pos-pct"}">${fmtPct(pct)}</td>`
+              : `<td class="empty-cell">—</td>`;
           const katTd = kat !== null ? `<td class="mono"><strong>${fmtNum(kat)}x</strong></td>` : `<td class="empty-cell">—</td>`;
           const badgeCls =
             fc === fcTotal ? "badge-emerald" : fc >= Math.ceil(fcTotal / 2) ? "badge-blue" : fc > 0 ? "badge-amber" : "badge-slate";
           const capTd = `<td><span class="badge ${badgeCls}">${fc}/${fcTotal}</span></td>`;
-          return `<tr data-slug="${esc(p.slug)}" tabindex="0">${firstTd}${regTd}${yearTds}${totTd}${katTd}${capTd}</tr>`;
+          return `<tr data-slug="${esc(p.slug)}" tabindex="0">${firstTd}${td2026}${totTd}${katTd}${prevTds}${regTd}${capTd}</tr>`;
         }
 
         const yoy = store.yoy(p);
@@ -125,10 +134,10 @@ export function renderMainTable(store) {
           const bg = heatBg(v, 0, maxScale, true, store.useHeatmap);
           return `<td class="mono ${cls}"${bg ? ` style="${bg}"` : ""}>${fmtPct(v, 0)}</td>`;
         };
-        const annualTds = pYoyKeys.map((k) => mkPct(yoy[k], 160)).join("");
+        const annualTds = pYoyDesc.map((k) => mkPct(yoy[k], 160)).join("");
         const totTd = mkPct(pct, per.yearsNum <= 1 ? 160 : per.yearsNum <= 3 ? 450 : per.yearsNum <= 5 ? 1100 : 2300);
         const katTd = kat !== null ? `<td class="mono"><strong>${fmtNum(kat)}x</strong></td>` : `<td class="empty-cell">—</td>`;
-        return `<tr data-slug="${esc(p.slug)}" tabindex="0">${firstTd}${regTd}${annualTds}${totTd}${katTd}</tr>`;
+        return `<tr data-slug="${esc(p.slug)}" tabindex="0">${firstTd}${totTd}${katTd}${annualTds}${regTd}</tr>`;
       })
       .join("")
   );
@@ -158,13 +167,24 @@ export function renderSources(store) {
             const url = safeUrl(d.source_url || p.official_site);
             const totVal = d.total_su_atiksu ?? p.totals[y];
             const suVal = d.price ?? p.prices[y];
-            const disp = totVal !== null && totVal !== undefined ? `${fmtNum(totVal)} ₺` : `${fmtNum(suVal)} ₺*`;
+            const hasTot = totVal !== null && totVal !== undefined;
+            const disp = hasTot ? `${fmtNum(totVal)} ₺` : `${fmtNum(suVal)} ₺ <small class="src-su-tag">saf su</small>`;
+            const titleTxt = d.source_title || (hasTot ? "" : "Sadece saf su kaydı (atıksu verisi yok)");
             if (url) {
-              return `<a class="src-link" href="${esc(url)}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" title="${esc(d.source_title || "")}">${esc(y)}: <span class="mono">${disp}</span> ↗</a>`;
+              return `<a class="src-link" href="${esc(url)}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" title="${esc(titleTxt)}">${esc(y)}: <span class="mono">${disp}</span> ↗</a>`;
             }
-            return `<span class="src-link" title="${esc(d.source_title || "")}">${esc(y)}: <span class="mono">${disp}</span></span>`;
+            return `<span class="src-link" title="${esc(titleTxt)}">${esc(y)}: <span class="mono">${disp}</span></span>`;
           })
           .join("");
+
+        const missText =
+          miss.length === 0
+            ? ""
+            : found.length === 0
+            ? "Çevrimiçi resmî tarife kaydı bulunamadı — detay için ile tıklayın."
+            : miss.length <= 3
+            ? `Arşivde olmayan: ${miss.join(", ")}`
+            : `${miss.length} yıl arşivde yok — detay için ile tıklayın.`;
 
         return `
           <div class="source-item">
@@ -176,7 +196,7 @@ export function renderSources(store) {
               <span class="badge ${badgeCls}">${p.filled_count_any}/11 yıl</span>
             </div>
             ${found.length ? `<div class="source-links">${linksHtml}</div>` : ""}
-            ${miss.length ? `<p class="src-miss"><strong>Bulunamayan yıllar (${miss.length}):</strong> ${esc(miss.join(", "))}</p>` : ""}
+            ${missText ? `<p class="src-miss">${esc(missText)}</p>` : ""}
           </div>
         `;
       })
