@@ -5,10 +5,10 @@
  */
 
 import { ICONS, THEME_STORAGE_KEY, VALID_THEMES } from "./config.js?v=20261221_1";
-import { ChartManager } from "./charts.js?v=20261221_1";
+import { ChartManager } from "./charts.js?v=20261221_5";
 import { AtlasStore } from "./store.js?v=20261221_4";
 import { debounce, showToast } from "./utils.js?v=20261221_1";
-import { AtlasViews } from "./views.js?v=20261221_4";
+import { AtlasViews } from "./views.js?v=20261221_5";
 
 const VALID_TABS = new Set(["ozet", "bolgeler", "grafikler", "siralamalar", "tablo", "kiyasla", "kaynaklar"]);
 
@@ -408,6 +408,7 @@ class AtlasApp {
     document.getElementById("mapYearSelect")?.addEventListener("change", (e) => {
       s.mapYear = e.target.value;
       this.views.renderTurkeyMap();
+      this.views.renderHeroAndKPIs();
     });
     this._wireMapEvents();
 

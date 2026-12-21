@@ -30,6 +30,22 @@ const SHORT_NAMES = Object.freeze({
   bayburt: "Bayburt"
 });
 
+// Fine-tuned [dx, dy] offsets for compact / coastal provinces so labels sit cleanly inside borders
+const LABEL_OFFSETS = Object.freeze({
+  istanbul: [-4, 2.5],
+  yalova: [0, -3.5],
+  kocaeli: [-4, -1],
+  sakarya: [2.5, 1],
+  duzce: [0, -1.5],
+  bilecik: [1, 1],
+  canakkale: [3, 1],
+  izmir: [3, 0],
+  mugla: [6, 1],
+  hatay: [1, -4],
+  batman: [2, 3],
+  karabuk: [1, 1]
+});
+
 function formatCompactPrice(val) {
   if (val === null || val === undefined) return "";
   if (val >= 100) return fmtNum(val, 0);
@@ -146,17 +162,20 @@ export function renderTurkeyMap(store) {
     // Label sizing based on province polygon area so labels stay readable and uncluttered
     const area = geom.a || 2000;
     const shortName = SHORT_NAMES[p.slug] || p.il;
+    const [dx, dy] = LABEL_OFFSETS[p.slug] || [0, 0];
+    const lx = +(geom.x + dx).toFixed(1);
+    const ly = +(geom.y + dy).toFixed(1);
     if (hasVal) {
       if (area >= 2300) {
         labelParts.push(
-          `<g class="map-label ${lblCls}" transform="translate(${geom.x},${geom.y})">
+          `<g class="map-label ${lblCls}" transform="translate(${lx},${ly})">
             <text class="map-lbl-name" y="-3.2">${esc(shortName)}</text>
             <text class="map-lbl-val" y="6.8">${esc(displayVal)}</text>
           </g>`
         );
       } else if (area >= 1050) {
         labelParts.push(
-          `<g class="map-label is-sm ${lblCls}" transform="translate(${geom.x},${geom.y})">
+          `<g class="map-label is-sm ${lblCls}" transform="translate(${lx},${ly})">
             <text class="map-lbl-name" y="-2.2">${esc(shortName)}</text>
             <text class="map-lbl-val" y="5.8">${esc(displayVal)}</text>
           </g>`
@@ -164,7 +183,7 @@ export function renderTurkeyMap(store) {
       } else {
         // Tiny provinces (Yalova, Kilis, Düzce, Bartın, Osmaniye): show price cleanly
         labelParts.push(
-          `<g class="map-label is-xs ${lblCls}" transform="translate(${geom.x},${geom.y})">
+          `<g class="map-label is-xs ${lblCls}" transform="translate(${lx},${ly})">
             <text class="map-lbl-val" y="2.8">${esc(displayVal)}</text>
           </g>`
         );
@@ -172,7 +191,7 @@ export function renderTurkeyMap(store) {
     } else if (area >= 1800) {
       // Missing-data province (white): faint province name only, no number
       labelParts.push(
-        `<g class="map-label is-missing-lbl" transform="translate(${geom.x},${geom.y})">
+        `<g class="map-label is-missing-lbl" transform="translate(${lx},${ly})">
           <text class="map-lbl-name" y="2.5">${esc(shortName)}</text>
         </g>`
       );

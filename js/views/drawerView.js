@@ -8,6 +8,10 @@ import { setHtml, setText } from "./dom.js?v=20261221_1";
 
 export function renderDrawerContent(store, province, evidence = null, isLoadingEvidence = false) {
   const m = store.mode();
+  const per = store.period();
+  const pStats = store.periodStats(province);
+  const pRank = store.getPeriodZamRank(province.slug);
+  const pRankTotal = store.getPeriodRankable().length;
   const vals = store.vals(province);
   const rg = m.regions.find((r) => r.slug === province.region_slug);
   const rr = store.regRank26(province);
@@ -22,7 +26,7 @@ export function renderDrawerContent(store, province, evidence = null, isLoadingE
     <span class="badge badge-slate">${esc(province.region)}${rr ? ` #${rr[0]}/${rr[1]}` : ""}</span>
     <span class="badge ${province.filled_count === 11 ? "badge-emerald" : "badge-amber"}">${province.filled_count}/11 Su+Atıksu</span>
     ${store.rank26(province) ? `<span class="badge badge-slate">TR 2026: #${store.rank26(province)}/${m.summary.count_2026}</span>` : ""}
-    ${store.rankZam(province) ? `<span class="badge badge-rose">10 Yıl Zam: #${store.rankZam(province)}/${m.summary.rankable_count}</span>` : ""}
+    ${pRank ? `<span class="badge badge-rose">${esc(per.label)} Zam: #${pRank}/${pRankTotal}</span>` : ""}
     `
   );
 
@@ -68,7 +72,13 @@ export function renderDrawerContent(store, province, evidence = null, isLoadingE
                 ${tier ? ` ${esc(tier)} · ` : " "}${eff ? `Yürürlük: ${esc(eff)}` : ""}
                 ${taxNote ? `<br/>${esc(taxNote)}` : ""}
               </div>
-              ${quote ? `<div class="evidence-quote">“${esc(quote)}”</div>` : isLoadingEvidence ? `<div class="drawer-year-meta">Belge alıntısı yükleniyor…</div>` : ""}
+              ${
+                quote
+                  ? `<details class="evidence-details"><summary>Belge alıntısı</summary><div class="evidence-quote">“${esc(quote)}”</div></details>`
+                  : isLoadingEvidence
+                  ? `<div class="drawer-year-meta">Belge alıntısı yükleniyor…</div>`
+                  : ""
+              }
             </div>
           </div>
         `;
@@ -90,8 +100,8 @@ export function renderDrawerContent(store, province, evidence = null, isLoadingE
     `
     <div class="drawer-kpis">
       <div class="drawer-kpi">
-        <span>2016 ${esc(m.short_label)}</span>
-        <strong class="mono">${vals["2016"] !== null ? `${fmtNum(vals["2016"])} ₺` : "Yok"}</strong>
+        <span>${esc(per.startYear)} ${esc(m.short_label)}</span>
+        <strong class="mono">${vals[per.startYear] !== null ? `${fmtNum(vals[per.startYear])} ₺` : "Yok"}</strong>
       </div>
       <div class="drawer-kpi">
         <span>2026 ${esc(m.short_label)}</span>
@@ -102,8 +112,8 @@ export function renderDrawerContent(store, province, evidence = null, isLoadingE
         <strong class="mono">${rg?.avg_2026 !== null && rg?.avg_2026 !== undefined ? `${fmtNum(rg.avg_2026)} ₺` : "—"}</strong>
       </div>
       <div class="drawer-kpi">
-        <span>2016–2026</span>
-        <strong class="mono ${store.totPct(province) !== null ? "pos-pct" : ""}">${store.totPct(province) !== null ? `${fmtNum(store.kat(province))}x` : "—"}</strong>
+        <span>${esc(per.range)}</span>
+        <strong class="mono ${pStats.pct !== null ? "pos-pct" : ""}">${pStats.pct !== null ? `${fmtNum(pStats.kat)}x` : "—"}</strong>
       </div>
     </div>
 

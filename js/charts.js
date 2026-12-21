@@ -121,7 +121,7 @@ export class ChartManager {
         responsive: true,
         maintainAspectRatio: false,
         animation: { duration: 220 },
-        layout: { padding: { top: 20, right: 16 } },
+        layout: { padding: { top: 22, left: 6, right: 20 } },
         onClick: (_, els) => {
           if (els.length && this.onSelectRegion) {
             this.onSelectRegion(sortedRegions[els[0].index].slug);
@@ -152,6 +152,9 @@ export class ChartManager {
             }
           },
           y: {
+            afterFit(scale) {
+              scale.width = Math.max(scale.width, 168);
+            },
             grid: { display: false },
             ticks: { color: th.text, font: { family: "Plus Jakarta Sans", size: 12, weight: 700 } }
           }
@@ -412,6 +415,9 @@ export class ChartManager {
             }
           },
           y: {
+            afterFit(scale) {
+              scale.width = Math.max(scale.width, 140);
+            },
             grid: { display: false },
             ticks: { autoSkip: false, color: th.text, font: { family: "Plus Jakarta Sans", size: 11, weight: 600 } }
           }
@@ -525,6 +531,9 @@ export class ChartManager {
             ticks: { color: th.soft, font: { family: "JetBrains Mono", size: 11 }, callback: (v) => `${v} ₺` }
           },
           y: {
+            afterFit(scale) {
+              scale.width = Math.max(scale.width, 140);
+            },
             grid: { display: false },
             ticks: { autoSkip: false, color: th.text, font: { family: "Plus Jakarta Sans", size: 11, weight: 600 } }
           }

@@ -59,6 +59,7 @@ export function renderHeroAndKPIs(store) {
   setText("chartsSectionTitle", `${per.label} Grafikler — ${mLabel} (${per.range})`);
   setText("rankingsTitle", `Sıralamalar — ${mLabel} (${per.label}: ${per.range})`);
   setText("tableSectionTitle", `81 İl Veri Matrisi — ${mLabel} (${per.range})`);
+  setText("compareSectionTitle", `İl Kıyaslama — ${mLabel} (${per.label}: ${per.range})`);
   setText("regionSortZamBtn", `${per.label} Zam (%)`);
   setText("trendIndexBtn", `Endeks (${per.startYear}=100)`);
   setText("rankTopZamBadge", `${per.range} · ${periodRankable.length} il`);
@@ -90,23 +91,39 @@ export function renderHeroAndKPIs(store) {
   setText("spFull11", `Tam 11/11 (${sum.provinces_full_11})`);
   setText("spMissing", `Bulunamayanlar (${anyMissing})`);
 
+  // Sync the 3 price KPI cards with the selected map year (default 2026)
+  const kpiYear = store.mapYear || "2026";
+  const yrList = m.prices_by_year?.[kpiYear] || [];
+  const yrMax = yrList[0] || null;
+  const yrMin = yrList.length ? yrList[yrList.length - 1] : null;
+  const yrAvg = m.summary.by_year?.[kpiYear]?.avg ?? null;
+  const bsItems = yrList.filter((x) => x.type === "buyuksehir");
+  const ilItems = yrList.filter((x) => x.type === "il_belediyesi");
+  const bsAvg = bsItems.length ? bsItems.reduce((a, b) => a + b.val, 0) / bsItems.length : null;
+  const ilAvg = ilItems.length ? ilItems.reduce((a, b) => a + b.val, 0) / ilItems.length : null;
+
   const kMax = document.getElementById("kpiMax2026");
-  if (kMax) {
-    kMax.dataset.slug = sum.max_2026.slug;
+  if (kMax && yrMax) {
+    kMax.dataset.slug = yrMax.slug;
+    const vsAvg = yrAvg && yrAvg > 0 ? `TR ort. <strong class="mono">${fmtNum(yrMax.val / yrAvg, 1)}x</strong>` : esc(yrMax.region);
     kMax.innerHTML = `
-      <div class="kpi-label"><span>2026 En Pahalı</span><span class="badge badge-rose">#1 / ${sum.count_2026}</span></div>
-      <div class="kpi-value mono">${fmtNum(sum.max_2026.p26)} TL/m³</div>
-      <div class="kpi-sub"><strong>${esc(sum.max_2026.il)}</strong> · ${esc(sum.max_2026.region)}</div>
+      <div class="kpi-label"><span>${esc(kpiYear)} En Pahalı</span><span class="badge badge-rose">#1 / ${yrList.length}</span></div>
+      <div class="kpi-value mono">${fmtNum(yrMax.val)} TL/m³</div>
+      <div class="kpi-sub"><strong>${esc(yrMax.il)}</strong> · ${vsAvg}</div>
     `;
   }
 
   const kMin = document.getElementById("kpiMin2026");
-  if (kMin) {
-    kMin.dataset.slug = sum.min_2026.slug;
+  if (kMin && yrMin) {
+    kMin.dataset.slug = yrMin.slug;
+    const spreadNote =
+      yrMax && yrMin.val > 0 && yrMax.val / yrMin.val >= 2
+        ? `En pahalıdan <strong class="mono">${fmtNum(yrMax.val / yrMin.val, 0)}x</strong> ucuz`
+        : esc(yrMin.region);
     kMin.innerHTML = `
-      <div class="kpi-label"><span>2026 En Ucuz</span><span class="badge badge-emerald">#${sum.count_2026} / ${sum.count_2026}</span></div>
-      <div class="kpi-value mono">${fmtNum(sum.min_2026.p26)} TL/m³</div>
-      <div class="kpi-sub"><strong>${esc(sum.min_2026.il)}</strong> · ${esc(sum.min_2026.region)}</div>
+      <div class="kpi-label"><span>${esc(kpiYear)} En Ucuz</span><span class="badge badge-emerald">#${yrList.length} / ${yrList.length}</span></div>
+      <div class="kpi-value mono">${fmtNum(yrMin.val)} TL/m³</div>
+      <div class="kpi-sub"><strong>${esc(yrMin.il)}</strong> · ${spreadNote}</div>
     `;
   }
 
@@ -114,9 +131,9 @@ export function renderHeroAndKPIs(store) {
   if (kAvg) {
     kAvg.dataset.scrollTarget = "bolgeler";
     kAvg.innerHTML = `
-      <div class="kpi-label"><span>2026 Türkiye Ort.</span><span class="badge badge-blue">${sum.count_2026} İl</span></div>
-      <div class="kpi-value mono">${fmtNum(sum.avg_2026)} TL/m³</div>
-      <div class="kpi-sub">BŞB: <strong class="mono">${fmtNum(sum.avg_2026_ski)} ₺</strong> · İl Bld.: <strong class="mono">${fmtNum(sum.avg_2026_il)} ₺</strong></div>
+      <div class="kpi-label"><span>${esc(kpiYear)} Türkiye Ort.</span><span class="badge badge-blue">${yrList.length} İl</span></div>
+      <div class="kpi-value mono">${fmtNum(yrAvg)} TL/m³</div>
+      <div class="kpi-sub">BŞB: <strong class="mono">${fmtNum(bsAvg)} ₺</strong> · İl Bld.: <strong class="mono">${fmtNum(ilAvg)} ₺</strong></div>
     `;
   }
 
@@ -126,7 +143,7 @@ export function renderHeroAndKPIs(store) {
     kZam.innerHTML = `
       <div class="kpi-label"><span>En Yüksek ${per.label} Zam</span><span class="badge badge-rose">${per.range}</span></div>
       <div class="kpi-value mono">${fmtPct(topPeriodZam.pct)}</div>
-      <div class="kpi-sub"><strong>${esc(topPeriodZam.il)}</strong> · ${fmtNum(topPeriodZam.kat)} kat</div>
+      <div class="kpi-sub"><strong>${esc(topPeriodZam.il)}</strong> · ${fmtNum(topPeriodZam.p0)} → ${fmtNum(topPeriodZam.p26)} ₺</div>
     `;
   }
 }

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none';" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none';" />
   <meta name="referrer" content="no-referrer" />
   <title>Türkiye 81 İl &amp; 7 Bölge Su + Atıksu Fiyatları 11 Yıllık Atlası (2016–2026)</title>
   <meta name="description" content="Resmî SKİ tarife PDF'leri ve belediye meclisi kararlarından doğrulanmış Türkiye 81 il ve 7 bölge 11 yıllık (2016–2026) konut 1. kademe su + atıksu fiyat atlası." />
@@ -16,8 +16,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=20261221_4" />
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js" integrity="sha384-NrKB+u6Ts6AtkIhwPixiKTzgSKNblyhlk0Sohlgar9UHUBzai/sgnNNWWd291xqt" crossorigin="anonymous" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=20261221_5" />
+  <script src="./vendor/chart.umd.min.js" defer></script>
 </head>
 <body>
   <!-- Sticky Navbar -->
@@ -398,7 +398,7 @@
     <!-- Tab 6: Province Comparator -->
     <section id="panel-kiyasla" class="section tab-panel" data-tab-panel="kiyasla" role="tabpanel">
       <div class="section-head">
-        <h2>İl Kıyaslama (2016–2026)</h2>
+        <h2 id="compareSectionTitle">İl Kıyaslama (2021–2026)</h2>
       </div>
 
       <div class="card compare-card">
@@ -472,6 +472,6 @@
   </button>
 
   <script src="./data.js?v=20261221_3" defer></script>
-  <script type="module" src="./js/main.js?v=20261221_4"></script>
+  <script type="module" src="./js/main.js?v=20261221_5"></script>
 </body>
 </html>

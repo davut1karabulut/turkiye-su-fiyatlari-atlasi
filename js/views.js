@@ -2,9 +2,9 @@
  * views.js — Thin Facade composing focused view submodules (SOLID / SRP).
  */
 
-import { renderDrawerContent } from "./views/drawerView.js?v=20261221_1";
-import { populateSelects, renderHeroAndKPIs } from "./views/heroView.js?v=20261221_4";
-import { renderMapTooltipHtml, renderTurkeyMap } from "./views/mapView.js?v=20261221_1";
+import { renderDrawerContent } from "./views/drawerView.js?v=20261221_5";
+import { populateSelects, renderHeroAndKPIs } from "./views/heroView.js?v=20261221_5";
+import { renderMapTooltipHtml, renderTurkeyMap } from "./views/mapView.js?v=20261221_5";
 import {
   populateTrendSelect,
   renderCompareSelectors,
