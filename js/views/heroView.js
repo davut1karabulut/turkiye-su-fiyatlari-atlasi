@@ -1,5 +1,5 @@
 /**
- * views/heroView.js — Hero controls, meta coverage card, 5 KPI cards, and Van spotlight banner.
+ * views/heroView.js — Global selects, section headers, 4 KPI cards, and compact scope strip.
  */
 
 import { esc, fmtNum, fmtPct } from "../utils.js?v=20261221_1";
@@ -55,13 +55,6 @@ export function renderHeroAndKPIs(store) {
   const anyWithData = store.provinces.filter((p) => p.filled_count_any > 0).length;
   const anyMissing = 81 - anyWithData;
 
-  setText("navActiveState", `${per.label} · ${mLabel}`);
-  setText(
-    "heroMetricPill",
-    isTot
-      ? "Konut 1. Kademe · 1 m³ Su + Atıksu (KDV Hariç)"
-      : "Konut 1. Kademe · 1 m³ Sadece Saf Su (Atıksu & KDV Hariç)"
-  );
   setText("regionsSectionTitle", `Bölgelere Göre Sıralama — ${mLabel} (${per.range})`);
   setText("chartsSectionTitle", `${per.label} Grafikler — ${mLabel} (${per.range})`);
   setText("rankingsTitle", `Sıralamalar — ${mLabel} (${per.label}: ${per.range})`);
@@ -73,21 +66,20 @@ export function renderHeroAndKPIs(store) {
   setText("rankTop26Badge", `2026 · ${mLabel}`);
   setText("rankBot26Badge", `2026 · ${mLabel}`);
 
-  setText("metaProvinces", `${sum.provinces_with_any_data} / 81`);
-  setText("metaCells", `${sum.total_filled_cells} / ${sum.total_possible_cells}`);
-  const bsPctNum = (sum.bs_filled_cells / sum.bs_possible_cells) * 100;
-  const bsPct = bsPctNum.toFixed(1).replace(".", ",");
-  setText("metaBs", `${sum.bs_filled_cells} / 330 (%${bsPct})`);
-  setText("metaRankable", `${sum.provinces_full_11} tam · ${periodRankable.length} zam`);
-
-  const setBar = (id, pct) => {
-    const el = document.getElementById(id);
-    if (el) el.style.width = `${Math.max(4, Math.min(100, pct)).toFixed(1)}%`;
-  };
-  setBar("metaBarProvinces", (sum.provinces_with_any_data / 81) * 100);
-  setBar("metaBarCells", (sum.total_filled_cells / sum.total_possible_cells) * 100);
-  setBar("metaBarBs", bsPctNum);
-  setBar("metaBarFull", (sum.provinces_full_11 / 30) * 100);
+  const bsPct = ((sum.bs_filled_cells / sum.bs_possible_cells) * 100).toFixed(1).replace(".", ",");
+  const metricDetail = isTot
+    ? "Konut 1. Kademe · 1 m³ Su + Atıksu (KDV Hariç)"
+    : "Konut 1. Kademe · 1 m³ Sadece Saf Su (KDV Hariç)";
+  setHtml(
+    "scopeSummaryLine",
+    `<span><strong class="mono">${sum.provinces_with_any_data} / 81</strong> verili il</span>` +
+      `<span class="scope-dot" aria-hidden="true">·</span>` +
+      `<span><strong class="mono">30 Büyükşehir</strong> (%${esc(bsPct)})</span>` +
+      `<span class="scope-dot" aria-hidden="true">·</span>` +
+      `<span><strong class="mono">${sum.total_filled_cells} / ${sum.total_possible_cells}</strong> kanıtlı kayıt</span>` +
+      `<span class="scope-dot" aria-hidden="true">·</span>` +
+      `<span>${esc(metricDetail)} · Sıfır Tahmin</span>`
+  );
 
   setText("fpFull11", `Tam 11/11 (${sum.provinces_full_11})`);
   setText("fpRank", `${per.label} Zam (${periodRankable.length})`);

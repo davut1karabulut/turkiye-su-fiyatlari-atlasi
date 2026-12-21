@@ -3,7 +3,7 @@
  */
 
 import { renderDrawerContent } from "./views/drawerView.js?v=20261221_1";
-import { populateSelects, renderHeroAndKPIs } from "./views/heroView.js?v=20261221_1";
+import { populateSelects, renderHeroAndKPIs } from "./views/heroView.js?v=20261221_4";
 import { renderMapTooltipHtml, renderTurkeyMap } from "./views/mapView.js?v=20261221_1";
 import {
   populateTrendSelect,
@@ -12,7 +12,7 @@ import {
   renderRankings,
   renderTrendChips
 } from "./views/rankingsView.js?v=20261221_1";
-import { renderRegionCards, renderRegionTable } from "./views/regionsView.js?v=20261221_1";
+import { renderRegionCards } from "./views/regionsView.js?v=20261221_4";
 import { renderMainTable, renderQuickJump, renderSources } from "./views/tableView.js?v=20261221_1";
 
 export class AtlasViews {
@@ -30,10 +30,6 @@ export class AtlasViews {
 
   renderRegionCards(sortedRegions) {
     renderRegionCards(this.store, sortedRegions);
-  }
-
-  renderRegionTable(sortedRegions) {
-    renderRegionTable(this.store, sortedRegions);
   }
 
   populateTrendSelect() {

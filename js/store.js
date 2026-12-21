@@ -317,15 +317,8 @@ export class AtlasStore {
   }
 
   applyTrendPreset(preset) {
-    const m = this.mode();
-    if (preset === "full11") {
-      this.trendSlugs = this.provinces.filter((p) => this.filled(p) === 11).map((p) => p.slug);
-    } else if (preset === "dogu") {
-      this.trendSlugs = this.provinces
-        .filter((p) => p.region_slug === "dogu_anadolu" && this.filled(p) > 0)
-        .map((p) => p.slug);
-    } else if (preset === "vanbig") {
-      this.trendSlugs = ["istanbul", "ankara", "izmir", "bursa", "antalya"];
+    if (preset === "metropol" || preset === "vanbig") {
+      this.trendSlugs = ["istanbul", "ankara", "izmir", "bursa", "antalya", "gaziantep"];
     } else if (preset === "topzam") {
       this.trendSlugs = this.getPeriodRankable().slice(0, 6).map((x) => x.slug);
     } else if (preset === "lowzam") {

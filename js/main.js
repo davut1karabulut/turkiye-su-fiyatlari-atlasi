@@ -6,9 +6,9 @@
 
 import { ICONS, THEME_STORAGE_KEY, VALID_THEMES } from "./config.js?v=20261221_1";
 import { ChartManager } from "./charts.js?v=20261221_1";
-import { AtlasStore } from "./store.js?v=20261221_1";
+import { AtlasStore } from "./store.js?v=20261221_4";
 import { debounce, showToast } from "./utils.js?v=20261221_1";
-import { AtlasViews } from "./views.js?v=20261221_1";
+import { AtlasViews } from "./views.js?v=20261221_4";
 
 const VALID_TABS = new Set(["ozet", "bolgeler", "grafikler", "siralamalar", "tablo", "kiyasla", "kaynaklar"]);
 
@@ -119,7 +119,6 @@ class AtlasApp {
     this.views.renderRankings();
     const sorted = this.store.getSortedRegions();
     this.views.renderRegionCards(sorted);
-    this.views.renderRegionTable(sorted);
     this.renderActiveTabCharts();
     if (this.activeDrawerSlug) {
       const p = this.store.getProvince(this.activeDrawerSlug);
@@ -168,7 +167,6 @@ class AtlasApp {
     if (this.activeTab !== "bolgeler") {
       const sorted = this.store.getSortedRegions();
       this.views.renderRegionCards(sorted);
-      this.views.renderRegionTable(sorted);
     }
     if (this.activeTab !== "kiyasla") {
       const active = this.store.compareSlugs
@@ -182,7 +180,6 @@ class AtlasApp {
     const sorted = this.store.getSortedRegions();
     this.views.renderRegionCards(sorted);
     this.charts.renderRegionCharts(sorted);
-    this.views.renderRegionTable(sorted);
   }
 
   renderCompare() {
@@ -356,10 +353,6 @@ class AtlasApp {
       e.preventDefault();
       this.switchTab("ozet");
     });
-    document.getElementById("navActiveState")?.addEventListener("click", (e) => {
-      e.preventDefault();
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    });
     window.addEventListener("hashchange", () => {
       const hashTab = window.location.hash.replace("#", "");
       if (VALID_TABS.has(hashTab) && hashTab !== this.activeTab) {
@@ -418,14 +411,10 @@ class AtlasApp {
     });
     this._wireMapEvents();
 
-    // Delegated Region cards & table rows
+    // Delegated Region cards
     document.getElementById("regionCardsGrid")?.addEventListener("click", (e) => {
       const card = e.target.closest(".region-card[data-rslug]");
       if (card) this.filterTableByRegion(card.dataset.rslug);
-    });
-    document.getElementById("regionTableWrap")?.addEventListener("click", (e) => {
-      const row = e.target.closest("tbody tr[data-rslug]");
-      if (row) this.filterTableByRegion(row.dataset.rslug);
     });
 
     // Region controls

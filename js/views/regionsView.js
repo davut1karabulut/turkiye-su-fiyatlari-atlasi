@@ -1,5 +1,5 @@
 /**
- * views/regionsView.js — 7 geographical region cards and summary table.
+ * views/regionsView.js — 7 geographical region cards.
  */
 
 import { esc, fmtNum, fmtPct, rankGradientColor, rankGradientTextColor, severityRatio } from "../utils.js?v=20261221_1";
@@ -54,68 +54,5 @@ export function renderRegionCards(store, sortedRegions) {
         `;
       })
       .join("")
-  );
-}
-
-export function renderRegionTable(store, sortedRegions) {
-  const per = store.period();
-  const regVals = sortedRegions.map((rg) => (store.regionSort === "zam" ? rg.period_avg_zam : rg.yr_avg));
-  const validVals = regVals.filter((v) => v !== null && v !== undefined);
-  const minVal = validVals.length ? Math.min(...validVals) : 0;
-  const maxVal = validVals.length ? Math.max(...validVals) : 1;
-
-  setHtml(
-    "regionTableWrap",
-    `
-    <table class="data-table region-summary-table">
-      <thead>
-        <tr>
-          <th>Bölge</th>
-          <th>Sıra</th>
-          <th>2026 İl</th>
-          <th>2016 Ort.</th>
-          <th>2019 Ort.</th>
-          <th>2021 Ort.</th>
-          <th>2023 Ort.</th>
-          <th>2025 Ort.</th>
-          <th>2026 Ort.</th>
-          <th>2026 Medyan</th>
-          <th>2026 En Pahalı</th>
-          <th>2026 En Ucuz</th>
-          <th>${per.label} Zam</th>
-        </tr>
-      </thead>
-      <tbody>
-        ${sortedRegions
-          .map((rg, idx) => {
-            const t = severityRatio(regVals[idx], minVal, maxVal, idx, sortedRegions.length);
-            const col = rankGradientColor(t);
-            const txtCol = rankGradientTextColor(t);
-            return `
-              <tr data-rslug="${esc(rg.slug)}" tabindex="0">
-                <td>
-                  <div class="il-cell">
-                    <span><span class="reg-dot" style="background:${col}"></span>${esc(rg.name)}</span>
-                  </div>
-                </td>
-                <td class="mono"><strong style="color:${txtCol}">${idx + 1}.</strong></td>
-                <td class="mono">${rg.count_2026}/${rg.total_provinces}</td>
-                <td class="mono">${fmtNum(rg.by_year?.["2016"]?.avg)}</td>
-                <td class="mono">${fmtNum(rg.by_year?.["2019"]?.avg)}</td>
-                <td class="mono">${fmtNum(rg.by_year?.["2021"]?.avg)}</td>
-                <td class="mono">${fmtNum(rg.by_year?.["2023"]?.avg)}</td>
-                <td class="mono">${fmtNum(rg.by_year?.["2025"]?.avg)}</td>
-                <td class="mono"><strong>${fmtNum(rg.avg_2026)} ₺</strong></td>
-                <td class="mono">${fmtNum(rg.median_2026)} ₺</td>
-                <td class="td-left-sm">${rg.max_2026 ? `${esc(rg.max_2026.il)} (<span class="mono">${fmtNum(rg.max_2026.val)}</span>)` : "—"}</td>
-                <td class="td-left-sm">${rg.min_2026 ? `${esc(rg.min_2026.il)} (<span class="mono">${fmtNum(rg.min_2026.val)}</span>)` : "—"}</td>
-                <td class="mono pos-pct">${rg.period_avg_zam !== null ? fmtPct(rg.period_avg_zam, 1) : "—"}</td>
-              </tr>
-            `;
-          })
-          .join("")}
-      </tbody>
-    </table>
-    `
   );
 }

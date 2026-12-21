@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=20261221_2" />
+  <link rel="stylesheet" href="./styles.css?v=20261221_4" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js" integrity="sha384-NrKB+u6Ts6AtkIhwPixiKTzgSKNblyhlk0Sohlgar9UHUBzai/sgnNNWWd291xqt" crossorigin="anonymous" defer></script>
 </head>
 <body>
@@ -53,7 +53,6 @@
       </nav>
 
       <div class="nav-actions">
-        <a href="#top" class="nav-state-pill" id="navActiveState" title="Aktif dönem ve metrik — değiştirmek için tıklayın">5 Yıl · Su+Atıksu</a>
         <div class="quick-jump" id="quickJumpWrap">
           <svg class="quick-jump-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
           <input type="search" id="quickJumpInput" placeholder="İl ara…" autocomplete="off" aria-label="Hızlı il arama" />
@@ -160,43 +159,8 @@
       <article class="kpi-card" id="kpiMaxZam" tabindex="0" role="button"></article>
     </section>
 
-    <!-- Scope & Verification Summary -->
-    <section class="hero hero-compact">
-      <div class="hero-copy">
-        <div class="pill-row">
-          <span class="pill pill-blue">2016–2026 · 11 Yıl</span>
-          <span class="pill pill-slate" id="heroMetricPill">Konut 1. Kademe · 1 m³ Su + Atıksu (KDV Hariç)</span>
-          <span class="pill pill-emerald">%100 Resmî Belge · Sıfır Tahmin</span>
-        </div>
-        <h2 class="hero-sub-title">Türkiye 81 İl &amp; 7 Bölge Su + Atıksu Fiyatları <span class="accent">(2016–2026)</span></h2>
-        <p class="hero-desc" id="heroDesc">
-          Resmî SKİ tarife PDF'leri ve belediye meclisi kararlarından doğrulanmış 11 yıllık konut 1. kademe tarife arşivi.
-        </p>
-      </div>
-
-      <div class="hero-meta-card">
-        <div class="meta-stat">
-          <span class="meta-label">Verili İl</span>
-          <strong class="meta-val mono" id="metaProvinces">72 / 81</strong>
-          <div class="meta-bar"><div class="meta-bar-fill is-emerald" id="metaBarProvinces" style="width:88.9%"></div></div>
-        </div>
-        <div class="meta-stat">
-          <span class="meta-label">Kanıtlı Hücre</span>
-          <strong class="meta-val mono" id="metaCells">446 / 891</strong>
-          <div class="meta-bar"><div class="meta-bar-fill" id="metaBarCells" style="width:50.1%"></div></div>
-        </div>
-        <div class="meta-stat">
-          <span class="meta-label">30 Büyükşehir</span>
-          <strong class="meta-val mono" id="metaBs">310 / 330 (%93,9)</strong>
-          <div class="meta-bar"><div class="meta-bar-fill is-emerald" id="metaBarBs" style="width:93.9%"></div></div>
-        </div>
-        <div class="meta-stat">
-          <span class="meta-label">Tam 11/11 &amp; 10 Yıl</span>
-          <strong class="meta-val mono" id="metaRankable">19 tam · 32 zam</strong>
-          <div class="meta-bar"><div class="meta-bar-fill is-amber" id="metaBarFull" style="width:63.3%"></div></div>
-        </div>
-      </div>
-    </section>
+    <!-- Compact Single-Line Scope Summary -->
+    <div class="scope-strip" id="scopeSummaryLine" aria-label="Veri kapsam özeti"></div>
     </div>
 
     <!-- Tab 2: 7 Geographical Regions -->
@@ -236,10 +200,6 @@
           </div>
         </div>
       </div>
-
-      <div class="card table-card mt-16">
-        <div class="table-scroll" id="regionTableWrap"></div>
-      </div>
     </section>
 
     <!-- Tab 3: Interactive Charts -->
@@ -271,9 +231,7 @@
 
         <div class="trend-toolbar">
           <div class="preset-btns">
-            <button class="chip-btn" data-preset="full11">Tam 11/11 Büyükşehirler</button>
-            <button class="chip-btn" data-preset="vanbig">Büyük Metropoller</button>
-            <button class="chip-btn" data-preset="dogu">Doğu Anadolu</button>
+            <button class="chip-btn" data-preset="metropol">Metropoller</button>
             <button class="chip-btn" data-preset="topzam">En Çok Zam (6 İl)</button>
             <button class="chip-btn" data-preset="lowzam">En Az Zam (5 İl)</button>
             <button class="chip-btn chip-danger" data-preset="clear">Temizle</button>
@@ -514,6 +472,6 @@
   </button>
 
   <script src="./data.js?v=20261221_3" defer></script>
-  <script type="module" src="./js/main.js?v=20261221_3"></script>
+  <script type="module" src="./js/main.js?v=20261221_4"></script>
 </body>
 </html>

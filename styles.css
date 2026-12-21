@@ -171,25 +171,6 @@ main.container { flex: 1; width: 100%; }
 }
 
 .nav-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
-.nav-state-pill {
-  display: inline-flex;
-  align-items: center;
-  height: 32px;
-  padding: 0 10px;
-  border-radius: 999px;
-  background: var(--primary-soft);
-  color: var(--primary);
-  font-size: 0.75rem;
-  font-weight: 700;
-  text-decoration: none;
-  white-space: nowrap;
-  border: 1px solid color-mix(in srgb, var(--primary) 18%, transparent);
-  transition: background 0.15s var(--ease), border-color 0.15s var(--ease);
-}
-.nav-state-pill:hover {
-  background: color-mix(in srgb, var(--primary) 14%, transparent);
-  border-color: color-mix(in srgb, var(--primary) 38%, transparent);
-}
 
 .scroll-progress {
   position: absolute;
@@ -372,47 +353,7 @@ main.container { flex: 1; width: 100%; }
   to { opacity: 1; transform: translateY(0); }
 }
 
-/* ==================== HERO ==================== */
-.hero {
-  display: grid;
-  grid-template-columns: minmax(0, 1.4fr) minmax(290px, 360px);
-  gap: 24px;
-  align-items: center;
-  padding: 18px 0 22px;
-}
-.pill-row { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
-.pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  font-size: 0.73rem;
-  font-weight: 700;
-  padding: 4px 10px;
-  border-radius: 999px;
-}
-.pill-blue { background: var(--primary-soft); color: var(--primary); }
-.pill-slate { background: var(--surface); border: 1px solid var(--border); color: var(--text-muted); }
-.pill-emerald { background: var(--emerald-soft); color: var(--emerald); }
-
-.hero-compact {
-  padding: 6px 0 28px;
-}
-.hero h1, .hero-sub-title {
-  margin: 0 0 8px;
-  font-size: clamp(1.35rem, 2.2vw, 1.85rem);
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  line-height: 1.18;
-}
-.hero h1 .accent, .hero-sub-title .accent { color: var(--primary); }
-.hero-desc {
-  margin: 0;
-  max-width: 680px;
-  color: var(--text-muted);
-  font-size: 0.91rem;
-  line-height: 1.55;
-}
-
+/* ==================== GLOBAL TOOLBAR & COMPACT SCOPE STRIP ==================== */
 .metric-switcher-bar {
   display: inline-flex;
   align-items: center;
@@ -438,57 +379,29 @@ main.container { flex: 1; width: 100%; }
   letter-spacing: 0.06em;
   color: var(--text-soft);
 }
-
-.hero-meta-card {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
+.scope-strip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  padding: 9px 14px;
+  margin-bottom: 12px;
+  border-radius: 10px;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 15px 16px;
-  box-shadow: var(--shadow);
-}
-.meta-stat {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  padding: 8px 10px;
-  border-radius: 9px;
-  background: var(--surface-2);
-  border: 1px solid var(--border);
-}
-.meta-label {
-  font-size: 0.67rem;
+  font-size: 0.76rem;
   color: var(--text-soft);
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
 }
-.meta-val { font-size: 0.9rem; font-weight: 700; color: var(--text); white-space: nowrap; }
-.meta-bar {
-  height: 3px;
-  width: 100%;
-  border-radius: 999px;
-  background: var(--border);
-  overflow: hidden;
-  margin-top: 4px;
-}
-.meta-bar-fill {
-  height: 100%;
-  border-radius: 999px;
-  background: var(--primary);
-  transition: width 0.45s var(--ease);
-}
-.meta-bar-fill.is-emerald { background: var(--emerald); }
-.meta-bar-fill.is-amber { background: var(--amber); }
+.scope-strip strong { color: var(--text-muted); font-weight: 700; }
+.scope-dot { opacity: 0.45; }
 
 /* ==================== KPI GRID ==================== */
 .kpi-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 14px;
-  margin-bottom: 24px;
+  margin-bottom: 14px;
 }
 .kpi-card {
   position: relative;
@@ -958,7 +871,6 @@ main.container { flex: 1; width: 100%; }
   gap: 2px;
 }
 .rhl-k { color: var(--text-soft); }
-.reg-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; }
 
 /* ==================== CHARTS ==================== */
 .trend-toolbar {
@@ -1462,14 +1374,9 @@ main.container { flex: 1; width: 100%; }
 .footer-links a:hover { text-decoration: underline; }
 
 /* ==================== RESPONSIVE: CLEAN & SIMPLE LIST EXPERIENCE ==================== */
-@media (max-width: 1320px) {
-  .nav-state-pill { display: none; }
-}
-
 @media (max-width: 1180px) {
   .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .charts-two-col, .rankings-grid, .compare-grid, .sources-list { grid-template-columns: 1fr; }
-  .hero { grid-template-columns: 1fr; padding: 24px 0 18px; }
   .region-card,
   .region-card:nth-child(5),
   .region-card:nth-child(6),
@@ -1497,11 +1404,8 @@ main.container { flex: 1; width: 100%; }
   .card-head { gap: 10px; }
   .card-head h3 { font-size: 0.94rem; }
 
-  /* Full-width touch-friendly Hero Metric + Period Bar */
+  /* Full-width touch-friendly Metric + Period Bar */
   .global-control-strip { padding: 10px 0 2px; }
-  .hero { padding: 14px 0 14px; gap: 14px; }
-  .hero h1 { font-size: 1.35rem; overflow-wrap: break-word; }
-  .hero-desc { font-size: 0.84rem; }
   .toolbar-divider { display: none; }
   .metric-switcher-bar {
     display: flex;
@@ -1530,7 +1434,6 @@ main.container { flex: 1; width: 100%; }
     text-align: center;
     line-height: 1.2;
   }
-  .meta-val { font-size: 0.88rem; }
   .kpi-card { min-width: 0; }
   .card { max-width: 100%; }
   .controls-row { width: 100%; gap: 8px; }
@@ -1587,7 +1490,7 @@ main.container { flex: 1; width: 100%; }
   .add-prov-wrap { width: 100%; }
   .add-prov-wrap .select-input { flex: 1; min-width: 0; }
   .compare-selectors { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .hero-meta-card { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 12px; }
+  .scope-strip { justify-content: flex-start; font-size: 0.72rem; padding: 8px 12px; }
 
   /* Navbar Quick Jump & full-screen mobile drawer */
   .quick-jump { width: 118px; }
