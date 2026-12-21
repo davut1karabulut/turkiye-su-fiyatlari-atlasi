@@ -42,7 +42,7 @@ export function renderRankings(store) {
   const rankable = store.getPeriodRankable();
   const topZam = rankable.slice(0, 10);
   const botZam = [...rankable].slice(-10).reverse();
-  const top26 = m.prices_2026_sorted.slice(0, 10);
+  const top26 = m.prices_2026_sorted.slice(0, 15);
   const bot26 = [...m.prices_2026_sorted].slice(-10).reverse();
 
   const maxZamPct = rankable.length ? Math.max(...rankable.map((x) => Math.max(0, x.pct)), 1) : 1;

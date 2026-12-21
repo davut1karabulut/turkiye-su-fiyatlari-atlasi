@@ -901,7 +901,7 @@ main.container { flex: 1; width: 100%; }
 .chart-wrap-sm { height: 330px; }
 
 /* ==================== RANKINGS ==================== */
-.rankings-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.rankings-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
 .rank-card { padding: 18px; }
 .rank-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
 .rank-head h3 { margin: 0; font-size: 0.96rem; font-weight: 800; display: inline-flex; align-items: center; gap: 7px; }
