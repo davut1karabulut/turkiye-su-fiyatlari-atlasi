@@ -53,6 +53,13 @@ export function renderMainTable(store) {
     "tableCount",
     `${rows.length} / 81 il${activeRegName}${rowAvg26 !== null ? ` · 2026 Ort.: ${fmtNum(rowAvg26)} ₺` : ""}`
   );
+  setText(
+    "tableCollapseLabel",
+    hasActiveFilter ? `Filtre Aktif · ${rows.length} / 81 il` : `Filtrele & Ara · ${rows.length} / 81 il`
+  );
+  document
+    .querySelector('[data-collapse-target="tableFilterCollapse"]')
+    ?.classList.toggle("has-active", hasActiveFilter);
 
   if (!rows.length) {
     setHtml(

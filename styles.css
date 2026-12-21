@@ -1360,6 +1360,8 @@ main.container { flex: 1; width: 100%; }
 .footer-links a { color: var(--primary); text-decoration: none; font-weight: 600; }
 .footer-links a:hover { text-decoration: underline; }
 
+.mobile-collapse-toggle { display: none; }
+
 /* ==================== RESPONSIVE: CLEAN & SIMPLE LIST EXPERIENCE ==================== */
 @media (max-width: 1180px) {
   .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -1376,31 +1378,49 @@ main.container { flex: 1; width: 100%; }
 }
 
 @media (max-width: 768px) {
-  .container { padding: 0 14px; }
-  .nav-inner { min-height: 56px; gap: 8px; }
-  .brand { min-width: 0; gap: 8px; }
-  .brand-icon { width: 32px; height: 32px; border-radius: 8px; }
-  .brand-title { font-size: 0.84rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .container { padding: 0 12px; }
+  .nav-inner { min-height: 48px; gap: 8px; }
+  .brand { min-width: 0; gap: 7px; }
+  .brand-icon { width: 30px; height: 30px; border-radius: 8px; }
+  .brand-title { font-size: 0.83rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .brand-sub { display: none; }
-  .section { margin-bottom: 30px; }
-  .section-head { gap: 10px; padding-bottom: 10px; }
-  .section-head h2 { font-size: 1.08rem; }
-  .chart-card, .rank-card, .compare-card, .map-card { padding: 14px; }
-  .turkey-map-stage { padding: 4px; }
+  .mobile-nav-strip {
+    padding: 5px 26px 6px 12px;
+    gap: 5px;
+    mask-image: linear-gradient(to right, #000 0%, #000 88%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to right, #000 0%, #000 88%, transparent 100%);
+  }
+  .mobile-nav-strip a { font-size: 0.72rem; padding: 4px 10px; min-height: 28px; }
+  .section { margin-bottom: 24px; }
+  .section-head { gap: 8px; margin-bottom: 10px; padding-bottom: 8px; }
+  .section-head h2 { font-size: 1rem; }
+  .chart-card, .rank-card, .compare-card { padding: 12px; }
+  .map-card { padding: 10px; }
+  .map-head-title { gap: 6px; }
+  .map-head-title h2, .map-h1 { font-size: 0.96rem; }
+  .turkey-map-stage {
+    margin: 0 -10px;
+    width: calc(100% + 20px);
+    border-radius: 0;
+    border-left: 0;
+    border-right: 0;
+    padding: 0;
+  }
+  .map-footer { margin-top: 8px; gap: 8px; }
   .map-click-hint { display: none; }
-  .card-head { gap: 10px; }
-  .card-head h3 { font-size: 0.94rem; }
+  .card-head { gap: 8px; margin-bottom: 10px; }
+  .card-head h3 { font-size: 0.92rem; }
 
-  /* Compact touch-friendly Metric + Period Bar so map appears above the fold on mobile */
-  .global-control-strip { padding: 8px 0 2px; }
+  /* Slimmer Metric + Period Bar so actual content leads on every mobile tab */
+  .global-control-strip { padding: 6px 0 2px; }
   .toolbar-divider, .metric-switcher-label { display: none; }
   .metric-switcher-bar {
     display: flex;
     flex-direction: column;
     align-items: stretch;
-    gap: 5px;
+    gap: 4px;
     width: 100%;
-    padding: 6px;
+    padding: 4px;
   }
   .metric-switcher-bar .seg-group,
   .section-head .seg-group,
@@ -1414,22 +1434,82 @@ main.container { flex: 1; width: 100%; }
     flex: 1;
     min-width: 0;
     justify-content: center;
-    padding: 6px 4px;
-    font-size: 0.72rem;
-    min-height: 32px;
+    padding: 4px 4px;
+    font-size: 0.71rem;
+    min-height: 29px;
     white-space: normal;
     text-align: center;
-    line-height: 1.18;
+    line-height: 1.15;
   }
-  .map-hero-section { margin: 8px 0 12px; }
-  .map-card .card-head { margin-bottom: 10px; gap: 8px; }
-  .map-card .controls-row { flex-wrap: nowrap; gap: 6px; }
-  .map-card .controls-row .year-select { flex: 0 0 auto; width: 132px; min-width: 126px; min-height: 34px; }
-  .map-card .controls-row .seg-group { flex: 1; width: auto; }
+  .map-hero-section { margin: 6px 0 10px; }
+  .map-card .card-head { margin-bottom: 8px; gap: 6px; }
+  .map-card .controls-row,
+  #panel-bolgeler .section-head .controls-row,
+  #panel-grafikler .card-head .controls-row {
+    flex-wrap: nowrap;
+    gap: 6px;
+  }
+  .map-card .controls-row .year-select { flex: 0 0 auto; width: 132px; min-width: 126px; min-height: 32px; }
+  #panel-bolgeler .section-head .year-select { flex: 0 0 auto; width: 112px; min-width: 106px; min-height: 32px; }
+  .map-card .controls-row .seg-group,
+  #panel-bolgeler .section-head .seg-group,
+  #panel-grafikler .card-head .seg-group { flex: 1; width: auto; }
+  #panel-grafikler .scale-legend { display: none; }
+  #panel-grafikler .toggle-check,
+  .table-mode-controls .toggle-check {
+    flex: 0 0 auto;
+    padding: 4px 8px;
+    font-size: 0.71rem;
+    min-height: 31px;
+    white-space: nowrap;
+  }
+  .table-mode-controls { flex-wrap: nowrap; width: 100%; gap: 6px; }
+  .table-mode-controls .seg-group { flex: 1; width: auto; }
+
+  /* Mobile-only collapsible filter/city drawers */
+  .mobile-collapse-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%;
+    min-height: 34px;
+    padding: 6px 11px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--surface-2);
+    color: var(--text-muted);
+    font-family: inherit;
+    font-size: 0.75rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.14s var(--ease), color 0.14s var(--ease);
+  }
+  .mobile-collapse-toggle.has-active {
+    background: var(--primary-soft);
+    border-color: color-mix(in srgb, var(--primary) 30%, transparent);
+    color: var(--primary);
+  }
+  #trendFilterCollapse .mobile-collapse-toggle { margin-bottom: 10px; }
+  #trendFilterCollapse.is-open .mobile-collapse-toggle { margin-bottom: 8px; }
+  #tableFilterCollapse .mobile-collapse-toggle {
+    border: 0;
+    border-bottom: 1px solid var(--border);
+    border-radius: 0;
+    padding: 8px 12px;
+  }
+  .mobile-collapse .mc-chev {
+    font-size: 0.82rem;
+    transition: transform 0.16s var(--ease);
+  }
+  .mobile-collapse.is-open .mc-chev { transform: rotate(180deg); }
+  .mobile-collapse-body { display: none; }
+  .mobile-collapse.is-open .mobile-collapse-body { display: block; }
+
   .kpi-card { min-width: 0; }
   .card { max-width: 100%; }
-  .controls-row { width: 100%; gap: 8px; }
-  .controls-row .select-input { flex: 1; min-width: 120px; min-height: 36px; }
+  .controls-row { width: 100%; gap: 6px; }
+  .controls-row .select-input { flex: 1; min-width: 112px; min-height: 34px; }
 
   /* Shorter chart heights so vertical page scroll never feels trapped */
   .chart-wrap-lg { height: 270px; }

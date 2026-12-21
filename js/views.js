@@ -11,9 +11,9 @@ import {
   renderCompareTable,
   renderRankings,
   renderTrendChips
-} from "./views/rankingsView.js?v=20261221_1";
+} from "./views/rankingsView.js?v=20261221_6";
 import { renderRegionCards } from "./views/regionsView.js?v=20261221_4";
-import { renderMainTable, renderQuickJump, renderSources } from "./views/tableView.js?v=20261221_1";
+import { renderMainTable, renderQuickJump, renderSources } from "./views/tableView.js?v=20261221_6";
 
 export class AtlasViews {
   constructor(store) {

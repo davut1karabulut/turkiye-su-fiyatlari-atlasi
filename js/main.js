@@ -8,7 +8,7 @@ import { ICONS, THEME_STORAGE_KEY, VALID_THEMES } from "./config.js?v=20261221_1
 import { ChartManager } from "./charts.js?v=20261221_5";
 import { AtlasStore } from "./store.js?v=20261221_4";
 import { debounce, showToast } from "./utils.js?v=20261221_1";
-import { AtlasViews } from "./views.js?v=20261221_5";
+import { AtlasViews } from "./views.js?v=20261221_6";
 
 const VALID_TABS = new Set(["ozet", "bolgeler", "grafikler", "siralamalar", "tablo", "kiyasla", "kaynaklar"]);
 
@@ -320,6 +320,16 @@ class AtlasApp {
           first.focus();
         }
       }
+    });
+
+    // Mobile collapsible control panels (Grafikler & 81 İl Matrisi)
+    document.addEventListener("click", (e) => {
+      const btn = e.target.closest(".mobile-collapse-toggle[data-collapse-target]");
+      if (!btn) return;
+      const box = document.getElementById(btn.dataset.collapseTarget);
+      if (!box) return;
+      const open = box.classList.toggle("is-open");
+      btn.setAttribute("aria-expanded", String(open));
     });
 
     // Global keyboard activation for accessible interactive cards & table rows

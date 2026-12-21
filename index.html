@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=20261221_5" />
+  <link rel="stylesheet" href="./styles.css?v=20261221_6" />
   <script src="./vendor/chart.umd.min.js" defer></script>
 </head>
 <body>
@@ -229,20 +229,28 @@
           </div>
         </div>
 
-        <div class="trend-toolbar">
-          <div class="preset-btns">
-            <button class="chip-btn" data-preset="metropol">Metropoller</button>
-            <button class="chip-btn" data-preset="topzam">En Çok Zam (6 İl)</button>
-            <button class="chip-btn" data-preset="lowzam">En Az Zam (5 İl)</button>
-            <button class="chip-btn chip-danger" data-preset="clear">Temizle</button>
-          </div>
-          <div class="add-prov-wrap">
-            <select id="trendAddSelect" class="select-input" aria-label="Grafiğe il ekle"></select>
-            <button id="trendAddBtn" class="btn btn-primary btn-sm">+ Ekle</button>
+        <div class="mobile-collapse" id="trendFilterCollapse">
+          <button type="button" class="mobile-collapse-toggle" data-collapse-target="trendFilterCollapse" aria-expanded="false">
+            <span id="trendCollapseLabel">İlleri Seç &amp; Düzenle (6 il)</span>
+            <span class="mc-chev" aria-hidden="true">▾</span>
+          </button>
+          <div class="mobile-collapse-body">
+            <div class="trend-toolbar">
+              <div class="preset-btns">
+                <button class="chip-btn" data-preset="metropol">Metropoller</button>
+                <button class="chip-btn" data-preset="topzam">En Çok Zam (6 İl)</button>
+                <button class="chip-btn" data-preset="lowzam">En Az Zam (5 İl)</button>
+                <button class="chip-btn chip-danger" data-preset="clear">Temizle</button>
+              </div>
+              <div class="add-prov-wrap">
+                <select id="trendAddSelect" class="select-input" aria-label="Grafiğe il ekle"></select>
+                <button id="trendAddBtn" class="btn btn-primary btn-sm">+ Ekle</button>
+              </div>
+            </div>
+
+            <div id="trendChips" class="selected-chips"></div>
           </div>
         </div>
-
-        <div id="trendChips" class="selected-chips"></div>
 
         <div class="chart-wrap chart-wrap-lg">
           <canvas id="trendChart" role="img" aria-label="Seçili illerin yıllık su ve atıksu fiyat seyri grafiği"></canvas>
@@ -363,26 +371,34 @@
       </div>
 
       <div class="card table-card">
-        <div class="table-toolbar">
-          <div class="search-box">
-            <span class="search-icon" aria-hidden="true">
-              <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-            </span>
-            <input type="search" id="tableSearch" placeholder="İl, bölge veya kurum ara..." autocomplete="off" />
-          </div>
-          <select id="tableRegionSelect" class="select-input region-select" aria-label="Bölge seç"></select>
-          <div class="filter-pills" id="tableFilterPills">
-            <button class="pill-btn active" data-filter="all" id="fpAll">Tümü (81)</button>
-            <button class="pill-btn" data-filter="buyuksehir" id="fpSki">Büyükşehir (30)</button>
-            <button class="pill-btn" data-filter="il_belediyesi" id="fpIl">İl Bld. (51)</button>
-            <button class="pill-btn" data-filter="full11" id="fpFull11">Tam 11/11</button>
-            <button class="pill-btn" data-filter="rankable" id="fpRank">10 Yıl Zam</button>
-            <button class="pill-btn" data-filter="has2026" id="fp2026">2026 Verili</button>
-            <button class="pill-btn" data-filter="empty" id="fpEmpty">Eksik</button>
-          </div>
-          <div class="table-count-group">
-            <div class="table-count" id="tableCount">81 il</div>
-            <button type="button" class="btn btn-sm hidden" id="tableResetBtn">Filtreleri Sıfırla</button>
+        <div class="mobile-collapse" id="tableFilterCollapse">
+          <button type="button" class="mobile-collapse-toggle" data-collapse-target="tableFilterCollapse" aria-expanded="false">
+            <span id="tableCollapseLabel">Filtrele &amp; Ara · 81 / 81 il</span>
+            <span class="mc-chev" aria-hidden="true">▾</span>
+          </button>
+          <div class="mobile-collapse-body">
+            <div class="table-toolbar">
+              <div class="search-box">
+                <span class="search-icon" aria-hidden="true">
+                  <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                </span>
+                <input type="search" id="tableSearch" placeholder="İl, bölge veya kurum ara..." autocomplete="off" />
+              </div>
+              <select id="tableRegionSelect" class="select-input region-select" aria-label="Bölge seç"></select>
+              <div class="filter-pills" id="tableFilterPills">
+                <button class="pill-btn active" data-filter="all" id="fpAll">Tümü (81)</button>
+                <button class="pill-btn" data-filter="buyuksehir" id="fpSki">Büyükşehir (30)</button>
+                <button class="pill-btn" data-filter="il_belediyesi" id="fpIl">İl Bld. (51)</button>
+                <button class="pill-btn" data-filter="full11" id="fpFull11">Tam 11/11</button>
+                <button class="pill-btn" data-filter="rankable" id="fpRank">10 Yıl Zam</button>
+                <button class="pill-btn" data-filter="has2026" id="fp2026">2026 Verili</button>
+                <button class="pill-btn" data-filter="empty" id="fpEmpty">Eksik</button>
+              </div>
+              <div class="table-count-group">
+                <div class="table-count" id="tableCount">81 il</div>
+                <button type="button" class="btn btn-sm hidden" id="tableResetBtn">Filtreleri Sıfırla</button>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -472,6 +488,6 @@
   </button>
 
   <script src="./data.js?v=20261221_3" defer></script>
-  <script type="module" src="./js/main.js?v=20261221_5"></script>
+  <script type="module" src="./js/main.js?v=20261221_6"></script>
 </body>
 </html>
