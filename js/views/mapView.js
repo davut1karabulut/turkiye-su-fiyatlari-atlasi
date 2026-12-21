@@ -4,7 +4,7 @@
  * Provinces without data for the selected view/year render pure white (#ffffff).
  */
 
-import { MAP_PROVINCES, MAP_VIEWBOX } from "../mapData.js";
+import { MAP_LAKES, MAP_LAND, MAP_PROVINCES, MAP_SEAS, MAP_VIEWBOX } from "../mapData.js";
 import { esc, fmtNum, fmtPct, rankGradientColor, severityRatio } from "../utils.js";
 import { setHtml, setText } from "./dom.js";
 
@@ -179,10 +179,29 @@ export function renderTurkeyMap(store) {
     }
   }
 
+  const lakesSvg = MAP_LAKES.map(
+    (lk) =>
+      `<path class="map-lake" d="${lk.d}"><title>${esc(lk.name)}</title></path>` +
+      (lk.lbl
+        ? `<text class="map-lake-lbl" x="${lk.x}" y="${lk.y}">${esc(lk.name)}</text>`
+        : "")
+  ).join("");
+
+  const seasSvg = MAP_SEAS.map(
+    (sea) =>
+      `<text class="map-sea-lbl${sea.sm ? " is-sm" : ""}" x="${sea.x}" y="${sea.y}">${esc(sea.name)}</text>`
+  ).join("");
+
+  const [, , vbW, vbH] = MAP_VIEWBOX.split(" ");
+
   setHtml(
     "turkeyMapWrap",
     `<svg class="turkey-map-svg" viewBox="${MAP_VIEWBOX}" role="img" aria-label="Türkiye 81 il ${esc(mLabel)} haritası">
+      <rect class="map-sea-bg" x="0" y="0" width="${vbW}" height="${vbH}"></rect>
+      <path class="map-neighbor-land" d="${MAP_LAND}" aria-hidden="true"></path>
+      <g class="map-layer-seas" aria-hidden="true">${seasSvg}</g>
       <g class="map-layer-paths">${pathParts.join("")}</g>
+      <g class="map-layer-lakes" aria-hidden="true">${lakesSvg}</g>
       <g class="map-layer-labels" aria-hidden="true">${labelParts.join("")}</g>
     </svg>`
   );

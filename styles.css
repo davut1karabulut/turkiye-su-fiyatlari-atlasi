@@ -575,11 +575,15 @@ main.container { flex: 1; width: 100%; }
 .turkey-map-stage {
   position: relative;
   width: 100%;
-  background: var(--surface-2);
-  border: 1px solid var(--border);
+  background: #d7ebf6;
+  border: 1px solid #c3dce9;
   border-radius: 12px;
-  padding: 10px 8px;
+  padding: 0;
   overflow: hidden;
+}
+[data-theme="dark"] .turkey-map-stage {
+  background: #10243a;
+  border-color: #213a56;
 }
 .turkey-map-wrap { width: 100%; }
 .turkey-map-svg {
@@ -587,6 +591,55 @@ main.container { flex: 1; width: 100%; }
   height: auto;
   display: block;
 }
+.map-sea-bg { fill: #d7ebf6; }
+[data-theme="dark"] .map-sea-bg { fill: #10243a; }
+.map-neighbor-land {
+  fill: #e9eef2;
+  stroke: #b5d1e2;
+  stroke-width: 0.7;
+}
+[data-theme="dark"] .map-neighbor-land {
+  fill: #182334;
+  stroke: #243b55;
+}
+.map-sea-lbl {
+  font-family: "Plus Jakarta Sans", -apple-system, sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  font-style: italic;
+  letter-spacing: 0.24em;
+  fill: #5a8da9;
+  opacity: 0.82;
+  text-anchor: middle;
+  pointer-events: none;
+  user-select: none;
+}
+.map-sea-lbl.is-sm {
+  font-size: 6.2px;
+  letter-spacing: 0.12em;
+}
+[data-theme="dark"] .map-sea-lbl { fill: #6ea8c9; opacity: 0.72; }
+.map-layer-lakes { pointer-events: none; }
+.map-lake {
+  fill: #bfe0f2;
+  stroke: #6fa6c4;
+  stroke-width: 0.65;
+  stroke-linejoin: round;
+}
+[data-theme="dark"] .map-lake {
+  fill: #123352;
+  stroke: #3f7ca3;
+}
+.map-lake-lbl {
+  font-family: "Plus Jakarta Sans", -apple-system, sans-serif;
+  font-size: 5.4px;
+  font-weight: 700;
+  font-style: italic;
+  fill: #2d6280;
+  text-anchor: middle;
+  user-select: none;
+}
+[data-theme="dark"] .map-lake-lbl { fill: #96cce8; }
 .map-prov {
   stroke: #ffffff;
   stroke-width: 0.9;
