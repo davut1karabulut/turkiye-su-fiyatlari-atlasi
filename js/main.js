@@ -30,7 +30,7 @@ class AtlasApp {
   async loadEvidence() {
     if (this.evidenceCache) return this.evidenceCache;
     if (!this.evidencePromise) {
-      this.evidencePromise = fetch("./data_evidence.json?v=20261229_2", { credentials: "same-origin" })
+      this.evidencePromise = fetch("./data_evidence.json?v=20261229_3", { credentials: "same-origin" })
         .then((res) => (res.ok ? res.json() : null))
         .then((json) => {
           if (json && typeof json === "object") this.evidenceCache = json;
