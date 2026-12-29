@@ -8,7 +8,7 @@
 
 - **Doğrulanmış Hücre Sayısı (Su + Atıksu):** **448 / 891** (`73 / 81` il · **30 Büyükşehir:** `310 / 330` = `%93.9`, **`2018, 2020, 2021, 2022, 2023, 2024, 2025, 2026` yılları `30 / 30` eksiksiz**) · Tüm metrikler: **482 / 891** (`77 / 81` il).
 - **11 / 11 Tam Serili İller (19 il):** Adana, Ankara, Diyarbakır, Erzurum, Eskişehir, Gaziantep, Hatay, İstanbul, İzmir, Kocaeli, Konya, Malatya, Mersin, Muğla, Ordu, Sakarya, Samsun, Trabzon, Van.
-- **2026 Türkiye Ortalaması (65 il):** **35,72 TL/m³** (Medyan: `32,00 TL` | Büyükşehir Ort.: **51,35 TL** | İl Bld. Ort.: **22,32 TL**).
+- **2026 Türkiye Ortalaması (65 il):** **35,67 TL/m³** (Medyan: `32,00 TL` | Büyükşehir Ort.: **51,25 TL** | İl Bld. Ort.: **22,32 TL**).
 - **2026 En Pahalı İl:** **Muğla** (`74,82 TL/m³`) · **En Ucuz İl:** **Isparta** (`1,50 TL/m³`).
 - **2026 En Pahalı Bölge:** **Marmara** (`47,31 TL/m³`) · **En Ucuz Bölge:** **İç Anadolu** (`29,23 TL/m³`).
 
@@ -17,7 +17,7 @@
 | Sıra | Bölge | 2026 Verili İl | 2016 Ort. | 2021 Ort. | 2025 Ort. | **2026 Ort. (TL/m³)** | 2026 Medyan | En Pahalı İl (2026) | En Ucuz İl (2026) | 10 Yıl Ort. Zam |
 |---:|---|---:|---:|---:|---:|---:|---:|---|---|---:|
 | 1 | **Marmara** | 11/11 | 3,25 | 5,51 | 40,66 | **47,31 TL** | 42,87 | Çanakkale (70,67 ₺) | Bilecik (24,00 ₺) | %1.472,0 |
-| 2 | **Ege** | 7/8 | 3,17 | 5,68 | 37,90 | **41,35 TL** | 45,28 | Muğla (74,82 ₺) | Afyonkarahisar (4,07 ₺) | %1.277,3 |
+| 2 | **Ege** | 7/8 | 3,17 | 5,68 | 37,90 | **40,92 TL** | 45,28 | Muğla (74,82 ₺) | Afyonkarahisar (4,07 ₺) | %1.256,5 |
 | 3 | **Akdeniz** | 7/8 | 3,37 | 4,51 | 35,60 | **39,23 TL** | 50,37 | Mersin (61,19 ₺) | Isparta (1,50 ₺) | %1.491,1 |
 | 4 | **Güneydoğu Anadolu** | 7/9 | 2,44 | 4,01 | 27,43 | **32,59 TL** | 38,71 | Gaziantep (58,83 ₺) | Adıyaman (5,16 ₺) | %1.251,6 |
 | 5 | **Doğu Anadolu** | 7/14 | 2,17 | 3,35 | 25,06 | **31,81 TL** | 27,51 | Malatya (53,49 ₺) | Kars (9,90 ₺) | %2.185,0 |
@@ -38,7 +38,7 @@
 | **2023** | 37 | 30/30 | **17,19** | 18,39 | 19,49 | 1,17 (Osmaniye) | 33,13 (İzmir) |
 | **2024** | 41 | 30/30 | **21,35** | 20,51 | 25,41 | 1,30 (Osmaniye) | 46,33 (Balıkesir) |
 | **2025** | 45 | 30/30 | **30,03** | 29,38 | 36,10 | 2,65 (Karaman) | 58,38 (Tekirdağ) |
-| **2026** | 65 | 30/30 | **35,72** | 32,00 | 51,35 | 1,50 (Isparta) | 74,82 (Muğla) |
+| **2026** | 65 | 30/30 | **35,67** | 32,00 | 51,25 | 1,50 (Isparta) | 74,82 (Muğla) |
 
 ## 4. 2016–2026 (10 Yıl) Su + Atıksu Zam Sıralaması
 
@@ -74,7 +74,7 @@
 | 28 | **Kırşehir** | İç Anadolu | İl Bld. | 2,13 | 2,41 | **18,65** | **%775,6** | **8,76x** |
 | 29 | **Karabük** | Karadeniz | İl Bld. | 1,85 | — | **15,42** | **%733,5** | **8,34x** |
 | 30 | **Kastamonu** | Karadeniz | İl Bld. | 3,25 | 4,12 | **23,15** | **%612,3** | **7,12x** |
-| 31 | **İzmir** | Ege | Büyükşehir | 3,60 | 6,41 | **25,00** | **%594,4** | **6,94x** |
+| 31 | **İzmir** | Ege | Büyükşehir | 3,60 | 6,41 | **22,00** | **%511,1** | **6,11x** |
 | 32 | **Adıyaman** | Güneydoğu Anadolu | İl Bld. | 1,25 | 1,88 | **5,16** | **%312,8** | **4,13x** |
 
 ## 5. 81 İl Tam 11 Yıllık Su + Atıksu Matrisi (TL/m³, KDV Hariç)
@@ -159,6 +159,6 @@
 | Çankırı | İç Anadolu | İl Bld. | — | — | — | — | — | 4,95 | — | 11,23 | 11,24 | 18,77 | 20,00 | — | — |
 | Çorum | Karadeniz | İl Bld. | 2,70 | 2,95 | — | — | — | 2,75 | — | — | — | — | 25,60 | %848,1 | 9,48x |
 | İstanbul | Marmara | Büyükşehir | 4,16 | 4,65 | 5,21 | 4,00 | 4,50 | 5,56 | 14,61 | 23,72 | 32,28 | 52,45 | 67,72 | %1.527,9 | 16,28x |
-| İzmir | Ege | Büyükşehir | 3,60 | 4,16 | 4,81 | 4,33 | 5,57 | 6,41 | 19,93 | 33,13 | 24,85 | 32,32 | 25,00 | %594,4 | 6,94x |
+| İzmir | Ege | Büyükşehir | 3,60 | 4,16 | 4,81 | 4,33 | 5,57 | 6,41 | 19,93 | 33,13 | 24,85 | 32,32 | 22,00 | %511,1 | 6,11x |
 | Şanlıurfa | Güneydoğu Anadolu | Büyükşehir | — | 1,70 | 2,10 | 2,70 | 3,36 | 4,16 | 6,20 | 19,35 | 21,37 | 33,65 | 45,45 | — | — |
 | Şırnak | Güneydoğu Anadolu | İl Bld. | — | — | — | — | — | — | — | — | — | — | 25,20 | — | — |

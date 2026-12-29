@@ -112,9 +112,9 @@
         "median_2016": 2.79,
         "avg_2021": 4.48,
         "median_2021": 4.6,
-        "avg_2026": 35.72,
+        "avg_2026": 35.67,
         "median_2026": 32.0,
-        "avg_2026_ski": 51.35,
+        "avg_2026_ski": 51.25,
         "avg_2026_il": 22.32,
         "max_2026": {
           "il": "Muğla",
@@ -591,9 +591,9 @@
             "count": 65,
             "count_ski": 30,
             "count_il": 35,
-            "avg": 35.72,
+            "avg": 35.67,
             "median": 32.0,
-            "avg_ski": 51.35,
+            "avg_ski": 51.25,
             "avg_il": 22.32,
             "max": {
               "il": "Muğla",
@@ -889,9 +889,9 @@
           "avg_2016": 3.17,
           "avg_2021": 5.68,
           "avg_2025": 37.9,
-          "avg_2026": 41.35,
+          "avg_2026": 40.92,
           "median_2026": 45.28,
-          "avg_2026_ski": 53.06,
+          "avg_2026_ski": 52.46,
           "avg_2026_il": 12.06,
           "max_2026": {
             "il": "Muğla",
@@ -906,10 +906,10 @@
             "val": 4.07
           },
           "rankable_count": 4,
-          "avg_zam_16_26": 1277.3,
-          "avg_kat_16_26": 13.77,
-          "avg_zam_21_26": 693.7,
-          "avg_zam_25_26": 22.8,
+          "avg_zam_16_26": 1256.5,
+          "avg_kat_16_26": 13.56,
+          "avg_zam_21_26": 685.9,
+          "avg_zam_25_26": 21.0,
           "by_year": {
             "2016": {
               "count": 4,
@@ -1103,9 +1103,9 @@
             },
             "2026": {
               "count": 7,
-              "avg": 41.35,
+              "avg": 40.92,
               "median": 45.28,
-              "avg_ski": 53.06,
+              "avg_ski": 52.46,
               "avg_il": 12.06,
               "max": {
                 "il": "Muğla",
@@ -9145,22 +9145,6 @@
             "tot26": 25.0
           },
           {
-            "il": "İzmir",
-            "slug": "izmir",
-            "type": "buyuksehir",
-            "kurum": "İzmir Su ve Kanalizasyon İdaresi (İZSU)",
-            "region": "Ege",
-            "region_slug": "ege",
-            "val": 25.0,
-            "p26": 25.0,
-            "su": 16.67,
-            "atiksu": 8.33,
-            "tot": 25.0,
-            "su26": 16.67,
-            "atiksu26": 8.33,
-            "tot26": 25.0
-          },
-          {
             "il": "Bilecik",
             "slug": "bilecik",
             "type": "il_belediyesi",
@@ -9207,6 +9191,22 @@
             "su26": 14.66,
             "atiksu26": 8.49,
             "tot26": 23.15
+          },
+          {
+            "il": "İzmir",
+            "slug": "izmir",
+            "type": "buyuksehir",
+            "kurum": "İzmir Su ve Kanalizasyon İdaresi (İZSU)",
+            "region": "Ege",
+            "region_slug": "ege",
+            "val": 22.0,
+            "p26": 22.0,
+            "su": 14.67,
+            "atiksu": 7.33,
+            "tot": 22.0,
+            "su26": 14.67,
+            "atiksu26": 7.33,
+            "tot26": 22.0
           },
           {
             "il": "Bolu",
@@ -10188,22 +10188,6 @@
           "tot26": 25.0
         },
         {
-          "il": "İzmir",
-          "slug": "izmir",
-          "type": "buyuksehir",
-          "kurum": "İzmir Su ve Kanalizasyon İdaresi (İZSU)",
-          "region": "Ege",
-          "region_slug": "ege",
-          "val": 25.0,
-          "p26": 25.0,
-          "su": 16.67,
-          "atiksu": 8.33,
-          "tot": 25.0,
-          "su26": 16.67,
-          "atiksu26": 8.33,
-          "tot26": 25.0
-        },
-        {
           "il": "Bilecik",
           "slug": "bilecik",
           "type": "il_belediyesi",
@@ -10250,6 +10234,22 @@
           "su26": 14.66,
           "atiksu26": 8.49,
           "tot26": 23.15
+        },
+        {
+          "il": "İzmir",
+          "slug": "izmir",
+          "type": "buyuksehir",
+          "kurum": "İzmir Su ve Kanalizasyon İdaresi (İZSU)",
+          "region": "Ege",
+          "region_slug": "ege",
+          "val": 22.0,
+          "p26": 22.0,
+          "su": 14.67,
+          "atiksu": 7.33,
+          "tot": 22.0,
+          "su26": 14.67,
+          "atiksu26": 7.33,
+          "tot26": 22.0
         },
         {
           "il": "Bolu",
@@ -11019,9 +11019,9 @@
           "p0": 3.6,
           "p16": 3.6,
           "p21": 6.41,
-          "p26": 25.0,
-          "pct": 594.44,
-          "kat": 6.94
+          "p26": 22.0,
+          "pct": 511.11,
+          "kat": 6.11
         },
         {
           "il": "Adıyaman",
@@ -11633,9 +11633,9 @@
           "region_slug": "ege",
           "p0": 6.41,
           "p21": 6.41,
-          "p26": 25.0,
-          "pct": 290.02,
-          "kat": 3.9
+          "p26": 22.0,
+          "pct": 243.21,
+          "kat": 3.43
         },
         {
           "il": "Adıyaman",
@@ -12181,9 +12181,9 @@
           "region_slug": "ege",
           "p0": 32.32,
           "p25": 32.32,
-          "p26": 25.0,
-          "pct": -22.65,
-          "kat": 0.77
+          "p26": 22.0,
+          "pct": -31.93,
+          "kat": 0.68
         },
         {
           "il": "Tekirdağ",
@@ -12226,10 +12226,10 @@
         "median_2016": 2.09,
         "avg_2021": 3.07,
         "median_2021": 3.13,
-        "avg_2026": 24.43,
+        "avg_2026": 24.46,
         "median_2026": 21.5,
-        "avg_2026_ski": 36.06,
-        "avg_2026_il": 15.53,
+        "avg_2026_ski": 35.99,
+        "avg_2026_il": 15.65,
         "max_2026": {
           "il": "Gaziantep",
           "slug": "gaziantep",
@@ -12705,10 +12705,10 @@
             "count": 60,
             "count_ski": 26,
             "count_il": 34,
-            "avg": 24.43,
+            "avg": 24.46,
             "median": 21.5,
-            "avg_ski": 36.06,
-            "avg_il": 15.53,
+            "avg_ski": 35.99,
+            "avg_il": 15.65,
             "max": {
               "il": "Gaziantep",
               "slug": "gaziantep",
@@ -13003,10 +13003,10 @@
           "avg_2016": 2.32,
           "avg_2021": 3.96,
           "avg_2025": 25.77,
-          "avg_2026": 25.41,
-          "median_2026": 16.67,
-          "avg_2026_ski": 36.67,
-          "avg_2026_il": 10.39,
+          "avg_2026": 25.7,
+          "median_2026": 20.0,
+          "avg_2026_ski": 36.17,
+          "avg_2026_il": 11.72,
           "max_2026": {
             "il": "Muğla",
             "slug": "mugla",
@@ -13020,10 +13020,10 @@
             "val": 1.8
           },
           "rankable_count": 5,
-          "avg_zam_16_26": 1245.7,
-          "avg_kat_16_26": 13.46,
-          "avg_zam_21_26": 610.5,
-          "avg_zam_25_26": 15.8,
+          "avg_zam_16_26": 1225.5,
+          "avg_kat_16_26": 13.25,
+          "avg_zam_21_26": 627.5,
+          "avg_zam_25_26": 21.2,
           "by_year": {
             "2016": {
               "count": 6,
@@ -13217,10 +13217,10 @@
             },
             "2026": {
               "count": 7,
-              "avg": 25.41,
-              "median": 16.67,
-              "avg_ski": 36.67,
-              "avg_il": 10.39,
+              "avg": 25.7,
+              "median": 20.0,
+              "avg_ski": 36.17,
+              "avg_il": 11.72,
               "max": {
                 "il": "Muğla",
                 "slug": "mugla",
@@ -19611,6 +19611,22 @@
             "tot26": 32.0
           },
           {
+            "il": "Uşak",
+            "slug": "usak",
+            "type": "il_belediyesi",
+            "kurum": "Uşak Belediyesi",
+            "region": "Ege",
+            "region_slug": "ege",
+            "val": 20.0,
+            "p26": 20.0,
+            "su": 20.0,
+            "atiksu": null,
+            "tot": null,
+            "su26": 20.0,
+            "atiksu26": null,
+            "tot26": null
+          },
+          {
             "il": "Yalova",
             "slug": "yalova",
             "type": "il_belediyesi",
@@ -19707,22 +19723,6 @@
             "tot26": 21.81
           },
           {
-            "il": "İzmir",
-            "slug": "izmir",
-            "type": "buyuksehir",
-            "kurum": "İzmir Su ve Kanalizasyon İdaresi (İZSU)",
-            "region": "Ege",
-            "region_slug": "ege",
-            "val": 16.67,
-            "p26": 16.67,
-            "su": 16.67,
-            "atiksu": 8.33,
-            "tot": 25.0,
-            "su26": 16.67,
-            "atiksu26": 8.33,
-            "tot26": 25.0
-          },
-          {
             "il": "Bilecik",
             "slug": "bilecik",
             "type": "il_belediyesi",
@@ -19737,22 +19737,6 @@
             "su26": 16.0,
             "atiksu26": 8.0,
             "tot26": 24.0
-          },
-          {
-            "il": "Uşak",
-            "slug": "usak",
-            "type": "il_belediyesi",
-            "kurum": "Uşak Belediyesi",
-            "region": "Ege",
-            "region_slug": "ege",
-            "val": 16.0,
-            "p26": 16.0,
-            "su": 16.0,
-            "atiksu": null,
-            "tot": null,
-            "su26": 16.0,
-            "atiksu26": null,
-            "tot26": null
           },
           {
             "il": "Yozgat",
@@ -19785,6 +19769,22 @@
             "su26": 15.58,
             "atiksu26": 4.68,
             "tot26": 20.26
+          },
+          {
+            "il": "İzmir",
+            "slug": "izmir",
+            "type": "buyuksehir",
+            "kurum": "İzmir Su ve Kanalizasyon İdaresi (İZSU)",
+            "region": "Ege",
+            "region_slug": "ege",
+            "val": 14.67,
+            "p26": 14.67,
+            "su": 14.67,
+            "atiksu": 7.33,
+            "tot": 22.0,
+            "su26": 14.67,
+            "atiksu26": 7.33,
+            "tot26": 22.0
           },
           {
             "il": "Kastamonu",
@@ -20574,6 +20574,22 @@
           "tot26": 32.0
         },
         {
+          "il": "Uşak",
+          "slug": "usak",
+          "type": "il_belediyesi",
+          "kurum": "Uşak Belediyesi",
+          "region": "Ege",
+          "region_slug": "ege",
+          "val": 20.0,
+          "p26": 20.0,
+          "su": 20.0,
+          "atiksu": null,
+          "tot": null,
+          "su26": 20.0,
+          "atiksu26": null,
+          "tot26": null
+        },
+        {
           "il": "Yalova",
           "slug": "yalova",
           "type": "il_belediyesi",
@@ -20670,22 +20686,6 @@
           "tot26": 21.81
         },
         {
-          "il": "İzmir",
-          "slug": "izmir",
-          "type": "buyuksehir",
-          "kurum": "İzmir Su ve Kanalizasyon İdaresi (İZSU)",
-          "region": "Ege",
-          "region_slug": "ege",
-          "val": 16.67,
-          "p26": 16.67,
-          "su": 16.67,
-          "atiksu": 8.33,
-          "tot": 25.0,
-          "su26": 16.67,
-          "atiksu26": 8.33,
-          "tot26": 25.0
-        },
-        {
           "il": "Bilecik",
           "slug": "bilecik",
           "type": "il_belediyesi",
@@ -20700,22 +20700,6 @@
           "su26": 16.0,
           "atiksu26": 8.0,
           "tot26": 24.0
-        },
-        {
-          "il": "Uşak",
-          "slug": "usak",
-          "type": "il_belediyesi",
-          "kurum": "Uşak Belediyesi",
-          "region": "Ege",
-          "region_slug": "ege",
-          "val": 16.0,
-          "p26": 16.0,
-          "su": 16.0,
-          "atiksu": null,
-          "tot": null,
-          "su26": 16.0,
-          "atiksu26": null,
-          "tot26": null
         },
         {
           "il": "Yozgat",
@@ -20748,6 +20732,22 @@
           "su26": 15.58,
           "atiksu26": 4.68,
           "tot26": 20.26
+        },
+        {
+          "il": "İzmir",
+          "slug": "izmir",
+          "type": "buyuksehir",
+          "kurum": "İzmir Su ve Kanalizasyon İdaresi (İZSU)",
+          "region": "Ege",
+          "region_slug": "ege",
+          "val": 14.67,
+          "p26": 14.67,
+          "su": 14.67,
+          "atiksu": 7.33,
+          "tot": 22.0,
+          "su26": 14.67,
+          "atiksu26": 7.33,
+          "tot26": 22.0
         },
         {
           "il": "Kastamonu",
@@ -21318,20 +21318,6 @@
           "kat": 8.6
         },
         {
-          "il": "İzmir",
-          "slug": "izmir",
-          "type": "buyuksehir",
-          "kurum": "İzmir Su ve Kanalizasyon İdaresi (İZSU)",
-          "region": "Ege",
-          "region_slug": "ege",
-          "p0": 1.98,
-          "p16": 1.98,
-          "p21": 4.28,
-          "p26": 16.67,
-          "pct": 741.92,
-          "kat": 8.42
-        },
-        {
           "il": "Kırşehir",
           "slug": "kirsehir",
           "type": "il_belediyesi",
@@ -21358,6 +21344,20 @@
           "p26": 13.37,
           "pct": 695.83,
           "kat": 7.96
+        },
+        {
+          "il": "İzmir",
+          "slug": "izmir",
+          "type": "buyuksehir",
+          "kurum": "İzmir Su ve Kanalizasyon İdaresi (İZSU)",
+          "region": "Ege",
+          "region_slug": "ege",
+          "p0": 1.98,
+          "p16": 1.98,
+          "p21": 4.28,
+          "p26": 14.67,
+          "pct": 640.91,
+          "kat": 7.41
         },
         {
           "il": "Karabük",
@@ -21743,6 +21743,19 @@
           "kat": 6.61
         },
         {
+          "il": "Uşak",
+          "slug": "usak",
+          "type": "il_belediyesi",
+          "kurum": "Uşak Belediyesi",
+          "region": "Ege",
+          "region_slug": "ege",
+          "p0": 3.03,
+          "p21": 3.03,
+          "p26": 20.0,
+          "pct": 560.07,
+          "kat": 6.6
+        },
+        {
           "il": "Kütahya",
           "slug": "kutahya",
           "type": "il_belediyesi",
@@ -21808,19 +21821,6 @@
           "kat": 5.62
         },
         {
-          "il": "Uşak",
-          "slug": "usak",
-          "type": "il_belediyesi",
-          "kurum": "Uşak Belediyesi",
-          "region": "Ege",
-          "region_slug": "ege",
-          "p0": 3.03,
-          "p21": 3.03,
-          "p26": 16.0,
-          "pct": 428.05,
-          "kat": 5.28
-        },
-        {
           "il": "Bayburt",
           "slug": "bayburt",
           "type": "il_belediyesi",
@@ -21842,9 +21842,9 @@
           "region_slug": "ege",
           "p0": 4.28,
           "p21": 4.28,
-          "p26": 16.67,
-          "pct": 289.49,
-          "kat": 3.89
+          "p26": 14.67,
+          "pct": 242.76,
+          "kat": 3.43
         },
         {
           "il": "Adıyaman",
@@ -21938,6 +21938,19 @@
           "p26": 35.22,
           "pct": 59.22,
           "kat": 1.59
+        },
+        {
+          "il": "Uşak",
+          "slug": "usak",
+          "type": "il_belediyesi",
+          "kurum": "Uşak Belediyesi",
+          "region": "Ege",
+          "region_slug": "ege",
+          "p0": 13.0,
+          "p25": 13.0,
+          "p26": 20.0,
+          "pct": 53.85,
+          "kat": 1.54
         },
         {
           "il": "Bayburt",
@@ -22161,19 +22174,6 @@
           "kat": 1.25
         },
         {
-          "il": "Uşak",
-          "slug": "usak",
-          "type": "il_belediyesi",
-          "kurum": "Uşak Belediyesi",
-          "region": "Ege",
-          "region_slug": "ege",
-          "p0": 13.0,
-          "p25": 13.0,
-          "p26": 16.0,
-          "pct": 23.08,
-          "kat": 1.23
-        },
-        {
           "il": "Amasya",
           "slug": "amasya",
           "type": "il_belediyesi",
@@ -22208,9 +22208,9 @@
           "region_slug": "ege",
           "p0": 21.55,
           "p25": 21.55,
-          "p26": 16.67,
-          "pct": -22.65,
-          "kat": 0.77
+          "p26": 14.67,
+          "pct": -31.93,
+          "kat": 0.68
         }
       ]
     }
@@ -22509,7 +22509,7 @@
       "rank_2026_su": 17,
       "rank_zam_su": 16,
       "rank_21_26_su": 16,
-      "rank_25_26_su": 15,
+      "rank_25_26_su": 16,
       "region_rank_2026_su": [
         4,
         8
@@ -23698,7 +23698,7 @@
       ],
       "rank_2026_su": 31,
       "rank_zam_su": null,
-      "rank_21_26_su": 27,
+      "rank_21_26_su": 28,
       "rank_25_26_su": null,
       "region_rank_2026_su": [
         4,
@@ -23995,7 +23995,7 @@
         12,
         15
       ],
-      "rank_2026_su": 37,
+      "rank_2026_su": 38,
       "rank_zam_su": null,
       "rank_21_26_su": 1,
       "rank_25_26_su": 24,
@@ -24297,7 +24297,7 @@
       "rank_2026_su": 10,
       "rank_zam_su": 20,
       "rank_21_26_su": 12,
-      "rank_25_26_su": 19,
+      "rank_25_26_su": 20,
       "region_rank_2026_su": [
         1,
         9
@@ -24892,7 +24892,7 @@
         4,
         7
       ],
-      "rank_2026_su": 34,
+      "rank_2026_su": 35,
       "rank_zam_su": null,
       "rank_21_26_su": null,
       "rank_25_26_su": null,
@@ -26683,7 +26683,7 @@
       "rank_2026_su": 49,
       "rank_zam_su": null,
       "rank_21_26_su": 32,
-      "rank_25_26_su": 6,
+      "rank_25_26_su": 7,
       "region_rank_2026_su": [
         11,
         12
@@ -26971,7 +26971,7 @@
           "missing_reason": null
         }
       },
-      "rank_2026_total": 42,
+      "rank_2026_total": 41,
       "rank_zam_total": null,
       "rank_21_26_total": null,
       "rank_25_26_total": null,
@@ -29356,7 +29356,7 @@
         7,
         15
       ],
-      "rank_2026_su": 35,
+      "rank_2026_su": 36,
       "rank_zam_su": 21,
       "rank_21_26_su": 14,
       "rank_25_26_su": null,
@@ -30253,7 +30253,7 @@
       "rank_2026_su": 30,
       "rank_zam_su": null,
       "rank_21_26_su": 24,
-      "rank_25_26_su": 21,
+      "rank_25_26_su": 22,
       "region_rank_2026_su": [
         5,
         12
@@ -30552,7 +30552,7 @@
       "rank_2026_su": 22,
       "rank_zam_su": null,
       "rank_21_26_su": null,
-      "rank_25_26_su": 20,
+      "rank_25_26_su": 21,
       "region_rank_2026_su": [
         5,
         10
@@ -30848,7 +30848,7 @@
         5,
         7
       ],
-      "rank_2026_su": 43,
+      "rank_2026_su": 42,
       "rank_zam_su": null,
       "rank_21_26_su": 17,
       "rank_25_26_su": null,
@@ -32041,7 +32041,7 @@
       "rank_2026_su": 1,
       "rank_zam_su": 12,
       "rank_21_26_su": 10,
-      "rank_25_26_su": 16,
+      "rank_25_26_su": 17,
       "region_rank_2026_su": [
         1,
         7
@@ -32339,8 +32339,8 @@
       ],
       "rank_2026_su": 32,
       "rank_zam_su": 27,
-      "rank_21_26_su": 28,
-      "rank_25_26_su": 11,
+      "rank_21_26_su": 29,
+      "rank_25_26_su": 12,
       "region_rank_2026_su": [
         6,
         12
@@ -34119,7 +34119,7 @@
       "rank_2026_su": 4,
       "rank_zam_su": null,
       "rank_21_26_su": 6,
-      "rank_25_26_su": 18,
+      "rank_25_26_su": 19,
       "region_rank_2026_su": [
         2,
         10
@@ -34148,7 +34148,7 @@
         "2023": 22.09,
         "2024": 16.57,
         "2025": 21.55,
-        "2026": 16.67
+        "2026": 14.67
       },
       "atiksu": {
         "2016": 1.62,
@@ -34161,7 +34161,7 @@
         "2023": 11.04,
         "2024": 8.28,
         "2025": 10.77,
-        "2026": 8.33
+        "2026": 7.33
       },
       "totals": {
         "2016": 3.6,
@@ -34174,7 +34174,7 @@
         "2023": 33.13,
         "2024": 24.85,
         "2025": 32.32,
-        "2026": 25.0
+        "2026": 22.0
       },
       "yoy_su": {
         "2016-2017": 15.66,
@@ -34186,10 +34186,10 @@
         "2022-2023": 66.22,
         "2023-2024": -24.99,
         "2024-2025": 30.05,
-        "2025-2026": -22.65,
+        "2025-2026": -31.93,
         "2016-2021": 116.16,
-        "2021-2026": 289.49,
-        "2016-2026": 741.92
+        "2021-2026": 242.76,
+        "2016-2026": 640.91
       },
       "kats_su": {
         "2016-2017": 1.16,
@@ -34201,10 +34201,10 @@
         "2022-2023": 1.66,
         "2023-2024": 0.75,
         "2024-2025": 1.3,
-        "2025-2026": 0.77,
+        "2025-2026": 0.68,
         "2016-2021": 2.16,
-        "2021-2026": 3.89,
-        "2016-2026": 8.42
+        "2021-2026": 3.43,
+        "2016-2026": 7.41
       },
       "yoy_total": {
         "2016-2017": 15.56,
@@ -34216,10 +34216,10 @@
         "2022-2023": 66.23,
         "2023-2024": -24.99,
         "2024-2025": 30.06,
-        "2025-2026": -22.65,
+        "2025-2026": -31.93,
         "2016-2021": 78.06,
-        "2021-2026": 290.02,
-        "2016-2026": 594.44
+        "2021-2026": 243.21,
+        "2016-2026": 511.11
       },
       "kats_total": {
         "2016-2017": 1.16,
@@ -34231,15 +34231,15 @@
         "2022-2023": 1.66,
         "2023-2024": 0.75,
         "2024-2025": 1.3,
-        "2025-2026": 0.77,
+        "2025-2026": 0.68,
         "2016-2021": 1.78,
-        "2021-2026": 3.9,
-        "2016-2026": 6.94
+        "2021-2026": 3.43,
+        "2016-2026": 6.11
       },
-      "tot_pct_su": 741.92,
-      "kat_su": 8.42,
-      "tot_pct_total": 594.44,
-      "kat_total": 6.94,
+      "tot_pct_su": 640.91,
+      "kat_su": 7.41,
+      "tot_pct_total": 511.11,
+      "kat_total": 6.11,
       "details": {
         "2016": {
           "price": 1.98,
@@ -34392,22 +34392,22 @@
           "missing_reason": null
         },
         "2026": {
-          "price": 16.67,
-          "atiksu": 8.33,
-          "total_su_atiksu": 25.0,
-          "raw": 16.67,
-          "eff": "2026-06-01",
-          "tier": "1. Kademe Konut İndirimli (0-6 m³/ay; standart 0-10 m³ tablosu 40,00 TL)",
+          "price": 14.67,
+          "atiksu": 7.33,
+          "total_su_atiksu": 22.0,
+          "raw": 22.0,
+          "eff": "2027-01-01",
+          "tier": "1a Konut 1. Kademe (0–10 m³/ay)",
           "tax_status": "kdv_haric",
-          "tax_note": "KDV Hariç; izsu.gov.tr/su-ve-atik-su-tarifesi arşivinde 2026 yılının son tarifesi 01.06.2026 tarihlidir (Kasım 2026 Genel Kurulunda kabul edilen 0-10 m³ 22 TL indirimli tarife 01.01.2027'de yürürlüğe girecektir).",
+          "tax_note": "KDV hariç 01.01.2027 yürürlüklü resmî tarife (22.12.2026'da izsu.gov.tr/su-ve-atik-su-tarifesi adresinde yayımlandı): 0–10 m³ Su 14,67 TL + Atıksu 7,33 TL = 22,00 TL/m³ (2026 sonundaki 0–6 m³ 25,00 TL indirimli kademenin yerini alır).",
           "source_type": "resmi_tarife_gorseli",
-          "source_title": "İZSU 01.06.2026 Tarihinden İtibaren Geçerli Su ve Atıksu Tarifesi",
-          "source_url": "https://api.izsu.gov.tr/uploads/document/26-06-01/1431867144-fbl3a2y3.jpg",
-          "evidence_quote": "01.06.2026 TARİHİNDEN İTİBAREN FATURALANDIRMAK ÜZERE GEÇERLİ SU VE ATIKSU TARİFESİ (KDV Hariç) | 1a KONUT ABONELERİ 0~10 SU BEDELİ 40,00 ATIKSU BEDELİ 20,00 TOPLAM BEDEL 60,00 | Dipnot: 0–6 m³'lük kademe, 1a Konut Aboneleri'nde su bedeli 16,67 TL, atıksu bedeli 8,33TL olmak üzere toplam bedel 25,00 TL olarak uygulanır.",
+          "source_title": "İZSU 01.01.2027 Tarihli Su ve Atıksu Tarifesi",
+          "source_url": "https://api.izsu.gov.tr/uploads/document/26-12-22/536370930-wp3vwksm.jpg",
+          "evidence_quote": "izsu.gov.tr/su-ve-atik-su-tarifesi (22.12.2026): 01.01.2027 tarihinden itibaren faturalandırılmak üzere geçerli olan KDV hariç... 0–10 m³’lük kademe, 1a Konut Aboneleri’nde su bedeli 14,67 TL, atıksu bedeli 7,33 TL olmak üzere toplam bedel 22,00 TL olarak uygulanır.",
           "missing_reason": null
         }
       },
-      "rank_2026_total": 41,
+      "rank_2026_total": 44,
       "rank_zam_total": 31,
       "rank_21_26_total": 46,
       "rank_25_26_total": 40,
@@ -34415,12 +34415,12 @@
         5,
         7
       ],
-      "rank_2026_su": 39,
-      "rank_zam_su": 22,
+      "rank_2026_su": 43,
+      "rank_zam_su": 24,
       "rank_21_26_su": 33,
       "rank_25_26_su": 26,
       "region_rank_2026_su": [
-        4,
+        5,
         7
       ]
     },
@@ -35016,7 +35016,7 @@
       "rank_2026_su": 50,
       "rank_zam_su": 25,
       "rank_21_26_su": null,
-      "rank_25_26_su": 10,
+      "rank_25_26_su": 11,
       "region_rank_2026_su": [
         12,
         12
@@ -35315,7 +35315,7 @@
       "rank_2026_su": 58,
       "rank_zam_su": null,
       "rank_21_26_su": null,
-      "rank_25_26_su": 22,
+      "rank_25_26_su": 23,
       "region_rank_2026_su": [
         9,
         9
@@ -35613,7 +35613,7 @@
       ],
       "rank_2026_su": 53,
       "rank_zam_su": null,
-      "rank_21_26_su": 29,
+      "rank_21_26_su": 30,
       "rank_25_26_su": null,
       "region_rank_2026_su": [
         6,
@@ -35902,7 +35902,7 @@
           "missing_reason": null
         }
       },
-      "rank_2026_total": 44,
+      "rank_2026_total": 43,
       "rank_zam_total": 30,
       "rank_21_26_total": 41,
       "rank_25_26_total": null,
@@ -35912,7 +35912,7 @@
       ],
       "rank_2026_su": 44,
       "rank_zam_su": 26,
-      "rank_21_26_su": 30,
+      "rank_21_26_su": 31,
       "rank_25_26_su": null,
       "region_rank_2026_su": [
         9,
@@ -37098,9 +37098,9 @@
         11
       ],
       "rank_2026_su": 45,
-      "rank_zam_su": 23,
+      "rank_zam_su": 22,
       "rank_21_26_su": 20,
-      "rank_25_26_su": 7,
+      "rank_25_26_su": 8,
       "region_rank_2026_su": [
         7,
         9
@@ -37689,7 +37689,7 @@
       "rank_2026_su": 29,
       "rank_zam_su": 18,
       "rank_21_26_su": null,
-      "rank_25_26_su": 14,
+      "rank_25_26_su": 15,
       "region_rank_2026_su": [
         8,
         10
@@ -37988,7 +37988,7 @@
       "rank_2026_su": 21,
       "rank_zam_su": 14,
       "rank_21_26_su": 11,
-      "rank_25_26_su": 13,
+      "rank_25_26_su": 14,
       "region_rank_2026_su": [
         3,
         9
@@ -38285,8 +38285,8 @@
         7
       ],
       "rank_2026_su": 46,
-      "rank_zam_su": 24,
-      "rank_21_26_su": 26,
+      "rank_zam_su": 23,
+      "rank_21_26_su": 27,
       "rank_25_26_su": null,
       "region_rank_2026_su": [
         6,
@@ -38885,7 +38885,7 @@
       "rank_2026_su": 9,
       "rank_zam_su": 15,
       "rank_21_26_su": 18,
-      "rank_25_26_su": 17,
+      "rank_25_26_su": 18,
       "region_rank_2026_su": [
         2,
         7
@@ -39782,7 +39782,7 @@
       "rank_2026_su": 2,
       "rank_zam_su": 6,
       "rank_21_26_su": 8,
-      "rank_25_26_su": 12,
+      "rank_25_26_su": 13,
       "region_rank_2026_su": [
         1,
         7
@@ -40667,7 +40667,7 @@
         5,
         11
       ],
-      "rank_2026_su": 38,
+      "rank_2026_su": 39,
       "rank_zam_su": null,
       "rank_21_26_su": null,
       "rank_25_26_su": null,
@@ -41265,7 +41265,7 @@
       "rank_2026_su": 54,
       "rank_zam_su": null,
       "rank_21_26_su": 23,
-      "rank_25_26_su": 8,
+      "rank_25_26_su": 9,
       "region_rank_2026_su": [
         6,
         8
@@ -41553,7 +41553,7 @@
           "missing_reason": null
         }
       },
-      "rank_2026_total": 43,
+      "rank_2026_total": 42,
       "rank_zam_total": 23,
       "rank_21_26_total": null,
       "rank_25_26_total": 13,
@@ -41841,7 +41841,7 @@
           "eff": "2026-06-01",
           "tier": "Konut 1 (1. Grup / Merkez İlçeler: Adapazarı, Serdivan, Erenler, Arifiye vb.)",
           "tax_status": "kdv_haric",
-          "tax_note": "Resmi SASKİ duyurusu (api.sakarya-saski.gov.tr/api/app/contents/13403?isActive=true üzerinden birebir okundu) merkez konut (Konut 1: Adapazarı, Serdivan, Erenler, Arifiye, Sapanca, Karasu, Kocaali, Ferizli, Kaynarca, Söğütlü) saf su bedelinin KDV ve atıksu hariç 21,87 TL'den 30,62 TL'ye yükseldiğini açıkça doğrulamaktadır (önceki 30,52 TL adayı bazı yerel haberlerdeki yazım hatasıdır). KDV hariç atıksu bedelinin 12,25 TL (%40) ve yürürlük tarihinin 01.06.2026 olduğu Akyazı Halkın Sesi (11.05.2026) ve Halk54 haberleriyle teyit edilmiştir; ayrıca Kasım 2026 Genel Kurul haberi (Halk54) 30,62 TL'nin Aralık 2026 boyunca geçerli olduğunu ve 34 TL/41 TL zammının 01.01.2027 / 01.04.2027 tarihlerinde yürürlüğe gireceğini doğrulamaktadır.",
+          "tax_note": "Mevcut doğrulanmış Su+Atıksu (KDV hariç): 30,62 TL Su + 12,25 TL Atıksu = 42,87 TL/m³ (01.06.2026–31.12.2026). SASKİ Kasım 2026 Olağan Genel Kurulu kararıyla (Adapostası / Halk54) merkez ilçelerde (Konut-1) saf su bedeli 01.01.2027 itibarıyla 34,00 TL/m³, 01.04.2027 itibarıyla 41,00 TL/m³ olarak onaylanmıştır; 01.01.2027 resmî atıksu cetveli henüz yayımlanmadığından atıksu tahmini yapılmayıp son doğrulanmış Su+Atıksu toplamı korunmuştur.",
           "source_type": "resmi_web",
           "source_title": "SASKİ Resmi Duyuru - Sakarya'nın yarınları için 57 gündem Büyükşehir meclisinden geçti (11.05.2026 Genel Kurul)",
           "source_url": "https://www.sakarya-saski.gov.tr/billboard/13403",
@@ -43636,7 +43636,7 @@
         5,
         7
       ],
-      "rank_2026_su": 36,
+      "rank_2026_su": 37,
       "rank_zam_su": null,
       "rank_21_26_su": null,
       "rank_25_26_su": null,
@@ -44527,7 +44527,7 @@
       "rank_2026_su": 20,
       "rank_zam_su": 19,
       "rank_21_26_su": 21,
-      "rank_25_26_su": 9,
+      "rank_25_26_su": 10,
       "region_rank_2026_su": [
         4,
         12
@@ -44849,7 +44849,7 @@
         "2023": 7.5,
         "2024": 7.5,
         "2025": 13.0,
-        "2026": 16.0
+        "2026": 20.0
       },
       "atiksu": {
         "2016": null,
@@ -44887,9 +44887,9 @@
         "2022-2023": 115.52,
         "2023-2024": 0.0,
         "2024-2025": 73.33,
-        "2025-2026": 23.08,
+        "2025-2026": 53.85,
         "2016-2021": null,
-        "2021-2026": 428.05,
+        "2021-2026": 560.07,
         "2016-2026": null
       },
       "kats_su": {
@@ -44902,9 +44902,9 @@
         "2022-2023": 2.16,
         "2023-2024": 1.0,
         "2024-2025": 1.73,
-        "2025-2026": 1.23,
+        "2025-2026": 1.54,
         "2016-2021": null,
-        "2021-2026": 5.28,
+        "2021-2026": 6.6,
         "2016-2026": null
       },
       "yoy_total": {
@@ -45093,19 +45093,19 @@
           "missing_reason": null
         },
         "2026": {
-          "price": 16.0,
+          "price": 20.0,
           "atiksu": null,
           "total_su_atiksu": null,
-          "raw": 16.0,
-          "eff": "2026-01-01",
-          "tier": "1. Kademe (0-10 m³ arası) - Konut",
+          "raw": 20.0,
+          "eff": "2027-01-01",
+          "tier": "1. Kademe Konut (0–12,999 m³/ay)",
           "tax_status": "kdv_haric",
-          "tax_note": "Uşak Belediyesi'nin 2022 ve 2025 resmî Ücret Tarifesi PDF'lerinde (Madde 9.1.1.1, 9.9.1 ve 17.3) doğrulandığı üzere Konut Aboneli Su Satış Ücreti saf su bedeli olup KDV hariçtir ve Atıksu Arıtma Bertaraf Ücreti ayrı tahsil edilir (2024: 7,50 + 1,80 = 9,30 TL; 2025: 13,00 + 2,60 = 15,60 TL). 19.11.2025 tarihli Meclis Kararı (İlave Madde 17) ile kabul edilen 2026 Yılı Ücret Tarifesi PDF eki usak.bel.tr'ye yüklenmediği ve ebelediyem.usak.bel.tr/anasayfa/tarifeler sayfasında yalnızca Emlak/ÇTV/İlan Reklam tarifeleri yer aldığı için 2026 atıksu bedeli doğrulanamamış ve boş bırakılmıştır.",
+          "tax_note": "17.11.2026 tarihli Uşak Belediye Meclisi 2027 Mali Yılı Ücret Tarifesi kararı (01.01.2027 yürürlüklü): Konut 1. kademe üst sınırı 10 m³'ten 12,999 m³'e çıkarılmış, saf su bedeli 16,00 TL'den 20,00 TL/m³'e güncellenmiştir (KDV, ÇTV ve atıksu hariç; 2027 atıksu cetveli yayımlanmadığından atıksu/toplam boş bırakılmıştır).",
           "source_type": "yerel_basin_belediye_meclisi_teyitli",
-          "source_title": "Egede Yenigün (26.11.2025) — 'Uşak Belediyesi, 2026 için su fiyatlarına cüzi miktarda zam yaptı' (19.11.2025 tarihli Uşak Belediye Meclisi 2026 Yılı Ücret Tarifesi Kararı ile teyitli)",
-          "source_url": "https://www.egedeyenigun.com/usak-belediyesi-2026-icin-su-fiyatlarina-cuzi-miktarda-zam-yapti",
-          "evidence_quote": "Uşak Belediyesi’ndeki görevlilerden edindiğimiz bilgilere göre, 10 metreküpe kadar 13 TL olan suya ilave 3 TL zam geldi ve aynı zam 10 ve 20 metreküp olan ikinci kademeye de aynen uygulandı. Buna göre birinci kademe konut su kullanımı metreküp başına 16 TL ve ikinci kademe ise 21 TL olacak. ... 3’üncü kademe 1 metreküp suyun fiyatını, 2026’da konutlar için 27 TL olarak devam ettirmesi bekleniyor. ... konutlarda uyguladığı 30 TL’lik 4’üncü kademe uygulaması da önümüzdeki yıl yürürlükten kalkacak.",
-          "missing_reason": "Uşak Belediye Meclisi 19.11.2025 kararıyla 2026 ücret tarifesini kabul etmiş (basında 0–10 m³ saf su 16,00 TL), ancak usak.bel.tr'de 2026 cetveli yayımlanmadığından 2026 atıksu oranı doğrulanamamıştır."
+          "source_title": "Uşak Belediye Meclisi 17.11.2026 Kararı — 2027 Su Tarifesi",
+          "source_url": "https://www.usakhabergazetesi.com.tr/usakta-yeni-yil-tarifesi-su-ekmek-ve-dugun-salonu-ucretleri-ne-kadar-olacak",
+          "evidence_quote": "Uşak Belediye Meclisi 17.11.2026 (2027 Bütçesi): Konut abonelerinde en düşük kademe 10 tondan 12 ton 999 kilograma çıkarılmış, ilk kademe suyun metreküp satış fiyatı 20 TL olarak belirlenmiştir (atıksu, ÇTV ve KDV hariç).",
+          "missing_reason": "17.11.2026 meclis kararıyla 01.01.2027 saf su 20,00 TL/m³ olarak onaylanmıştır; 2027 atıksu bedeli ayrıca yayımlanmadığından toplam Su+Atıksu boş bırakılmıştır."
         }
       },
       "rank_2026_total": null,
@@ -45113,12 +45113,12 @@
       "rank_21_26_total": null,
       "rank_25_26_total": null,
       "region_rank_2026_total": null,
-      "rank_2026_su": 41,
+      "rank_2026_su": 33,
       "rank_zam_su": null,
-      "rank_21_26_su": 31,
-      "rank_25_26_su": 23,
+      "rank_21_26_su": 26,
+      "rank_25_26_su": 6,
       "region_rank_2026_su": [
-        5,
+        4,
         7
       ]
     },
@@ -45711,7 +45711,7 @@
         10,
         11
       ],
-      "rank_2026_su": 33,
+      "rank_2026_su": 34,
       "rank_zam_su": null,
       "rank_21_26_su": null,
       "rank_25_26_su": null,
@@ -46010,7 +46010,7 @@
         8,
         11
       ],
-      "rank_2026_su": 42,
+      "rank_2026_su": 41,
       "rank_zam_su": null,
       "rank_21_26_su": null,
       "rank_25_26_su": null,
