@@ -1,6 +1,6 @@
 # Türkiye 81 İl ve 7 Bölge Konut Su + Atıksu Fiyatları 11 Yıllık Araştırması (2016–2026)
 
-**Güncelleme Tarihi:** 2026-12-14 | **Kapsam:** 81 İl · 7 Coğrafi Bölge · 11 Yıl (`2016–2026`)
+**Güncelleme Tarihi:** 2026-12-29 | **Kapsam:** 81 İl · 7 Coğrafi Bölge · 11 Yıl (`2016–2026`)
 **Ana Metrik:** Konut (Mesken) 1. Kademe **1 m³ Su + Atıksu Toplam Bedeli (TL/m³, KDV ve ÇTV Hariç)** *(web sitesinde tek tıkla `Sadece Saf Su` görünümüne geçilebilir)*.
 **Doğrulama Politikası:** %100 resmî belge / veri seti / karar teyidi; **sıfır tahmin**.
 
@@ -8,21 +8,21 @@
 
 - **Doğrulanmış Hücre Sayısı (Su + Atıksu):** **448 / 891** (`73 / 81` il · **30 Büyükşehir:** `310 / 330` = `%93.9`, **`2018, 2020, 2021, 2022, 2023, 2024, 2025, 2026` yılları `30 / 30` eksiksiz**) · Tüm metrikler: **482 / 891** (`77 / 81` il).
 - **11 / 11 Tam Serili İller (19 il):** Adana, Ankara, Diyarbakır, Erzurum, Eskişehir, Gaziantep, Hatay, İstanbul, İzmir, Kocaeli, Konya, Malatya, Mersin, Muğla, Ordu, Sakarya, Samsun, Trabzon, Van.
-- **2026 Türkiye Ortalaması (65 il):** **35,70 TL/m³** (Medyan: `32,00 TL` | Büyükşehir Ort.: **51,31 TL** | İl Bld. Ort.: **22,32 TL**).
+- **2026 Türkiye Ortalaması (65 il):** **35,72 TL/m³** (Medyan: `32,00 TL` | Büyükşehir Ort.: **51,35 TL** | İl Bld. Ort.: **22,32 TL**).
 - **2026 En Pahalı İl:** **Muğla** (`74,82 TL/m³`) · **En Ucuz İl:** **Isparta** (`1,50 TL/m³`).
-- **2026 En Pahalı Bölge:** **Marmara** (`47,24 TL/m³`) · **En Ucuz Bölge:** **İç Anadolu** (`29,19 TL/m³`).
+- **2026 En Pahalı Bölge:** **Marmara** (`47,31 TL/m³`) · **En Ucuz Bölge:** **İç Anadolu** (`29,23 TL/m³`).
 
 ## 2. 7 Coğrafi Bölgeye Göre Su + Atıksu Sıralaması ve Ortalamaları (2016–2026)
 
 | Sıra | Bölge | 2026 Verili İl | 2016 Ort. | 2021 Ort. | 2025 Ort. | **2026 Ort. (TL/m³)** | 2026 Medyan | En Pahalı İl (2026) | En Ucuz İl (2026) | 10 Yıl Ort. Zam |
 |---:|---|---:|---:|---:|---:|---:|---:|---|---|---:|
-| 1 | **Marmara** | 11/11 | 3,25 | 5,51 | 40,66 | **47,24 TL** | 42,87 | Çanakkale (70,67 ₺) | Bilecik (24,00 ₺) | %1.468,1 |
+| 1 | **Marmara** | 11/11 | 3,25 | 5,51 | 40,66 | **47,31 TL** | 42,87 | Çanakkale (70,67 ₺) | Bilecik (24,00 ₺) | %1.472,0 |
 | 2 | **Ege** | 7/8 | 3,17 | 5,68 | 37,90 | **41,35 TL** | 45,28 | Muğla (74,82 ₺) | Afyonkarahisar (4,07 ₺) | %1.277,3 |
 | 3 | **Akdeniz** | 7/8 | 3,37 | 4,51 | 35,60 | **39,23 TL** | 50,37 | Mersin (61,19 ₺) | Isparta (1,50 ₺) | %1.491,1 |
-| 4 | **Güneydoğu Anadolu** | 7/9 | 2,44 | 4,01 | 30,02 | **32,59 TL** | 38,71 | Gaziantep (58,83 ₺) | Adıyaman (5,16 ₺) | %1.251,6 |
+| 4 | **Güneydoğu Anadolu** | 7/9 | 2,44 | 4,01 | 27,43 | **32,59 TL** | 38,71 | Gaziantep (58,83 ₺) | Adıyaman (5,16 ₺) | %1.251,6 |
 | 5 | **Doğu Anadolu** | 7/14 | 2,17 | 3,35 | 25,06 | **31,81 TL** | 27,51 | Malatya (53,49 ₺) | Kars (9,90 ₺) | %2.185,0 |
-| 6 | **Karadeniz** | 15/18 | 2,60 | 4,02 | 22,29 | **30,99 TL** | 25,00 | Zonguldak (63,00 ₺) | Bayburt (11,44 ₺) | %1.172,6 |
-| 7 | **İç Anadolu** | 11/13 | 3,26 | 4,20 | 25,06 | **29,19 TL** | 20,00 | Ankara (60,08 ₺) | Karaman (4,00 ₺) | %1.328,4 |
+| 6 | **Karadeniz** | 15/18 | 2,60 | 4,02 | 22,58 | **30,99 TL** | 25,00 | Zonguldak (63,00 ₺) | Bayburt (11,44 ₺) | %1.172,6 |
+| 7 | **İç Anadolu** | 11/13 | 3,26 | 4,20 | 25,06 | **29,23 TL** | 20,00 | Ankara (60,08 ₺) | Karaman (4,00 ₺) | %1.328,4 |
 
 ## 3. Türkiye Yıllık Ortalama Su + Atıksu Fiyat Seyri (2016–2026)
 
@@ -37,8 +37,8 @@
 | **2022** | 37 | 30/30 | **8,61** | 6,48 | 9,86 | 1,17 (Osmaniye) | 19,93 (İzmir) |
 | **2023** | 37 | 30/30 | **17,19** | 18,39 | 19,49 | 1,17 (Osmaniye) | 33,13 (İzmir) |
 | **2024** | 41 | 30/30 | **21,35** | 20,51 | 25,41 | 1,30 (Osmaniye) | 46,33 (Balıkesir) |
-| **2025** | 45 | 30/30 | **30,03** | 29,61 | 36,10 | 2,65 (Karaman) | 58,38 (Tekirdağ) |
-| **2026** | 65 | 30/30 | **35,70** | 32,00 | 51,31 | 1,50 (Isparta) | 74,82 (Muğla) |
+| **2025** | 45 | 30/30 | **30,03** | 29,38 | 36,10 | 2,65 (Karaman) | 58,38 (Tekirdağ) |
+| **2026** | 65 | 30/30 | **35,72** | 32,00 | 51,35 | 1,50 (Isparta) | 74,82 (Muğla) |
 
 ## 4. 2016–2026 (10 Yıl) Su + Atıksu Zam Sıralaması
 
@@ -56,8 +56,8 @@
 | 10 | **Trabzon** | Karadeniz | Büyükşehir | 2,80 | 6,47 | **49,40** | **%1.664,3** | **17,64x** |
 | 11 | **Konya** | İç Anadolu | Büyükşehir | 2,79 | 4,83 | **48,87** | **%1.651,6** | **17,52x** |
 | 12 | **Hatay** | Akdeniz | Büyükşehir | 2,75 | 4,06 | **47,70** | **%1.634,5** | **17,35x** |
-| 13 | **Samsun** | Karadeniz | Büyükşehir | 3,25 | 6,04 | **52,83** | **%1.525,5** | **16,26x** |
-| 14 | **İstanbul** | Marmara | Büyükşehir | 4,16 | 5,56 | **66,91** | **%1.508,4** | **16,08x** |
+| 13 | **İstanbul** | Marmara | Büyükşehir | 4,16 | 5,56 | **67,72** | **%1.527,9** | **16,28x** |
+| 14 | **Samsun** | Karadeniz | Büyükşehir | 3,25 | 6,04 | **52,83** | **%1.525,5** | **16,26x** |
 | 15 | **Sakarya** | Marmara | Büyükşehir | 2,70 | 5,68 | **42,87** | **%1.487,8** | **15,88x** |
 | 16 | **Adana** | Akdeniz | Büyükşehir | 3,24 | 5,43 | **50,37** | **%1.453,6** | **15,54x** |
 | 17 | **Gaziantep** | Güneydoğu Anadolu | Büyükşehir | 3,85 | 5,78 | **58,83** | **%1.427,1** | **15,27x** |
@@ -122,7 +122,7 @@
 | Karaman | İç Anadolu | İl Bld. | — | — | — | — | — | — | — | — | — | 2,65 | 4,00 | — | — |
 | Kars | Doğu Anadolu | İl Bld. | — | — | — | — | — | 1,89 | — | — | — | — | 9,90 | — | — |
 | Kastamonu | Karadeniz | İl Bld. | 3,25 | — | — | — | — | 4,12 | — | — | — | — | 23,15 | %612,3 | 7,12x |
-| Kayseri | İç Anadolu | Büyükşehir | — | 3,02 | 3,65 | 3,94 | 4,33 | 5,05 | 7,29 | 21,22 | 12,23 | 24,90 | 36,67 | — | — |
+| Kayseri | İç Anadolu | Büyükşehir | — | 3,02 | 3,65 | 3,94 | 4,33 | 5,05 | 7,29 | 21,22 | 12,23 | 24,90 | 37,08 | — | — |
 | Kilis | Güneydoğu Anadolu | İl Bld. | — | — | — | — | — | — | — | — | — | 17,10 | — | — | — |
 | Kocaeli | Marmara | Büyükşehir | 2,85 | 3,09 | 3,46 | 3,46 | 3,87 | 4,63 | 6,48 | 19,86 | 20,51 | 29,61 | 38,49 | %1.250,5 | 13,51x |
 | Konya | İç Anadolu | Büyükşehir | 2,79 | 3,34 | 4,85 | 4,28 | 4,28 | 4,83 | 5,57 | 18,39 | 27,95 | 37,16 | 48,87 | %1.651,6 | 17,52x |
@@ -158,7 +158,7 @@
 | Çanakkale | Marmara | İl Bld. | 3,55 | — | — | — | — | 4,60 | — | — | — | — | 70,67 | %1.890,7 | 19,91x |
 | Çankırı | İç Anadolu | İl Bld. | — | — | — | — | — | 4,95 | — | 11,23 | 11,24 | 18,77 | 20,00 | — | — |
 | Çorum | Karadeniz | İl Bld. | 2,70 | 2,95 | — | — | — | 2,75 | — | — | — | — | 25,60 | %848,1 | 9,48x |
-| İstanbul | Marmara | Büyükşehir | 4,16 | 4,65 | 5,21 | 4,00 | 4,50 | 5,56 | 14,61 | 23,72 | 32,28 | 52,45 | 66,91 | %1.508,4 | 16,08x |
+| İstanbul | Marmara | Büyükşehir | 4,16 | 4,65 | 5,21 | 4,00 | 4,50 | 5,56 | 14,61 | 23,72 | 32,28 | 52,45 | 67,72 | %1.527,9 | 16,28x |
 | İzmir | Ege | Büyükşehir | 3,60 | 4,16 | 4,81 | 4,33 | 5,57 | 6,41 | 19,93 | 33,13 | 24,85 | 32,32 | 25,00 | %594,4 | 6,94x |
 | Şanlıurfa | Güneydoğu Anadolu | Büyükşehir | — | 1,70 | 2,10 | 2,70 | 3,36 | 4,16 | 6,20 | 19,35 | 21,37 | 33,65 | 45,45 | — | — |
 | Şırnak | Güneydoğu Anadolu | İl Bld. | — | — | — | — | — | — | — | — | — | — | 25,20 | — | — |
