@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29",
+  "generated_at": "2026-12-30",
   "default_metric": "total",
   "years": [
     "2016",
@@ -94,28 +94,28 @@
         "provinces_with_any_data": 73,
         "provinces_empty": 8,
         "provinces_full_11": 19,
-        "total_filled_cells": 448,
+        "total_filled_cells": 449,
         "total_possible_cells": 891,
         "bs_filled_cells": 310,
         "bs_possible_cells": 330,
-        "il_filled_cells": 138,
+        "il_filled_cells": 139,
         "il_possible_cells": 561,
         "count_2016": 33,
         "count_2021": 53,
-        "count_2026": 65,
+        "count_2026": 66,
         "count_2026_ski": 30,
-        "count_2026_il": 35,
-        "rankable_count": 32,
-        "rankable_21_26_count": 48,
+        "count_2026_il": 36,
+        "rankable_count": 33,
+        "rankable_21_26_count": 49,
         "rankable_25_26_count": 41,
         "avg_2016": 2.86,
         "median_2016": 2.79,
         "avg_2021": 4.48,
         "median_2021": 4.6,
-        "avg_2026": 36.23,
-        "median_2026": 37.08,
+        "avg_2026": 36.2,
+        "median_2026": 35.7,
         "avg_2026_ski": 51.57,
-        "avg_2026_il": 23.07,
+        "avg_2026_il": 23.39,
         "max_2026": {
           "il": "Muğla",
           "slug": "mugla",
@@ -588,13 +588,13 @@
             }
           },
           "2026": {
-            "count": 65,
+            "count": 66,
             "count_ski": 30,
-            "count_il": 35,
-            "avg": 36.23,
-            "median": 37.08,
+            "count_il": 36,
+            "avg": 36.2,
+            "median": 35.7,
             "avg_ski": 51.57,
-            "avg_il": 23.07,
+            "avg_il": 23.39,
             "max": {
               "il": "Muğla",
               "slug": "mugla",
@@ -1621,16 +1621,16 @@
           "color": "#059669",
           "total_provinces": 18,
           "bs_count": 3,
-          "filled_cells": 97,
+          "filled_cells": 98,
           "possible_cells": 198,
-          "count_2026": 15,
+          "count_2026": 16,
           "avg_2016": 2.6,
           "avg_2021": 4.02,
           "avg_2025": 22.58,
-          "avg_2026": 31.92,
-          "median_2026": 25.0,
+          "avg_2026": 32.07,
+          "median_2026": 27.0,
           "avg_2026_ski": 52.56,
-          "avg_2026_il": 26.76,
+          "avg_2026_il": 27.34,
           "max_2026": {
             "il": "Zonguldak",
             "slug": "zonguldak",
@@ -1643,10 +1643,10 @@
             "type": "il_belediyesi",
             "val": 11.44
           },
-          "rankable_count": 9,
-          "avg_zam_16_26": 1240.4,
-          "avg_kat_16_26": 13.4,
-          "avg_zam_21_26": 842.9,
+          "rankable_count": 10,
+          "avg_zam_16_26": 1269.8,
+          "avg_kat_16_26": 13.7,
+          "avg_zam_21_26": 822.4,
           "avg_zam_25_26": 39.2,
           "by_year": {
             "2016": {
@@ -1840,11 +1840,11 @@
               }
             },
             "2026": {
-              "count": 15,
-              "avg": 31.92,
-              "median": 25.0,
+              "count": 16,
+              "avg": 32.07,
+              "median": 27.0,
               "avg_ski": 52.56,
-              "avg_il": 26.76,
+              "avg_il": 27.34,
               "max": {
                 "il": "Zonguldak",
                 "slug": "zonguldak",
@@ -9033,6 +9033,22 @@
             "tot26": 37.08
           },
           {
+            "il": "Bartın",
+            "slug": "bartin",
+            "type": "il_belediyesi",
+            "kurum": "Bartın Belediyesi",
+            "region": "Karadeniz",
+            "region_slug": "karadeniz",
+            "val": 34.33,
+            "p26": 34.33,
+            "su": 26.41,
+            "atiksu": 7.92,
+            "tot": 34.33,
+            "su26": 26.41,
+            "atiksu26": 7.92,
+            "tot26": 34.33
+          },
+          {
             "il": "Çorum",
             "slug": "corum",
             "type": "il_belediyesi",
@@ -10076,6 +10092,22 @@
           "tot26": 37.08
         },
         {
+          "il": "Bartın",
+          "slug": "bartin",
+          "type": "il_belediyesi",
+          "kurum": "Bartın Belediyesi",
+          "region": "Karadeniz",
+          "region_slug": "karadeniz",
+          "val": 34.33,
+          "p26": 34.33,
+          "su": 26.41,
+          "atiksu": 7.92,
+          "tot": 34.33,
+          "su26": 26.41,
+          "atiksu26": 7.92,
+          "tot26": 34.33
+        },
+        {
           "il": "Çorum",
           "slug": "corum",
           "type": "il_belediyesi",
@@ -10770,6 +10802,20 @@
           "p26": 48.11,
           "pct": 1588.07,
           "kat": 16.88
+        },
+        {
+          "il": "Bartın",
+          "slug": "bartin",
+          "type": "il_belediyesi",
+          "kurum": "Bartın Belediyesi",
+          "region": "Karadeniz",
+          "region_slug": "karadeniz",
+          "p0": 2.1,
+          "p16": 2.1,
+          "p21": 4.78,
+          "p26": 34.33,
+          "pct": 1534.76,
+          "kat": 16.35
         },
         {
           "il": "İstanbul",
@@ -11508,6 +11554,19 @@
           "kat": 7.34
         },
         {
+          "il": "Bartın",
+          "slug": "bartin",
+          "type": "il_belediyesi",
+          "kurum": "Bartın Belediyesi",
+          "region": "Karadeniz",
+          "region_slug": "karadeniz",
+          "p0": 4.78,
+          "p21": 4.78,
+          "p26": 34.33,
+          "pct": 618.2,
+          "kat": 7.18
+        },
+        {
           "il": "Kütahya",
           "slug": "kutahya",
           "type": "il_belediyesi",
@@ -12205,20 +12264,20 @@
       "short_label": "Saf Su",
       "summary": {
         "total_provinces": 81,
-        "provinces_with_any_data": 74,
-        "provinces_empty": 7,
+        "provinces_with_any_data": 75,
+        "provinces_empty": 6,
         "provinces_full_11": 5,
-        "total_filled_cells": 348,
+        "total_filled_cells": 349,
         "total_possible_cells": 891,
         "bs_filled_cells": 197,
         "bs_possible_cells": 330,
-        "il_filled_cells": 151,
+        "il_filled_cells": 152,
         "il_possible_cells": 561,
         "count_2016": 30,
         "count_2021": 39,
-        "count_2026": 60,
+        "count_2026": 61,
         "count_2026_ski": 26,
-        "count_2026_il": 34,
+        "count_2026_il": 35,
         "rankable_count": 28,
         "rankable_21_26_count": 35,
         "rankable_25_26_count": 26,
@@ -12226,10 +12285,10 @@
         "median_2016": 2.09,
         "avg_2021": 3.07,
         "median_2021": 3.13,
-        "avg_2026": 24.87,
-        "median_2026": 23.55,
+        "avg_2026": 24.89,
+        "median_2026": 24.11,
         "avg_2026_ski": 36.23,
-        "avg_2026_il": 16.17,
+        "avg_2026_il": 16.47,
         "max_2026": {
           "il": "Gaziantep",
           "slug": "gaziantep",
@@ -12702,13 +12761,13 @@
             }
           },
           "2026": {
-            "count": 60,
+            "count": 61,
             "count_ski": 26,
-            "count_il": 34,
-            "avg": 24.87,
-            "median": 23.55,
+            "count_il": 35,
+            "avg": 24.89,
+            "median": 24.11,
             "avg_ski": 36.23,
-            "avg_il": 16.17,
+            "avg_il": 16.47,
             "max": {
               "il": "Gaziantep",
               "slug": "gaziantep",
@@ -13489,16 +13548,16 @@
           "color": "#059669",
           "total_provinces": 18,
           "bs_count": 3,
-          "filled_cells": 87,
+          "filled_cells": 88,
           "possible_cells": 198,
-          "count_2026": 12,
+          "count_2026": 13,
           "avg_2016": 2.19,
           "avg_2021": 3.07,
           "avg_2025": 15.58,
-          "avg_2026": 23.58,
-          "median_2026": 21.5,
+          "avg_2026": 23.8,
+          "median_2026": 23.0,
           "avg_2026_ski": 35.04,
-          "avg_2026_il": 19.76,
+          "avg_2026_il": 20.42,
           "max_2026": {
             "il": "Zonguldak",
             "slug": "zonguldak",
@@ -13708,11 +13767,11 @@
               }
             },
             "2026": {
-              "count": 12,
-              "avg": 23.58,
-              "median": 21.5,
+              "count": 13,
+              "avg": 23.8,
+              "median": 23.0,
               "avg_ski": 35.04,
-              "avg_il": 19.76,
+              "avg_il": 20.42,
               "max": {
                 "il": "Zonguldak",
                 "slug": "zonguldak",
@@ -19547,6 +19606,22 @@
             "tot26": 40.0
           },
           {
+            "il": "Bartın",
+            "slug": "bartin",
+            "type": "il_belediyesi",
+            "kurum": "Bartın Belediyesi",
+            "region": "Karadeniz",
+            "region_slug": "karadeniz",
+            "val": 26.41,
+            "p26": 26.41,
+            "su": 26.41,
+            "atiksu": 7.92,
+            "tot": 34.33,
+            "su26": 26.41,
+            "atiksu26": 7.92,
+            "tot26": 34.33
+          },
+          {
             "il": "Diyarbakır",
             "slug": "diyarbakir",
             "type": "buyuksehir",
@@ -20508,6 +20583,22 @@
           "su26": 28.0,
           "atiksu26": 12.0,
           "tot26": 40.0
+        },
+        {
+          "il": "Bartın",
+          "slug": "bartin",
+          "type": "il_belediyesi",
+          "kurum": "Bartın Belediyesi",
+          "region": "Karadeniz",
+          "region_slug": "karadeniz",
+          "val": 26.41,
+          "p26": 26.41,
+          "su": 26.41,
+          "atiksu": 7.92,
+          "tot": 34.33,
+          "su26": 26.41,
+          "atiksu26": 7.92,
+          "tot26": 34.33
         },
         {
           "il": "Diyarbakır",
@@ -22499,7 +22590,7 @@
         }
       },
       "rank_2026_total": 19,
-      "rank_zam_total": 17,
+      "rank_zam_total": 18,
       "rank_21_26_total": 25,
       "rank_25_26_total": 30,
       "region_rank_2026_total": [
@@ -22797,15 +22888,15 @@
           "missing_reason": null
         }
       },
-      "rank_2026_total": 61,
-      "rank_zam_total": 32,
-      "rank_21_26_total": 47,
+      "rank_2026_total": 62,
+      "rank_zam_total": 33,
+      "rank_21_26_total": 48,
       "rank_25_26_total": null,
       "region_rank_2026_total": [
         7,
         7
       ],
-      "rank_2026_su": 56,
+      "rank_2026_su": 57,
       "rank_zam_su": 28,
       "rank_21_26_su": 34,
       "rank_25_26_su": null,
@@ -23096,7 +23187,7 @@
           "missing_reason": null
         }
       },
-      "rank_2026_total": 64,
+      "rank_2026_total": 65,
       "rank_zam_total": null,
       "rank_21_26_total": null,
       "rank_25_26_total": null,
@@ -23104,7 +23195,7 @@
         7,
         7
       ],
-      "rank_2026_su": 59,
+      "rank_2026_su": 60,
       "rank_zam_su": null,
       "rank_21_26_su": null,
       "rank_25_26_su": null,
@@ -23392,7 +23483,7 @@
           "source_title": null,
           "source_url": null,
           "evidence_quote": null,
-          "missing_reason": "Ağrı Belediyesi resmî meclis kararları sayfası boştur; 2025 Faaliyet/Performans raporları, ebelediye.agri.bel.tr ve yerel/ulusal basında 2026 TL/m³ su/atıksu tarifesi yayımlanmamıştır."
+          "missing_reason": "30.12.2026 teyidi: Ağrı Belediyesi meclis kararları sayfası ve e-Belediye API'si (2019–2027) boş kayıt döndürmekte; 2025 Faaliyet/Performans raporları ile yerel/ulusal basında 2026 veya 2027 TL/m³ su/atıksu tarifesi yayımlanmamıştır."
         }
       },
       "rank_2026_total": null,
@@ -23688,15 +23779,15 @@
           "missing_reason": null
         }
       },
-      "rank_2026_total": 51,
+      "rank_2026_total": 52,
       "rank_zam_total": null,
-      "rank_21_26_total": 39,
+      "rank_21_26_total": 40,
       "rank_25_26_total": null,
       "region_rank_2026_total": [
         6,
         11
       ],
-      "rank_2026_su": 32,
+      "rank_2026_su": 33,
       "rank_zam_su": null,
       "rank_21_26_su": 28,
       "rank_25_26_su": null,
@@ -23987,21 +24078,21 @@
           "missing_reason": null
         }
       },
-      "rank_2026_total": 48,
+      "rank_2026_total": 49,
       "rank_zam_total": null,
       "rank_21_26_total": 6,
       "rank_25_26_total": 29,
       "region_rank_2026_total": [
-        13,
-        15
+        14,
+        16
       ],
-      "rank_2026_su": 39,
+      "rank_2026_su": 40,
       "rank_zam_su": null,
       "rank_21_26_su": 1,
       "rank_25_26_su": 24,
       "region_rank_2026_su": [
-        8,
-        12
+        9,
+        13
       ]
     },
     {
@@ -24287,7 +24378,7 @@
         }
       },
       "rank_2026_total": 9,
-      "rank_zam_total": 26,
+      "rank_zam_total": 27,
       "rank_21_26_total": 22,
       "rank_25_26_total": 33,
       "region_rank_2026_total": [
@@ -24587,7 +24678,7 @@
       },
       "rank_2026_total": 12,
       "rank_zam_total": null,
-      "rank_21_26_total": 38,
+      "rank_21_26_total": 39,
       "rank_25_26_total": 20,
       "region_rank_2026_total": [
         2,
@@ -24884,7 +24975,7 @@
           "missing_reason": null
         }
       },
-      "rank_2026_total": 39,
+      "rank_2026_total": 40,
       "rank_zam_total": null,
       "rank_21_26_total": null,
       "rank_25_26_total": null,
@@ -24892,7 +24983,7 @@
         4,
         7
       ],
-      "rank_2026_su": 37,
+      "rank_2026_su": 38,
       "rank_zam_su": null,
       "rank_21_26_su": null,
       "rank_25_26_su": null,
@@ -25183,21 +25274,21 @@
           "missing_reason": null
         }
       },
-      "rank_2026_total": 57,
+      "rank_2026_total": 58,
       "rank_zam_total": null,
       "rank_21_26_total": null,
       "rank_25_26_total": null,
       "region_rank_2026_total": [
-        14,
-        15
+        15,
+        16
       ],
-      "rank_2026_su": 48,
+      "rank_2026_su": 49,
       "rank_zam_su": null,
       "rank_21_26_su": null,
       "rank_25_26_su": null,
       "region_rank_2026_su": [
-        11,
-        12
+        12,
+        13
       ]
     },
     {
@@ -25807,9 +25898,9 @@
       "kurum": "Bartın Belediyesi",
       "official_site": "https://www.bartin.bel.tr/",
       "notes": "Bartın Belediyesi su tarifelerini e-Belediye/tahakkuk sistemi içinde tutmakta, resmî sitesinde açık PDF tarife tablosu yayımlamamaktadır. 04aralik2025kararozetleri.pdf tarama görseli olarak incelendi, su tarifesi kararı içermediği görüldü.",
-      "filled_count": 2,
-      "filled_count_su": 0,
-      "filled_count_any": 2,
+      "filled_count": 3,
+      "filled_count_su": 1,
+      "filled_count_any": 3,
       "prices": {
         "2016": null,
         "2017": null,
@@ -25821,7 +25912,7 @@
         "2023": null,
         "2024": null,
         "2025": null,
-        "2026": null
+        "2026": 26.41
       },
       "atiksu": {
         "2016": null,
@@ -25834,7 +25925,7 @@
         "2023": null,
         "2024": null,
         "2025": null,
-        "2026": null
+        "2026": 7.92
       },
       "totals": {
         "2016": 2.1,
@@ -25847,7 +25938,7 @@
         "2023": null,
         "2024": null,
         "2025": null,
-        "2026": null
+        "2026": 34.33
       },
       "yoy_su": {
         "2016-2017": null,
@@ -25891,8 +25982,8 @@
         "2024-2025": null,
         "2025-2026": null,
         "2016-2021": 127.62,
-        "2021-2026": null,
-        "2016-2026": null
+        "2021-2026": 618.2,
+        "2016-2026": 1534.76
       },
       "kats_total": {
         "2016-2017": null,
@@ -25906,13 +25997,13 @@
         "2024-2025": null,
         "2025-2026": null,
         "2016-2021": 2.28,
-        "2021-2026": null,
-        "2016-2026": null
+        "2021-2026": 7.18,
+        "2016-2026": 16.35
       },
       "tot_pct_su": null,
       "kat_su": null,
-      "tot_pct_total": null,
-      "kat_total": null,
+      "tot_pct_total": 1534.76,
+      "kat_total": 16.35,
       "details": {
         "2016": {
           "price": null,
@@ -26065,31 +26156,37 @@
           "missing_reason": "Henüz taranmadı"
         },
         "2026": {
-          "price": null,
-          "atiksu": null,
-          "total_su_atiksu": null,
-          "raw": null,
-          "eff": null,
-          "tier": null,
-          "tax_status": null,
-          "tax_note": null,
-          "source_type": null,
-          "source_title": null,
-          "source_url": null,
-          "evidence_quote": null,
-          "missing_reason": "Bartın Belediye Meclisi 06.11.2025 (Madde 17) kararıyla 2026 Gelir Tarifesini kabul etmiş ancak ekli TL/m³ cetvelini PDF'e eklememiştir. (Ek teyit: 01.10.2026 tarihli 01ekim2026kararozetleri.pdf'de 2027 yılı için 0–30 m³ 26,41 TL + %30 atıksu = 34,33 TL tarifesi yer almaktadır.)"
+          "price": 26.41,
+          "atiksu": 7.92,
+          "total_su_atiksu": 34.33,
+          "raw": 34.33,
+          "eff": "2027-01-01",
+          "tier": "1. Merkez — A. Mesken (0–30 m³)",
+          "tax_status": "kdv_haric",
+          "tax_note": "Bartın Belediye Meclisi'nin 01.10.2026 tarihli 15. maddesiyle oy birliğiyle kabul edilen 01.01.2027–31.12.2027 Gelir Tarifesi (s. 13–14, 24; 'Fiyatlar KDV hariçtir'): 1. Merkez / A. Mesken 0–30 m³ saf su 26,41 TL/m³ + %30 Atıksu (7,923 -> 7,92 TL/m³) = 34,33 TL/m³ (30 m³ üstü saf su 37,14 TL; İnkum ve ayrı hesaplanan Evsel Katı Atık hariçtir).",
+          "source_type": "official_pdf",
+          "source_title": "Bartın Belediye Meclisi 01.10.2026 Karar Özeti (Madde 15) — 2027 Yılı Gelir Tarifeleri PDF",
+          "source_url": "https://www.bartin.bel.tr/kurumlar/bartin.bel.tr/MeclisKararOzetleri/01ekim2026kararozetleri.pdf",
+          "evidence_quote": "01ekim2026kararozetleri.pdf (s. 13–14, 24): 'SU ÜCRET TARİFESİ ... Fiyatlar KDV hariçtir. 1. Merkez / A. Mesken / a. 0-30 m3 : 26,41 TL / b. 30 üstü m3 : 37,14 TL ... 3. Atık Su 30% ... 01/01/2027–31/12/2027 tarihleri arasında uygulanması ... oy birliğiyle kabul edilmiştir.'",
+          "missing_reason": null
         }
       },
-      "rank_2026_total": null,
-      "rank_zam_total": null,
-      "rank_21_26_total": null,
+      "rank_2026_total": 34,
+      "rank_zam_total": 14,
+      "rank_21_26_total": 37,
       "rank_25_26_total": null,
-      "region_rank_2026_total": null,
-      "rank_2026_su": null,
+      "region_rank_2026_total": [
+        5,
+        16
+      ],
+      "rank_2026_su": 29,
       "rank_zam_su": null,
       "rank_21_26_su": null,
       "rank_25_26_su": null,
-      "region_rank_2026_su": null
+      "region_rank_2026_su": [
+        5,
+        13
+      ]
     },
     {
       "il": "Batman",
@@ -26373,7 +26470,7 @@
           "missing_reason": null
         }
       },
-      "rank_2026_total": 58,
+      "rank_2026_total": 59,
       "rank_zam_total": null,
       "rank_21_26_total": null,
       "rank_25_26_total": null,
@@ -26381,7 +26478,7 @@
         6,
         7
       ],
-      "rank_2026_su": 52,
+      "rank_2026_su": 53,
       "rank_zam_su": null,
       "rank_21_26_su": null,
       "rank_25_26_su": null,
@@ -26672,21 +26769,21 @@
           "missing_reason": null
         }
       },
-      "rank_2026_total": 59,
+      "rank_2026_total": 60,
       "rank_zam_total": null,
-      "rank_21_26_total": 44,
+      "rank_21_26_total": 45,
       "rank_25_26_total": 17,
       "region_rank_2026_total": [
-        15,
-        15
+        16,
+        16
       ],
-      "rank_2026_su": 50,
+      "rank_2026_su": 51,
       "rank_zam_su": null,
       "rank_21_26_su": 32,
       "rank_25_26_su": 10,
       "region_rank_2026_su": [
-        12,
-        12
+        13,
+        13
       ]
     },
     {
@@ -26971,7 +27068,7 @@
           "missing_reason": null
         }
       },
-      "rank_2026_total": 38,
+      "rank_2026_total": 39,
       "rank_zam_total": null,
       "rank_21_26_total": null,
       "rank_25_26_total": null,
@@ -26979,7 +27076,7 @@
         11,
         11
       ],
-      "rank_2026_su": 36,
+      "rank_2026_su": 37,
       "rank_zam_su": null,
       "rank_21_26_su": null,
       "rank_25_26_su": null,
@@ -27270,7 +27367,7 @@
           "missing_reason": null
         }
       },
-      "rank_2026_total": 56,
+      "rank_2026_total": 57,
       "rank_zam_total": null,
       "rank_21_26_total": null,
       "rank_25_26_total": null,
@@ -27563,7 +27660,7 @@
           "source_title": null,
           "source_url": null,
           "evidence_quote": null,
-          "missing_reason": "Bitlis Belediye Meclisi 06.01.2026 tarihli 10 sayılı kararıyla 2026 Gelir Tarifelerini kabul etmiş ancak ekli TL/m³ su/atıksu cetveli bitlis.bel.tr veya basında yayımlanmamıştır."
+          "missing_reason": "30.12.2026 teyidi: 06.01.2026/10 sayılı 2026 Gelir Tarifesi eki yayımlanmamış, 2027 taslağı 07.12.2026/110 sayılı kararla Plan ve Bütçe Komisyonuna havale edilmiştir (Ocak 2027'de oylanması bekleniyor). Yeni resmî bulgu: 08.04.2026/45 sayılı Su Satışı Yönetmeliği (Md. 25/6, 2026MeclisKarari0.pdf) mesken atıksu miktarını tüketilen suyun %25'i olarak tanımlamakta, ancak TL/m³ birim fiyatı kamuya açık değildir."
         }
       },
       "rank_2026_total": null,
@@ -27859,13 +27956,13 @@
           "missing_reason": null
         }
       },
-      "rank_2026_total": 45,
+      "rank_2026_total": 46,
       "rank_zam_total": null,
       "rank_21_26_total": null,
       "rank_25_26_total": 39,
       "region_rank_2026_total": [
-        11,
-        15
+        12,
+        16
       ],
       "rank_2026_su": null,
       "rank_zam_su": null,
@@ -28155,15 +28252,15 @@
           "missing_reason": null
         }
       },
-      "rank_2026_total": 63,
+      "rank_2026_total": 64,
       "rank_zam_total": null,
-      "rank_21_26_total": 48,
+      "rank_21_26_total": 49,
       "rank_25_26_total": null,
       "region_rank_2026_total": [
         6,
         7
       ],
-      "rank_2026_su": 57,
+      "rank_2026_su": 58,
       "rank_zam_su": null,
       "rank_21_26_su": 35,
       "rank_25_26_su": null,
@@ -29052,9 +29149,9 @@
           "missing_reason": null
         }
       },
-      "rank_2026_total": 52,
+      "rank_2026_total": 53,
       "rank_zam_total": null,
-      "rank_21_26_total": 45,
+      "rank_21_26_total": 46,
       "rank_25_26_total": 37,
       "region_rank_2026_total": [
         7,
@@ -29348,21 +29445,21 @@
           "missing_reason": null
         }
       },
-      "rank_2026_total": 34,
-      "rank_zam_total": 24,
+      "rank_2026_total": 35,
+      "rank_zam_total": 25,
       "rank_21_26_total": 7,
       "rank_25_26_total": null,
       "region_rank_2026_total": [
-        5,
-        15
+        6,
+        16
       ],
-      "rank_2026_su": 30,
+      "rank_2026_su": 31,
       "rank_zam_su": 20,
       "rank_21_26_su": 5,
       "rank_25_26_su": null,
       "region_rank_2026_su": [
-        5,
-        12
+        6,
+        13
       ]
     },
     {
@@ -29649,7 +29746,7 @@
       },
       "rank_2026_total": 26,
       "rank_zam_total": null,
-      "rank_21_26_total": 40,
+      "rank_21_26_total": 41,
       "rank_25_26_total": 24,
       "region_rank_2026_total": [
         4,
@@ -29944,14 +30041,14 @@
         }
       },
       "rank_2026_total": 32,
-      "rank_zam_total": 20,
+      "rank_zam_total": 21,
       "rank_21_26_total": 13,
       "rank_25_26_total": 19,
       "region_rank_2026_total": [
         4,
         7
       ],
-      "rank_2026_su": 29,
+      "rank_2026_su": 30,
       "rank_zam_su": null,
       "rank_21_26_su": 10,
       "rank_25_26_su": null,
@@ -30242,21 +30339,21 @@
           "missing_reason": null
         }
       },
-      "rank_2026_total": 36,
-      "rank_zam_total": 21,
+      "rank_2026_total": 37,
+      "rank_zam_total": 22,
       "rank_21_26_total": 33,
       "rank_25_26_total": 25,
       "region_rank_2026_total": [
-        7,
-        15
+        8,
+        16
       ],
-      "rank_2026_su": 31,
+      "rank_2026_su": 32,
       "rank_zam_su": null,
       "rank_21_26_su": 24,
       "rank_25_26_su": 23,
       "region_rank_2026_su": [
-        6,
-        12
+        7,
+        13
       ]
     },
     {
@@ -30840,7 +30937,7 @@
           "missing_reason": null
         }
       },
-      "rank_2026_total": 49,
+      "rank_2026_total": 50,
       "rank_zam_total": null,
       "rank_21_26_total": 27,
       "rank_25_26_total": 38,
@@ -30848,7 +30945,7 @@
         5,
         7
       ],
-      "rank_2026_su": 42,
+      "rank_2026_su": 43,
       "rank_zam_su": null,
       "rank_21_26_su": 18,
       "rank_25_26_su": null,
@@ -31136,7 +31233,7 @@
           "source_title": null,
           "source_url": null,
           "evidence_quote": null,
-          "missing_reason": "Erzincan Belediye Meclisi 05.11.2025 (11/204) sevk kararı sonrası 11/215 nolu 2026 tarife cetveli arşivde yayımlanmamıştır. (17.11.2026 / 2026-223 kararı 2027 yılı içindir.)"
+          "missing_reason": "30.12.2026 teyidi: 2026 (11/215) ve 2027 (17.11.2026 / 2026-223, GlOvKMva2hQbkRQ.docx) meclis kararlarının ekli tarife cetvelleri yayımlanmamıştır. Basına göre 2027'de şehir merkezi meskenlere +%40 zam kabul edilmiş (belediyenin 03.12.2026 duyurusunda TL/m³ paylaşılmamıştır); 2025 saf su 16,13 TL + ayrı atıksu bedeli alınmakta olup 2026/2027 TL/m³ tablosu kamuya açık değildir."
         }
       },
       "rank_2026_total": null,
@@ -32031,7 +32128,7 @@
         }
       },
       "rank_2026_total": 11,
-      "rank_zam_total": 18,
+      "rank_zam_total": 19,
       "rank_21_26_total": 19,
       "rank_25_26_total": 31,
       "region_rank_2026_total": [
@@ -32329,21 +32426,21 @@
           "missing_reason": null
         }
       },
-      "rank_2026_total": 35,
-      "rank_zam_total": 27,
+      "rank_2026_total": 36,
+      "rank_zam_total": 28,
       "rank_21_26_total": 23,
       "rank_25_26_total": null,
       "region_rank_2026_total": [
-        6,
-        15
+        7,
+        16
       ],
-      "rank_2026_su": 33,
+      "rank_2026_su": 34,
       "rank_zam_su": 27,
       "rank_21_26_su": 29,
       "rank_25_26_su": 14,
       "region_rank_2026_su": [
-        7,
-        12
+        8,
+        13
       ]
     },
     {
@@ -32628,13 +32725,13 @@
           "missing_reason": null
         }
       },
-      "rank_2026_total": 41,
+      "rank_2026_total": 42,
       "rank_zam_total": null,
       "rank_21_26_total": null,
       "rank_25_26_total": null,
       "region_rank_2026_total": [
-        8,
-        15
+        9,
+        16
       ],
       "rank_2026_su": null,
       "rank_zam_su": null,
@@ -32921,7 +33018,7 @@
           "source_title": null,
           "source_url": null,
           "evidence_quote": null,
-          "missing_reason": "Hakkari Belediyesi resmî sitesinde meclis kararları ve 2026 su/gelir tarifesi cetveli bulunmamakta; yerel/ulusal basında 2026 TL/m³ birim fiyatı yer almamaktadır."
+          "missing_reason": "30.12.2026 teyidi: Hakkari Belediyesi resmî sitesinde meclis kararları arşivi ve 2026/2027 gelir-ücret tarifesi bulunmamakta (2025 Faaliyet Raporu s. 93–98 dahil); yerel/ulusal basında 2026/2027 TL/m³ birim fiyatı yayımlanmamıştır."
         }
       },
       "rank_2026_total": null,
@@ -33513,7 +33610,7 @@
           "source_title": null,
           "source_url": null,
           "evidence_quote": null,
-          "missing_reason": "Iğdır Belediye Meclisi 21.11.2025 (406 sayılı) kararıyla 2026 Gelir Tarifesini ve 09.01.2026 (46 sayılı) kararıyla Su Yönetmeliğini kabul etmiş, ancak taranmış meclis PDF'lerinde ekli TL/m³ cetveli yayımlanmamıştır."
+          "missing_reason": "30.12.2026 teyidi: Iğdır Belediye Meclisi 2026 (21.11.2025/406) ve 2027 (27.11.2026/398, kasim-ayi.pdf) Gelir Tarifeleri (13 bölüm, 56 madde) ile 09.01.2026/46 sayılı Su Yönetmeliğini oy birliğiyle kabul etmiş, ancak taranmış meclis PDF'lerinde ekli TL/m³ cetvelleri yayımlanmamıştır."
         }
       },
       "rank_2026_total": null,
@@ -33809,7 +33906,7 @@
           "missing_reason": null
         }
       },
-      "rank_2026_total": 65,
+      "rank_2026_total": 66,
       "rank_zam_total": null,
       "rank_21_26_total": null,
       "rank_25_26_total": null,
@@ -33817,7 +33914,7 @@
         7,
         7
       ],
-      "rank_2026_su": 60,
+      "rank_2026_su": 61,
       "rank_zam_su": null,
       "rank_21_26_su": null,
       "rank_25_26_su": 25,
@@ -34109,7 +34206,7 @@
         }
       },
       "rank_2026_total": 3,
-      "rank_zam_total": 14,
+      "rank_zam_total": 15,
       "rank_21_26_total": 8,
       "rank_25_26_total": 34,
       "region_rank_2026_total": [
@@ -34407,15 +34504,15 @@
           "missing_reason": null
         }
       },
-      "rank_2026_total": 44,
-      "rank_zam_total": 31,
-      "rank_21_26_total": 46,
+      "rank_2026_total": 45,
+      "rank_zam_total": 32,
+      "rank_21_26_total": 47,
       "rank_25_26_total": 40,
       "region_rank_2026_total": [
         5,
         7
       ],
-      "rank_2026_su": 43,
+      "rank_2026_su": 44,
       "rank_zam_su": 25,
       "rank_21_26_su": 33,
       "rank_25_26_su": 26,
@@ -35005,21 +35102,21 @@
           "missing_reason": null
         }
       },
-      "rank_2026_total": 47,
-      "rank_zam_total": 25,
+      "rank_2026_total": 48,
+      "rank_zam_total": 26,
       "rank_21_26_total": null,
       "rank_25_26_total": 7,
       "region_rank_2026_total": [
-        12,
-        15
+        13,
+        16
       ],
-      "rank_2026_su": 46,
+      "rank_2026_su": 47,
       "rank_zam_su": 22,
       "rank_21_26_su": null,
       "rank_25_26_su": 1,
       "region_rank_2026_su": [
-        10,
-        12
+        11,
+        13
       ]
     },
     {
@@ -35304,7 +35401,7 @@
           "missing_reason": null
         }
       },
-      "rank_2026_total": 62,
+      "rank_2026_total": 63,
       "rank_zam_total": null,
       "rank_21_26_total": null,
       "rank_25_26_total": 6,
@@ -35312,7 +35409,7 @@
         11,
         11
       ],
-      "rank_2026_su": 58,
+      "rank_2026_su": 59,
       "rank_zam_su": null,
       "rank_21_26_su": null,
       "rank_25_26_su": 9,
@@ -35603,15 +35700,15 @@
           "missing_reason": null
         }
       },
-      "rank_2026_total": 60,
+      "rank_2026_total": 61,
       "rank_zam_total": null,
-      "rank_21_26_total": 43,
+      "rank_21_26_total": 44,
       "rank_25_26_total": null,
       "region_rank_2026_total": [
         7,
         7
       ],
-      "rank_2026_su": 53,
+      "rank_2026_su": 54,
       "rank_zam_su": null,
       "rank_21_26_su": 30,
       "rank_25_26_su": null,
@@ -35902,21 +35999,21 @@
           "missing_reason": null
         }
       },
-      "rank_2026_total": 43,
-      "rank_zam_total": 30,
-      "rank_21_26_total": 41,
+      "rank_2026_total": 44,
+      "rank_zam_total": 31,
+      "rank_21_26_total": 42,
       "rank_25_26_total": null,
       "region_rank_2026_total": [
-        10,
-        15
+        11,
+        16
       ],
-      "rank_2026_su": 44,
+      "rank_2026_su": 45,
       "rank_zam_su": 26,
       "rank_21_26_su": 31,
       "rank_25_26_su": null,
       "region_rank_2026_su": [
-        9,
-        12
+        10,
+        13
       ]
     },
     {
@@ -36494,7 +36591,7 @@
           "source_title": null,
           "source_url": null,
           "evidence_quote": null,
-          "missing_reason": "Kırıkkale e-Belediye tarife modülünde su/atıksu tablosu yer almamakta, Meclis Kararları API'si Ekim 2025 sonrası kayıt döndürmemektedir; basında 2026 TL/m³ rakamı yayımlanmamıştır."
+          "missing_reason": "30.12.2026 teyidi: Kırıkkale Belediye Meclisi 13.11.2026 tarihli 207 sayılı kararla 2027 tarifelerini kabul etmiş ancak yerel basın (haber71.net) yayımlanan karar özetinde hizmet ücretlerinin yer almadığını teyit etmiştir; e-Belediye API'si Temmuz 2025 sonrası kayıt döndürmemektedir."
         }
       },
       "rank_2026_total": null,
@@ -37089,15 +37186,15 @@
           "missing_reason": null
         }
       },
-      "rank_2026_total": 54,
-      "rank_zam_total": 29,
+      "rank_2026_total": 55,
+      "rank_zam_total": 30,
       "rank_21_26_total": 31,
       "rank_25_26_total": 18,
       "region_rank_2026_total": [
         9,
         11
       ],
-      "rank_2026_su": 45,
+      "rank_2026_su": 46,
       "rank_zam_su": 23,
       "rank_21_26_su": 20,
       "rank_25_26_su": 11,
@@ -37382,7 +37479,7 @@
           "source_title": null,
           "source_url": null,
           "evidence_quote": null,
-          "missing_reason": "Kilis Belediye Meclisi 05.12.2025 (151 sayılı) kararıyla 2026 yılı 2 Nolu Ücret Tarifesinde enflasyon artışı yapmış ancak ek 2026 cetvelini sisteme yüklememiştir. (Son tam resmî tablo: 11.07.2025/87 sayılı karar -> 13,55 + 3,55 = 17,10 TL/m³.)"
+          "missing_reason": "30.12.2026 teyidi: Kilis e-Belediye API'sinde 2026 (05.12.2025/151) tarife eki boş (Documents: null) olup Kasım 2026 gündemindeki 2027 2 No'lu Ücret Tarifesi cetveli de yayımlanmamıştır. (Son tam resmî tablo: 11.07.2025/87 sayılı karar -> 0–12 m³ 13,55 TL su + 3,55 TL atıksu = 17,10 TL/m³, KDV hariç.)"
         }
       },
       "rank_2026_total": null,
@@ -38276,15 +38373,15 @@
           "missing_reason": null
         }
       },
-      "rank_2026_total": 50,
-      "rank_zam_total": 28,
-      "rank_21_26_total": 37,
+      "rank_2026_total": 51,
+      "rank_zam_total": 29,
+      "rank_21_26_total": 38,
       "rank_25_26_total": null,
       "region_rank_2026_total": [
         6,
         7
       ],
-      "rank_2026_su": 47,
+      "rank_2026_su": 48,
       "rank_zam_su": 24,
       "rank_21_26_su": 27,
       "rank_25_26_su": null,
@@ -39473,7 +39570,7 @@
         }
       },
       "rank_2026_total": 7,
-      "rank_zam_total": 19,
+      "rank_zam_total": 20,
       "rank_21_26_total": 18,
       "rank_25_26_total": 23,
       "region_rank_2026_total": [
@@ -40067,7 +40164,7 @@
           "source_title": "Muş İl Belediyesi Belediye Meclisi 2026 Mart Ayı Meclis Kararları (04.03.2026 tarih ve 26 sayılı Karar)",
           "source_url": "http://www.mus.bel.tr/kurumlar/mus.bel.tr/Meclis-Kararlarimiz/2026-Meclis-Kararlari/Mart/2026-Mart-Ayi-Meclis-Kararlarimiz.pdf",
           "evidence_quote": "A) SU TARİFESİ: 1-MESKENLERDEN ALINACAK SU BEDELİ (VERGİLER HARİÇ) 2026 MALİ YILI GELİR VE ÜCRET TARİFESİ (TL) a) 0-100 M³ e kadar 7,00",
-          "missing_reason": "04.03.2026 (26 sayılı) ve 06.04.2026 (32 sayılı) kararlarıyla 0–100 m³ saf su 7,00 TL ve atıksu alındığı kesinleşmiş; ancak 26.12.2025 (160 sayılı) 2026 Gelir Tarifesi eki yayımlanmadığından 2026 atıksu tutarı belgelenememiştir."
+          "missing_reason": "30.12.2026 teyidi: 04.03.2026/26 sayılı kararla 0–100 m³ saf su 7,00 TL (vergiler hariç) ve 06.04.2026/32 sayılı kararla ayrı '+ Atık su bedeli' alındığı kesinleşmiş; ancak 26.12.2025/160 sayılı 2026 Gelir Tarifesi eki ile Ağustos–Aralık 2026 meclis kararları sitede yayımlanmadığından atıksu TL/% değeri belgelenememiştir."
         }
       },
       "rank_2026_total": null,
@@ -40075,7 +40172,7 @@
       "rank_21_26_total": null,
       "rank_25_26_total": null,
       "region_rank_2026_total": null,
-      "rank_2026_su": 55,
+      "rank_2026_su": 56,
       "rank_zam_su": null,
       "rank_21_26_su": null,
       "rank_25_26_su": null,
@@ -40363,7 +40460,7 @@
           "source_title": null,
           "source_url": null,
           "evidence_quote": null,
-          "missing_reason": "Nevşehir Belediye Meclisi 02.10.2026'da %100 zam kararı almış (cthaber.com), ancak ne resmî sitede ne yerel basında merkez konut TL/m³ birim fiyat cetveli yayımlanmamıştır."
+          "missing_reason": "30.12.2026 teyidi: 02.10.2026'da %100 zam kararı alınmış (cthaber.com), ardından 01.12.2026 (Gündem 148) oturumunda 2027 Yılı Ek Gelir Tarifesi Gelir Komisyonuna havale edilmiştir; ancak ne resmî sitede ne basında merkez konut TL/m³ birim cetveli yayımlanmamıştır (15,05 TL yalnızca İl Özel İdaresi köyleridir)."
         }
       },
       "rank_2026_total": null,
@@ -40659,7 +40756,7 @@
           "missing_reason": null
         }
       },
-      "rank_2026_total": 46,
+      "rank_2026_total": 47,
       "rank_zam_total": null,
       "rank_21_26_total": null,
       "rank_25_26_total": null,
@@ -40667,7 +40764,7 @@
         5,
         11
       ],
-      "rank_2026_su": 40,
+      "rank_2026_su": 41,
       "rank_zam_su": null,
       "rank_21_26_su": null,
       "rank_25_26_su": null,
@@ -40964,7 +41061,7 @@
       "rank_25_26_total": 16,
       "region_rank_2026_total": [
         2,
-        15
+        16
       ],
       "rank_2026_su": 14,
       "rank_zam_su": 8,
@@ -40972,7 +41069,7 @@
       "rank_25_26_su": null,
       "region_rank_2026_su": [
         2,
-        12
+        13
       ]
     },
     {
@@ -41254,7 +41351,7 @@
           "source_title": "Su Haritası Açık Veri Derlemesi (Osmaniye Belediyesi webportal.osmaniye.bel.tr/web/guest/59, 2026-10 Mesken Su Tarife Bilgileri, erişim 25.10.2026)",
           "source_url": "https://suharitasi.com/tarifeler/",
           "evidence_quote": "Osmaniye Belediyesi | 0-15: 8,30 · 16-30: 11,04 · 31-45: 16,58 · 46-999999: 19,35 | atıksu: yok/ayrı · KDV belirtilmemiş | Su Tarife Bilgileri (Abone Tipi: MESKEN; Yıl ve Dönem: 2026-10) | kaynak: webportal.osmaniye.bel.tr/web/guest/59 (belge tarihi 10.2026; erişim 25.10.2026).",
-          "missing_reason": "21.11.2025 (368 sayılı) kararla 2026 Vergi ve Harç Tarifesi kabul edilmiş ancak eki PDF yayımlanmamış; eski e-Belediye kaydı yalnızca saf suyu (8,30 TL) vermektedir."
+          "missing_reason": "30.12.2026 teyidi: 21.11.2025/368 (2026) ve 18.11.2026/433 (2027) sayılı meclis karar özetlerinde ekli tarife cetveli yer almamakta; eski e-Belediye kaydı yalnızca saf suyu (8,30 TL) vermektedir. 2025 Sayıştay raporu ve belediye açıklaması ayrı atıksu bedeli tahsil edildiğini (0 TL olmadığını) teyit etmektedir."
         }
       },
       "rank_2026_total": null,
@@ -41262,7 +41359,7 @@
       "rank_21_26_total": null,
       "rank_25_26_total": null,
       "region_rank_2026_total": null,
-      "rank_2026_su": 54,
+      "rank_2026_su": 55,
       "rank_zam_su": null,
       "rank_21_26_su": 23,
       "rank_25_26_su": 12,
@@ -41553,13 +41650,13 @@
           "missing_reason": null
         }
       },
-      "rank_2026_total": 42,
-      "rank_zam_total": 23,
+      "rank_2026_total": 43,
+      "rank_zam_total": 24,
       "rank_21_26_total": null,
       "rank_25_26_total": 15,
       "region_rank_2026_total": [
-        9,
-        15
+        10,
+        16
       ],
       "rank_2026_su": null,
       "rank_zam_su": null,
@@ -41850,7 +41947,7 @@
         }
       },
       "rank_2026_total": 28,
-      "rank_zam_total": 16,
+      "rank_zam_total": 17,
       "rank_21_26_total": 34,
       "rank_25_26_total": 4,
       "region_rank_2026_total": [
@@ -42149,12 +42246,12 @@
         }
       },
       "rank_2026_total": 17,
-      "rank_zam_total": 15,
+      "rank_zam_total": 16,
       "rank_21_26_total": 28,
       "rank_25_26_total": 13,
       "region_rank_2026_total": [
         3,
-        15
+        16
       ],
       "rank_2026_su": 18,
       "rank_zam_su": 18,
@@ -42162,7 +42259,7 @@
       "rank_25_26_su": 7,
       "region_rank_2026_su": [
         3,
-        12
+        13
       ]
     },
     {
@@ -42439,12 +42536,12 @@
           "eff": "2026-04-08",
           "tier": "0-40 m³ (1. kademe; 41+ m³: 25,00 TL)",
           "tax_status": "unspecified",
-          "tax_note": "Siirt Belediyesi'nin 07.03.2026 tarihli resmî kamuoyu bilgilendirmesinde ve 08.04.2026 tarihli Belediye Meclisi karar özetinde (ekli cetvel PDF'e eklenmediğinden) KDV hariç/dahil durumu ile ayrı atıksu bedeli açıkça belirtilmemiştir. Ancak 08.04.2026 tarihli 3 no'lu Meclis Kararı metni açıkça 'içme ve kullanma suları için uygulanan fiyat tarifeleri'ni düzenlemekte olup, 10.04.2026 tarihli SİSKİ revizyon açıklamasında 40 m³ = 400 TL ve 50 m³ = 650 TL (40×10 + 10×25) örnek fatura hesabıyla 1. kademe su birim bedelinin 10,00 TL/m³ olduğu teyit edilmektedir. | Not: 03.02.2026 tarihli Meclis Kararı (siirt.bel.tr/meclis-kararlarii, Şubat 2026 PDF s. 6 Madde 1) ekli 2026 cetvellerini onaylamış ancak ekli cetveller siteye yüklenmediğinden 2026 atıksu bedeli doğrulanamamıştır.",
+          "tax_note": "Siirt Belediyesi'nin 07.03.2026 tarihli resmî kamuoyu bilgilendirmesinde ve 08.04.2026 tarihli Belediye Meclisi karar özetinde (ekli cetvel PDF'e eklenmediğinden) KDV hariç/dahil durumu ile ayrı atıksu bedeli açıkça belirtilmemiştir. Ancak 08.04.2026 tarihli 3 no'lu Meclis Kararı metni açıkça 'içme ve kullanma suları için uygulanan fiyat tarifeleri'ni düzenlemekte olup, 10.04.2026 tarihli SİSKİ revizyon açıklamasında 40 m³ = 400 TL ve 50 m³ = 650 TL (40×10 + 10×25) örnek fatura hesabıyla 1. kademe su birim bedelinin 10,00 TL/m³ olduğu teyit edilmektedir. | Not: 03.02.2026 tarihli Meclis Kararı (siirt.bel.tr/meclis-kararlarii, Şubat 2026 PDF s. 6 Madde 1) ekli 2026 cetvellerini onaylamış ancak ekli cetveller siteye yüklenmediğinden 2026 atıksu bedeli doğrulanamamıştır. [2027 Notu: 08.04.2026/3 sayılı Meclis Kararı (nisan.pdf) sonraki yıllar için gerçekleşen yıllık TÜFE oranında otomatik güncelleme öngörmekte olup Kasım–Aralık 2026 oturumlarında ayrıca su zammı yapılmamıştır.] [2027 Notu: 08.04.2026/3 sayılı Meclis Kararı (nisan.pdf) sonraki yıllar için gerçekleşen yıllık TÜFE oranında otomatik güncelleme öngörmekte olup Kasım–Aralık 2026 oturumlarında ayrıca su zammı yapılmamıştır.]",
           "source_type": "belediye_resmi_duyuru",
           "source_title": "Siirt Belediyesi / SİSKİ 08.04.2026 Meclis Kararı (nisan.pdf m.3 & MedyaSiirt 10.04.2026)",
           "source_url": "https://www.medyasiirt.com/siirtte-siskiden-su-tarifelerinde-indirim-karari",
           "evidence_quote": "Yeni düzenlemeye göre meskenlerde 0-40 metreküp arası suyun birim fiyatı 10 TL, 41 metreküp ve üzeri kullanımın ise 25 TL olarak belirlendi. 40 metreküp su tüketimi için fatura 400 TL'ye düştü.",
-          "missing_reason": "08.04.2026 tarihli SİSKİ revizyonuyla 0–40 m³ mesken su fiyatı 10,00 TL (41+ m³: 25,00 TL) olarak güncellenmiş ve basında 40 m³ = 400 TL örneği verilmiştir; ancak karar cetveli eki PDF olarak yayımlanmadığı ve 'atıksu dahil/alınmıyor' ibaresi açıkça yer almadığı için atıksu teyit edilememiştir."
+          "missing_reason": "30.12.2026 teyidi: 08.04.2026 tarihli 3 no'lu Meclis Kararı (nisan.pdf) 0–40 m³ saf suyu 10,00 TL'ye çekmiş ve 2027 için 'bir önceki yıl gerçekleşen TÜFE oranında otomatik güncelleme' hükmü getirmiştir (Kasım–Aralık 2026 meclislerinde yeni su kararı yoktur). Ancak ekli cetveller siteye yüklenmediği ve atıksu/KDV ayrımı belgelenemediği için toplam Su+Atıksu boş bırakılmıştır."
         }
       },
       "rank_2026_total": null,
@@ -42452,7 +42549,7 @@
       "rank_21_26_total": null,
       "rank_25_26_total": null,
       "region_rank_2026_total": null,
-      "rank_2026_su": 51,
+      "rank_2026_su": 52,
       "rank_zam_su": null,
       "rank_21_26_su": null,
       "rank_25_26_su": null,
@@ -42737,7 +42834,7 @@
           "source_title": null,
           "source_url": null,
           "evidence_quote": null,
-          "missing_reason": "Sinop Belediye Meclisi 02.12.2025 (377 sayılı) kararıyla 2026 Ücret Tarifesini onaylamış ancak ekli TL/m³ cetvelini PDF'e eklememiştir. (2025 tarifesi: 17,00 TL + %50 atıksu = 25,50 TL.)"
+          "missing_reason": "30.12.2026 teyidi: Sinop Belediye Meclisi 2026 (02.12.2025/377) ve 2027 (01.12.2026/336, AralYk_Meclis_KararlarY_YmzasYz.pdf s. 31) ücret tarifelerini onaylamış ancak her iki kararda da ekli TL/m³ cetvelini PDF'e eklememiştir. (Son yayımlanan veri 2025: 17,00 + 8,50 = 25,50 TL/m³.)"
         }
       },
       "rank_2026_total": null,
@@ -43033,7 +43130,7 @@
           "missing_reason": null
         }
       },
-      "rank_2026_total": 55,
+      "rank_2026_total": 56,
       "rank_zam_total": null,
       "rank_21_26_total": 35,
       "rank_25_26_total": null,
@@ -43041,7 +43138,7 @@
         10,
         11
       ],
-      "rank_2026_su": 49,
+      "rank_2026_su": 50,
       "rank_zam_su": null,
       "rank_21_26_su": 25,
       "rank_25_26_su": null,
@@ -43628,7 +43725,7 @@
           "missing_reason": null
         }
       },
-      "rank_2026_total": 40,
+      "rank_2026_total": 41,
       "rank_zam_total": null,
       "rank_21_26_total": null,
       "rank_25_26_total": null,
@@ -43636,7 +43733,7 @@
         5,
         7
       ],
-      "rank_2026_su": 38,
+      "rank_2026_su": 39,
       "rank_zam_su": null,
       "rank_21_26_su": null,
       "rank_25_26_su": null,
@@ -43928,8 +44025,8 @@
         }
       },
       "rank_2026_total": 30,
-      "rank_zam_total": 22,
-      "rank_21_26_total": 42,
+      "rank_zam_total": 23,
+      "rank_21_26_total": 43,
       "rank_25_26_total": 41,
       "region_rank_2026_total": [
         8,
@@ -44220,7 +44317,7 @@
           "source_title": null,
           "source_url": null,
           "evidence_quote": null,
-          "missing_reason": "21.08.2025 (144 sayılı) kararla 0–20 m³ mesken fiyatı 16,00 TL (KDV/ÇTV/atıksu dahil) olarak güncellenmiş; Aralık 2025 2026 Ücret Tarifesi cetveli sitede yayımlanmamış ve yerel basın (26.11.2026) Ağustos 2025 sonrası yeni resmî tarife yayımlanmadığını teyit etmiştir."
+          "missing_reason": "30.12.2026 teyidi: 03.12.2026 meclis karar özetiyle 18 bölüm 119 maddelik 2027 Ücret Tarifesi oy birliğiyle kabul edilmiş ancak ekli cetvel yayımlanmamıştır (ayrıca 222 sayılı kararla 2027 Evsel Katı Atık 7,825 TL/m³ olarak açıklanmıştır). Resmi 20.01.2025 basın açıklaması Ocak 2025 16,00 TL rakamının KDV/ÇTV/katı atık dahil toplam (11,98 su + 2,00 atıksu = 13,98 TL KDV hariç) olduğunu doğrulamıştır."
         }
       },
       "rank_2026_total": null,
@@ -44522,7 +44619,7 @@
       "rank_25_26_total": 21,
       "region_rank_2026_total": [
         4,
-        15
+        16
       ],
       "rank_2026_su": 21,
       "rank_zam_su": 19,
@@ -44530,7 +44627,7 @@
       "rank_25_26_su": 13,
       "region_rank_2026_su": [
         4,
-        12
+        13
       ]
     },
     {
@@ -44812,7 +44909,7 @@
           "source_title": null,
           "source_url": null,
           "evidence_quote": null,
-          "missing_reason": "Tunceli Belediye Meclisi Aralık 2025 (143 sayılı) kararıyla 15 sayfalık 2026 Ücret ve Gelir Tarifesini kabul etmiş, ancak 15 sayfalık ek cetvel 2025-ARALIK.pdf içine konulmamıştır."
+          "missing_reason": "30.12.2026 teyidi: Aralık 2025 (143 sayılı) 15 sayfalık 2026 tarife eki PDF'e eklenmemiş; 03.11.2026 gündemindeki 2027 Ücret ve Gelir Tarifesine ait Kasım–Aralık 2026 meclis kararları henüz siteye yüklenmemiştir."
         }
       },
       "rank_2026_total": null,
@@ -45105,7 +45202,7 @@
           "source_title": "Uşak Belediye Meclisi 17.11.2026 Kararı — 2027 Su Tarifesi",
           "source_url": "https://www.usakhabergazetesi.com.tr/usakta-yeni-yil-tarifesi-su-ekmek-ve-dugun-salonu-ucretleri-ne-kadar-olacak",
           "evidence_quote": "Uşak Belediye Meclisi 17.11.2026 (2027 Bütçesi): Konut abonelerinde en düşük kademe 10 tondan 12 ton 999 kilograma çıkarılmış, ilk kademe suyun metreküp satış fiyatı 20 TL olarak belirlenmiştir (atıksu, ÇTV ve KDV hariç).",
-          "missing_reason": "17.11.2026 meclis kararıyla 01.01.2027 saf su 20,00 TL/m³ olarak onaylanmıştır; 2027 atıksu bedeli ayrıca yayımlanmadığından toplam Su+Atıksu boş bırakılmıştır."
+          "missing_reason": "30.12.2026 teyidi: 17.11.2026 meclis kararıyla 01.01.2027 saf su 20,00 TL/m³ (0–12,999 m³) olarak onaylanmıştır; ancak 2025 resmî PDF'i (Karar 488) Uşak'ın sabit % yerine bağımsız kademeli TL/m³ atıksu cetveli (2025: 2,60–10,00 TL) uyguladığını kanıtladığından ve 2026/2027 Ücret Tarifesi PDF'leri siteye yüklenmediğinden (HTTP 404) Su+Atıksu boş bırakılmıştır."
         }
       },
       "rank_2026_total": null,
@@ -45113,7 +45210,7 @@
       "rank_21_26_total": null,
       "rank_25_26_total": null,
       "region_rank_2026_total": null,
-      "rank_2026_su": 34,
+      "rank_2026_su": 35,
       "rank_zam_su": null,
       "rank_21_26_su": 26,
       "rank_25_26_su": 8,
@@ -45703,7 +45800,7 @@
           "missing_reason": null
         }
       },
-      "rank_2026_total": 37,
+      "rank_2026_total": 38,
       "rank_zam_total": null,
       "rank_21_26_total": null,
       "rank_25_26_total": null,
@@ -45711,7 +45808,7 @@
         10,
         11
       ],
-      "rank_2026_su": 35,
+      "rank_2026_su": 36,
       "rank_zam_su": null,
       "rank_21_26_su": null,
       "rank_25_26_su": null,
@@ -46002,7 +46099,7 @@
           "missing_reason": null
         }
       },
-      "rank_2026_total": 53,
+      "rank_2026_total": 54,
       "rank_zam_total": null,
       "rank_21_26_total": null,
       "rank_25_26_total": null,
@@ -46010,7 +46107,7 @@
         8,
         11
       ],
-      "rank_2026_su": 41,
+      "rank_2026_su": 42,
       "rank_zam_su": null,
       "rank_21_26_su": null,
       "rank_25_26_su": null,
@@ -46307,7 +46404,7 @@
       "rank_25_26_total": null,
       "region_rank_2026_total": [
         1,
-        15
+        16
       ],
       "rank_2026_su": 8,
       "rank_zam_su": null,
@@ -46315,7 +46412,7 @@
       "rank_25_26_su": null,
       "region_rank_2026_su": [
         1,
-        12
+        13
       ]
     }
   ]
