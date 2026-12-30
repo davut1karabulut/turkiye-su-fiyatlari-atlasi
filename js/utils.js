@@ -3,7 +3,7 @@
  * Single Responsibility: Stateless, reusable helper functions.
  */
 
-import { COLORS } from "./config.js?v=20261221_10";
+import { COLORS } from "./config.js?v=20261230_2";
 
 const HEX_COLOR_RE = /^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/;
 

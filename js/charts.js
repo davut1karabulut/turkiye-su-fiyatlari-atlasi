@@ -4,8 +4,8 @@
  * Dependency Inversion: Receives store & interaction callbacks via constructor.
  */
 
-import { COLORS, PALETTE, getChartTheme } from "./config.js?v=20261221_10";
-import { fmtNum, fmtPct, rankGradientColor, safeColor, severityRatio } from "./utils.js?v=20261221_10";
+import { COLORS, PALETTE, getChartTheme } from "./config.js?v=20261230_2";
+import { fmtNum, fmtPct, rankGradientColor, safeColor, severityRatio } from "./utils.js?v=20261230_2";
 
 function configureChartDefaults() {
   if (!window.Chart) return;

@@ -2,9 +2,9 @@
  * views/rankingsView.js — Trend chips, Top/Bottom 10 ranking tables, and 4-province comparator.
  */
 
-import { PALETTE } from "../config.js?v=20261221_10";
-import { esc, fmtNum, fmtPct, rankGradientColor, rankGradientTextColor } from "../utils.js?v=20261221_10";
-import { setHtml, setText } from "./dom.js?v=20261221_10";
+import { PALETTE } from "../config.js?v=20261230_2";
+import { esc, fmtNum, fmtPct, rankGradientColor, rankGradientTextColor } from "../utils.js?v=20261230_2";
+import { setHtml, setText } from "./dom.js?v=20261230_2";
 
 export function populateTrendSelect(store) {
   const sel = document.getElementById("trendAddSelect");

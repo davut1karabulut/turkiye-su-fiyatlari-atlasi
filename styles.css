@@ -567,7 +567,10 @@ main.container { flex: 1; width: 100%; }
 }
 .map-label.is-sm .map-lbl-name { font-size: 5.5px; }
 .map-label.is-sm .map-lbl-val { font-size: 7.1px; }
-.map-label.is-xs .map-lbl-val { font-size: 6.6px; }
+.map-label.is-xs .map-lbl-name { font-size: 4.8px; }
+.map-label.is-xs .map-lbl-val { font-size: 6.1px; }
+.map-label.is-xxs .map-lbl-name { font-size: 4.3px; }
+.map-label.is-xxs .map-lbl-val { font-size: 5.5px; }
 .map-lbl-light text {
   fill: #ffffff;
   paint-order: stroke;
@@ -583,11 +586,20 @@ main.container { flex: 1; width: 100%; }
   stroke-linejoin: round;
 }
 .map-label.is-missing-lbl text {
-  fill: #94a3b8;
+  fill: #64748b;
   font-size: 5.8px;
-  font-weight: 600;
+  font-weight: 700;
+  paint-order: stroke;
+  stroke: rgba(255, 255, 255, 0.92);
+  stroke-width: 1.5px;
+  stroke-linejoin: round;
 }
-[data-theme="dark"] .map-label.is-missing-lbl text { fill: #64748b; }
+.map-label.is-missing-lbl.is-sm text { font-size: 5.0px; }
+.map-label.is-missing-lbl.is-xs text { font-size: 4.4px; }
+[data-theme="dark"] .map-label.is-missing-lbl text {
+  fill: #94a3b8;
+  stroke: rgba(15, 23, 42, 0.85);
+}
 
 .map-tooltip {
   position: absolute;

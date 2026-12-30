@@ -2,18 +2,18 @@
  * views.js — Thin Facade composing focused view submodules (SOLID / SRP).
  */
 
-import { renderDrawerContent } from "./views/drawerView.js?v=20261221_10";
-import { populateSelects, renderHeroAndKPIs } from "./views/heroView.js?v=20261221_10";
-import { renderMapTooltipHtml, renderTurkeyMap } from "./views/mapView.js?v=20261221_10";
+import { renderDrawerContent } from "./views/drawerView.js?v=20261230_2";
+import { populateSelects, renderHeroAndKPIs } from "./views/heroView.js?v=20261230_2";
+import { renderMapTooltipHtml, renderTurkeyMap } from "./views/mapView.js?v=20261230_2";
 import {
   populateTrendSelect,
   renderCompareSelectors,
   renderCompareTable,
   renderRankings,
   renderTrendChips
-} from "./views/rankingsView.js?v=20261221_10";
-import { renderRegionCards } from "./views/regionsView.js?v=20261221_10";
-import { renderMainTable, renderQuickJump, renderSources } from "./views/tableView.js?v=20261221_10";
+} from "./views/rankingsView.js?v=20261230_2";
+import { renderRegionCards } from "./views/regionsView.js?v=20261230_2";
+import { renderMainTable, renderQuickJump, renderSources } from "./views/tableView.js?v=20261230_2";
 
 export class AtlasViews {
   constructor(store) {

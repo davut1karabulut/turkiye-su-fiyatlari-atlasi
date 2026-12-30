@@ -4,11 +4,11 @@
  * manages theme persistence, drawer transitions, scrollspy, and delegated UI events.
  */
 
-import { ICONS, THEME_STORAGE_KEY, VALID_THEMES } from "./config.js?v=20261221_10";
-import { ChartManager } from "./charts.js?v=20261221_10";
-import { AtlasStore } from "./store.js?v=20261221_10";
-import { debounce, showToast } from "./utils.js?v=20261221_10";
-import { AtlasViews } from "./views.js?v=20261221_10";
+import { ICONS, THEME_STORAGE_KEY, VALID_THEMES } from "./config.js?v=20261230_2";
+import { ChartManager } from "./charts.js?v=20261230_2";
+import { AtlasStore } from "./store.js?v=20261230_2";
+import { debounce, showToast } from "./utils.js?v=20261230_2";
+import { AtlasViews } from "./views.js?v=20261230_2";
 
 const VALID_TABS = new Set(["ozet", "bolgeler", "grafikler", "siralamalar", "tablo", "kiyasla", "kaynaklar"]);
 
@@ -30,7 +30,7 @@ class AtlasApp {
   async loadEvidence() {
     if (this.evidenceCache) return this.evidenceCache;
     if (!this.evidencePromise) {
-      this.evidencePromise = fetch("./data_evidence.json?v=20261230_1", { credentials: "same-origin" })
+      this.evidencePromise = fetch("./data_evidence.json?v=20261230_2", { credentials: "same-origin" })
         .then((res) => (res.ok ? res.json() : null))
         .then((json) => {
           if (json && typeof json === "object") this.evidenceCache = json;

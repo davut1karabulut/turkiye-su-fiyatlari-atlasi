@@ -4,9 +4,9 @@
  * Provinces without data for the selected view/year render pure white (#ffffff).
  */
 
-import { MAP_LAKES, MAP_LAND, MAP_PROVINCES, MAP_SEAS, MAP_VIEWBOX } from "../mapData.js?v=20261221_10";
-import { esc, fmtNum, fmtPct, isLightHex, rankGradientColor, severityRatio } from "../utils.js?v=20261221_10";
-import { setHtml, setText } from "./dom.js?v=20261221_10";
+import { MAP_LAKES, MAP_LAND, MAP_PROVINCES, MAP_SEAS, MAP_VIEWBOX } from "../mapData.js?v=20261230_2";
+import { esc, fmtNum, fmtPct, isLightHex, rankGradientColor, severityRatio } from "../utils.js?v=20261230_2";
+import { setHtml, setText } from "./dom.js?v=20261230_2";
 
 const SHORT_NAMES = Object.freeze({
   afyonkarahisar: "Afyon",
@@ -33,7 +33,7 @@ const SHORT_NAMES = Object.freeze({
 // Fine-tuned [dx, dy] offsets for compact / coastal provinces so labels sit cleanly inside borders
 const LABEL_OFFSETS = Object.freeze({
   istanbul: [-4, 2.5],
-  yalova: [0, -3.5],
+  yalova: [-1, -4.5],
   kocaeli: [-4, -1],
   sakarya: [2.5, 1],
   duzce: [0, -1.5],
@@ -41,6 +41,7 @@ const LABEL_OFFSETS = Object.freeze({
   canakkale: [3, 1],
   izmir: [3, 0],
   mugla: [6, 1],
+  karaman: [4, 0],
   hatay: [1, -4],
   batman: [2, 3],
   karabuk: [1, 1]
@@ -180,19 +181,29 @@ export function renderTurkeyMap(store) {
             <text class="map-lbl-val" y="5.8">${esc(displayVal)}</text>
           </g>`
         );
-      } else {
-        // Tiny provinces (Yalova, Kilis, Düzce, Bartın, Osmaniye): show price cleanly
+      } else if (area >= 650) {
+        // Compact provinces (Düzce, Bartın): show both city name & price cleanly
         labelParts.push(
           `<g class="map-label is-xs ${lblCls}" transform="translate(${lx},${ly})">
-            <text class="map-lbl-val" y="2.8">${esc(displayVal)}</text>
+            <text class="map-lbl-name" y="-1.8">${esc(shortName)}</text>
+            <text class="map-lbl-val" y="4.9">${esc(displayVal)}</text>
+          </g>`
+        );
+      } else {
+        // Micro provinces (Yalova, Kilis): ultra-compact name + price
+        labelParts.push(
+          `<g class="map-label is-xxs ${lblCls}" transform="translate(${lx},${ly})">
+            <text class="map-lbl-name" y="-1.4">${esc(shortName)}</text>
+            <text class="map-lbl-val" y="4.2">${esc(displayVal)}</text>
           </g>`
         );
       }
-    } else if (area >= 1800) {
-      // Missing-data province (white): faint province name only, no number
+    } else {
+      // Missing-data province (white): always show province name, scaled cleanly to fit
+      const sizeCls = area >= 1800 ? "" : area >= 1050 ? " is-sm" : " is-xs";
       labelParts.push(
-        `<g class="map-label is-missing-lbl" transform="translate(${lx},${ly})">
-          <text class="map-lbl-name" y="2.5">${esc(shortName)}</text>
+        `<g class="map-label is-missing-lbl${sizeCls}" transform="translate(${lx},${ly})">
+          <text class="map-lbl-name" y="2.2">${esc(shortName)}</text>
         </g>`
       );
     }
